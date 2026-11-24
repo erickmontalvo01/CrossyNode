@@ -30,3 +30,13 @@ Each turn, after the player moves, the world ticks:
 4. If the player's tile is now deadly (water, or a car), they die.
 
 Since cars move predictably, you can make the weights smarter. Mark a tile dangerous if a car is there now  **or will be next turn** , so Dijkstra avoids stepping into a car's path.
+
+### What each algorithm shows
+
+* **DFS:** which tiles the player can reach at all (trees, or a river with no logs in range, can cut off regions).
+* **BFS:** fewest hops to a coin or the goal. It ignores weights, so it may suggest a path through water. That's a good thing to demo, because it contrasts nicely with Dijkstra.
+* **Dijkstra:** the safest route, with the total cost shown.
+
+### Graph consistency
+
+Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place.
