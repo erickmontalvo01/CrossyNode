@@ -40,3 +40,31 @@ Since cars move predictably, you can make the weights smarter. Mark a tile dange
 ### Graph consistency
 
 Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place.
+
+
+## How to Compile and Run
+
+Requires: Java JDK (run `javac -version` to check). No external libraries.
+Run all commands from the project root folder.
+
+**Driver class:** `Main` (in `src/Main.java`)
+
+1. Compile the program:
+   `javac -d out src/*.java`
+2. Run the program:
+   `java -cp out Main`
+
+## How to Run the Tests
+
+1. Compile the program first (step 1 above).
+2. Compile the tests:
+   `javac -cp out -d out tests/*.java`
+3. Run each test file:
+   `java -cp out TestGraphStructure`
+   `java -cp out TestTraversals`
+
+## Files and Directories
+
+- `src/` – source code
+- `tests/` – unit tests
+- `data/` – world/config files (list any your program loads)
