@@ -8,7 +8,7 @@ CSCI200 Final Project
 
 **Tile types and weights**: The weight is the danger of stepping onto that tile.
 
-**Stage 1: Static**
+### Stage 1: Static**
 
 | **Tile**  | Cost to step on |
 | --------------- | --------------- |
@@ -20,7 +20,7 @@ CSCI200 Final Project
 | Tree            | no edge         |
 | Lilypad         | 1               |
 
-**Final Stage: Turn-Based Map Updates**
+### Final Stage: Turn-Based Map Updates**
 
 Each turn, after the player moves, the world ticks:
 
