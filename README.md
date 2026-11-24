@@ -20,7 +20,7 @@ CSCI200 Final Project
 | Tree            | no edge         |
 | Lilypad         | 1               |
 
-**Final Stage: Turn-Based Map updates**
+**Final Stage: Turn-Based Map Updates**
 
 Each turn, after the player moves, the world ticks:
 
