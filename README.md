@@ -18,3 +18,15 @@ CSCI200 Final Project
 | Water           | DEATH_COST      |
 | Log             | 1               |
 | Tree            | no edge         |
+| Lilypad         | 1               |
+
+**Final Stage: Turn-Based Map updates**
+
+Each turn, after the player moves, the world ticks:
+
+1. Every car shifts one tile along its lane, and every log shifts along its river lane.
+2. For each tile that changed, update the incoming edge weights (a car left, so the road tile drops from 1000 to 2, and the new tile jumps to 1000). This calls your normal `updateWeight`, which is exactly what the assignment requires for the event-triggered change.
+3. If the player is standing on a log, the game carries them with it. That's game logic, not graph logic.
+4. If the player's tile is now deadly (water, or a car), they die.
+
+Since cars move predictably, you can make the weights smarter. Mark a tile dangerous if a car is there now  **or will be next turn** , so Dijkstra avoids stepping into a car's path.
