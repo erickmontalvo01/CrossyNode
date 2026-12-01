@@ -4,6 +4,9 @@ public class Edge {
     private int weight;
 
     public Edge(String destination, int weight) {
+        if (destination.isBlank()) {
+            throw new IllegalArgumentException("Destination cannot be blank.");
+        }
         this.destination = destination;
         this.weight = weight;
     }
