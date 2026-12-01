@@ -3,4 +3,5 @@ out/
 .idea/
 *.iml
 .vscode/*
+!.vscode/settings.json
 .DS_store

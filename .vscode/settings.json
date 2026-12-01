@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": ["src", "tests"],
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Users\\gnath\\OneDrive - CSBSJU\\CSCI200\\lib\\hamcrest-core-1.3.jar",
+        "c:\\Users\\gnath\\OneDrive - CSBSJU\\CSCI200\\lib\\junit-4.13.2.jar",
+        "c:\\Users\\gnath\\OneDrive - CSBSJU\\CSCI200\\lib\\junit-platform-console-standalone-1.14.4.jar"
+    ]
+}
