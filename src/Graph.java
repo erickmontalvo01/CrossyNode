@@ -9,6 +9,10 @@ public class Graph {
     public Graph() {
         this.adjacencyMap = new HashMap<>();
     }
-    
+
+    // TODO: removeNode(loop over every node's edges and remove ones pointing here)
+    // TODO: addEdge, removeEdge, updateWeight, hasEdge, getWeight
+    // TODO: getNodes (return a copy or unmodifiable view), getNeighbors
+
 
 }
