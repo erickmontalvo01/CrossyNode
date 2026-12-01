@@ -23,6 +23,9 @@ public class Edge {
     }
 
     public void setWeight(int weight) {
+        if (weight <= 0) {
+            throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
+        }
         this.weight = weight;
     }
 
