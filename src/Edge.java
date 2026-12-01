@@ -7,6 +7,9 @@ public class Edge {
         if (destination.isBlank()) {
             throw new IllegalArgumentException("Destination cannot be blank.");
         }
+        if (weight <= 0) {
+            throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
+        }
         this.destination = destination;
         this.weight = weight;
     }
