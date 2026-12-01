@@ -39,7 +39,7 @@ Since cars move predictably, you can make the weights smarter. Mark a tile dange
 
 ### Graph consistency
 
-Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place.
+Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place. Every edge into a tile must carry that tile's cost.
 
 
 ## How to Compile and Run
