@@ -1,0 +1,36 @@
+public class Edge {
+    
+    private final String destination;
+    private int weight;
+
+    public Edge(String destination, int weight) {
+        this.destination = destination;
+        this.weight = weight;
+    }
+
+    public String getDestination() { 
+        return this.destination; 
+    }
+
+    public int getWeight() {
+        return this.weight;
+    }
+
+    public void setWeight(int weight) {
+        this.weight = weight;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Edge)) {
+            return false;
+        }
+        return this.destination.equals(((Edge) o).destination);
+    }
+
+    @Override
+    public int hashCode() {
+        return this.destination.hashCode();
+    }
+
+}
