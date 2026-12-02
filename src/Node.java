@@ -1,30 +1,68 @@
+import java.util.Set;
+import java.util.EnumSet;
+import java.util.HashSet;
+
 public class Node {
 
-    private final String type;
+    private final TileType tileType;
     private final int row;
     private final int col;
     private int cost;
-    private boolean hasCar;
-    private boolean hasLog;
-    private boolean hasTree;
-    private boolean hasLilyPad;
+    private TileObject tileObject;
+    private static final int DEATH_COST = 1000;
 
-    Node(String type, int row, int col, int cost, boolean hasCar, boolean hasLog, boolean hasTree, boolean hasLilyPad) {
-        if (cost <= 0) {
-            throw new IllegalArgumentException("Cost cannot be less than or equal to zero.");
+    enum TileType {
+        GRASS(1), ROAD(2), RIVER(DEATH_COST), GOAL(1), START(1);
+
+        private int cost;
+
+        TileType(int cost) {
+            this.cost = cost;
         }
-        this.type = type;
-        this.row = row;
-        this.col = col;
-        this.cost = cost; 
-        this.hasCar = hasCar;
-        this.hasLog = hasLog;
-        this.hasTree = hasTree;
-        this.hasLilyPad = hasLilyPad;
+
+        public int getCost() {
+            return this.cost;
+        }
+    }
+    enum TileObject {
+        CAR(EnumSet.of(TileType.ROAD), DEATH_COST),
+        LOG(EnumSet.of(TileType.RIVER), 1),
+        TREE(EnumSet.of(TileType.GRASS), 1),
+        LILYPAD(EnumSet.of(TileType.RIVER), 1),
+        NONE(EnumSet.allOf(TileType.class), 1);
+
+        private final Set<TileType> allowedTiles;
+        private final int cost;
+
+        TileObject(Set<TileType> allowedTiles, int cost) {
+            this.allowedTiles = allowedTiles;
+            this.cost = cost;
+        }
+
+        public Set<TileType> getAllowedTiles() { 
+            return allowedTiles; 
+        }
+        public int getCost() { 
+            return cost; 
+        }
+
+        public boolean canBeOn(TileType type) {
+            return allowedTiles.contains(type);
+        }
     }
 
-    public String getType() {
-        return this.type;
+    Node(TileType tileType, int row, int col, TileObject tileObject) {
+        this.tileType = tileType;
+        this.row = row;
+        this.col = col;
+        if (tileObject.canBeOn(tileType)) {
+            this.cost = tileObject.getCost();
+        }
+        this.tileObject = tileObject;
+    }
+
+    public TileType getType() {
+        return this.tileType;
     }
 
     public int getRow() {
@@ -35,24 +73,12 @@ public class Node {
         return this.col;
     }
 
-    public boolean getHasCar() {
-        return this.hasCar;
-    }
-
-    public boolean getHasLog() {
-        return this.hasLog;
-    }
-
-    public boolean getHasTree() {
-        return this.hasTree;
-    }
-
-    public boolean getHasLilyPad() {
-        return this.hasLilyPad;
-    }
-
     public int getCost() {
-        return this.cost;
+        return this.tileType.getCost();
+    }
+
+    public TileObject getTileObject() {
+        return this.tileObject;
     }
 
     public String getID() {
@@ -60,25 +86,14 @@ public class Node {
     }
 
     public void setCost(int cost) {
-        this.cost = cost;
+        this.tileType = cost;
     }
 
-    public void setHasCar(boolean hasCar) {
-        this.hasCar = hasCar;
+    public void setTileObject(TileObject tileObject) {
+        this.tileObject = tileObject;
     }
 
-    public boolean setHasLog(boolean hasLog) {
-        return this.hasLog = hasLog;
-    }
-
-    public boolean setHasTree(boolean hasTree) {
-        return this.hasTree = hasTree;
-    }
-
-    public boolean setHasLilyPad(boolean hasLilyPad) {
-        return this.hasLilyPad = hasLilyPad;
-    }
-
+    
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Node)) {
