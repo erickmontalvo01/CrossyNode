@@ -6,31 +6,39 @@ public class TestEdge{
     private Edge edge1;
     private Edge edge2;
     private Edge edge3;
+    private Edge edge4;
+    private Node node1;
+    private Node node2;
+    private Node node3;
 
     @BeforeEach
     public void setUp(){
-        edge1 = new Edge("default", 10);
-        edge2 = new Edge("default", 10);
-        edge3 = new Edge("not default", 10);
+        node1 = new Node("grass", 0, 0, 1, false, false, false, false);
+        node2 = new Node("grass", 1, 0, 1, false, false, false, false);
+        node3 = new Node("grass", 2, 0, 1, false, false, false, false);
+        edge1 = new Edge(node1, node2);
+        edge2 = new Edge(node2, node1);
+        edge3 = new Edge(node2, node3);
+        edge4 = new Edge(node3, node2);
     }
 
 
     @Test
     public void testEquals(){
-        assertEquals(edge1, edge2);
+        assertFalse(edge1.equals(edge2));
     }
 
     @Test 
-    public void testEqualEdgesHaveSameHashCode(){
-        assertEquals(edge1.hashCode(), edge2.hashCode());
+    public void testEqualEdgesHaveDifferentHashCode(){
+        assertFalse(edge1.hashCode() == edge2.hashCode());
     }
 
     @Test 
-    public void testAddingEqualEdgeToHashSetDoesNothing(){
+    public void testSwapToAndFromNodesNotEqual(){
         Set<Edge> set = new HashSet<>();
         set.add(edge1);
         set.add(edge2);
-        assertEquals(1, set.size());
+        assertEquals(2, set.size());
     }
 
     @Test 
@@ -43,20 +51,7 @@ public class TestEdge{
 
     @Test
     public void testNotEquals(){
-        assertFalse(edge1.equals(edge3));
-    }
-
-    @Test 
-    public void testZeroAndNegativeWeight(){
-        assertAll(
-            ()-> assertThrows(IllegalArgumentException.class, ()-> new Edge("default", 0)),
-            ()-> assertThrows(IllegalArgumentException.class, ()-> new Edge("default", -1))
-        );
-    }
-
-    @Test 
-    public void testEmptyDestination(){
-        assertThrows(IllegalArgumentException.class, ()-> new Edge(" ", 10));
+        assertFalse(edge4.equals(edge3));
     }
 
     @Test 
@@ -66,6 +61,16 @@ public class TestEdge{
             ()-> assertThrows(IllegalArgumentException.class, ()-> edge1.setWeight(-1)),
             ()-> assertEquals(10, edge1.getWeight())
         );
+    }
+
+    @Test 
+    public void testEdgeEqualsItself(){
+        assertTrue(edge1.equals(edge1));
+    }
+
+    @Test 
+    public void testNullDestinationThrowsNull(){
+        assertThrows(NullPointerException.class, ()-> new Edge(node1, null));
     }
 
 }
