@@ -9,9 +9,15 @@ public class TestNode{
 
     @BeforeEach 
     public void setUp(){
-        node1 = new Node("grass", 0, 0, 1, false, false, false, false);
-        node2 = new Node("grass", 1, 0, 1, false, false, false, false);
-        node3 = new Node("grass", 2, 0, 1, false, false, false, false);
+        node1 = new Node(TileType.GRASS, 0, 0, TileObject.NONE);
+        node2 = new Node(GRASS, 1, 0, NONE);
+        node3 = new Node(GRASS, 0, 0, NONE);
+    }
+
+
+    @Test 
+    public void testNonPositiveCostThrowsError(){
+
     }
 
 

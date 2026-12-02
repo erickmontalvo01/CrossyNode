@@ -76,7 +76,7 @@ public class Node {
     }
 
     public int getCost() {
-        return this.tileType.getCost();
+        return this.cost;
     }
 
     public TileObject getTileObject() {
