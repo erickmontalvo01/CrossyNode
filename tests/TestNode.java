@@ -9,9 +9,9 @@ public class TestNode{
 
     @BeforeEach 
     public void setUp(){
-        node1 = new Node(TileType.GRASS, 0, 0, TileObject.NONE);
-        node2 = new Node(GRASS, 1, 0, NONE);
-        node3 = new Node(GRASS, 0, 0, NONE);
+        node1 = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
+        node2 = new Node(Node.TileType.GRASS, 1, 0, Node.TileObject.NONE);
+        node3 = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
     }
 
 
