@@ -1,6 +1,5 @@
 import java.util.Set;
 import java.util.EnumSet;
-import java.util.HashSet;
 
 public class Node {
 
@@ -51,11 +50,14 @@ public class Node {
         }
     }
 
-    Node(TileType tileType, int row, int col, TileObject tileObject) {
+    public Node(TileType tileType, int row, int col, TileObject tileObject) {
         this.tileType = tileType;
         this.row = row;
         this.col = col;
         if (tileObject.canBeOn(tileType)) {
+            if(tileObject == TileObject.NONE){
+                this.cost = tileType.getCost();
+            }
             this.cost = tileObject.getCost();
         }
         this.tileObject = tileObject;
@@ -85,12 +87,16 @@ public class Node {
         return row + "," + col;
     }
 
-    public void setCost(int cost) {
-        this.tileType = cost;
+    private void setCost(int cost) {
+        this.cost = cost;
     }
 
     public void setTileObject(TileObject tileObject) {
         this.tileObject = tileObject;
+        if(tileObject == TileObject.NONE){
+            setCost(tileType.getCost());
+        }
+        setCost(tileObject.getCost());
     }
 
     
