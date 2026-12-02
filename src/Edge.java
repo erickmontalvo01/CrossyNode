@@ -3,15 +3,15 @@ public class Edge {
     private final String destination;
     private int weight;
 
-    public Edge(String destination, int weight) {
-        if (destination.isBlank()) {
-            throw new IllegalArgumentException("Destination cannot be blank.");
+    public Edge(Node a, Node b) {
+        if (a == null || b == null) {
+            throw new NullPointerException("Node(s) cannot be null.");
         }
         if (weight <= 0) {
             throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
         }
-        this.destination = destination;
-        this.weight = weight;
+        this.destination = a.getID() + "->" + b.getID();
+        this.weight = b.getCost();
     }
 
     public String getDestination() { 
