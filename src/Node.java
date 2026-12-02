@@ -8,7 +8,7 @@ public class Node {
     private final int col;
     private int cost;
     private TileObject tileObject;
-    private static final int DEATH_COST = 1000;
+    public static final int DEATH_COST = 1000;
 
     enum TileType {
         GRASS(1), ROAD(2), RIVER(DEATH_COST), GOAL(1), START(1);
@@ -54,16 +54,22 @@ public class Node {
         this.tileType = tileType;
         this.row = row;
         this.col = col;
+
+        // if the tile object is compatible with the tile, then keep it. Otherwise set to NONE
         if (tileObject.canBeOn(tileType)) {
-            if(tileObject == TileObject.NONE){
+            this.tileObject = tileObject;
+        } else{
+            this.tileObject = TileObject.NONE;
+        }
+        // if the tile object is NONE, retain the tile type's cost. Otherwise set as cost of the object
+        if(tileObject == TileObject.NONE){
                 this.cost = tileType.getCost();
-            }
+        } else{
             this.cost = tileObject.getCost();
         }
-        this.tileObject = tileObject;
     }
 
-    public TileType getType() {
+    public TileType getTileType() {
         return this.tileType;
     }
 
@@ -105,7 +111,7 @@ public class Node {
         if (!(o instanceof Node)) {
             return false;
         }
-        return this.getID() == (((Node) o).getID());
+        return this.getID().equals((((Node) o).getID()));
     }
 
     @Override
