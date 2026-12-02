@@ -7,9 +7,7 @@ public class Edge {
         if (a == null || b == null) {
             throw new NullPointerException("Node(s) cannot be null.");
         }
-        if (weight <= 0) {
-            throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
-        }
+
         this.destination = a.getID() + "->" + b.getID();
         this.weight = b.getCost();
     }
