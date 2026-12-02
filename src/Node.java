@@ -52,7 +52,7 @@ public class Node {
     }
 
     public int getCost() {
-        return this.getCost();
+        return this.cost;
     }
 
     public String getID() {
