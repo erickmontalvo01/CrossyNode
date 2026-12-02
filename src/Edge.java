@@ -1,13 +1,16 @@
 public class Edge {
     
     private final String destination;
+    private final Node a;
+    private final Node b;
     private int weight;
 
     public Edge(Node a, Node b) {
         if (a == null || b == null) {
             throw new NullPointerException("Node(s) cannot be null.");
         }
-
+        this.a = a;
+        this.b = b;
         this.destination = a.getID() + "->" + b.getID();
         this.weight = b.getCost();
     }
@@ -25,6 +28,11 @@ public class Edge {
             throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
         }
         this.weight = weight;
+    }
+
+    public void updateWeight(Node.TileObject tileObject) {
+        this.b.setTileObject(tileObject);
+        this.setWeight(b.getCost());
     }
 
     @Override
