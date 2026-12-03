@@ -1,81 +1,103 @@
 import java.util.Map;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Set;
 import java.util.HashSet;
 
 public class Graph {
 
-    public Map<Node, Set<Edge>> adjacencyMap;
+    private Map<Node, Set<Edge>> adjacencyMap;
 
     public Graph() {
         this.adjacencyMap = new HashMap<>();
     }
 
-    public void checkNode(Node node){
-        if(node == null){
-            throw new NullPointerException("Node cannot be null.");
-        }
-        if(!adjacencyMap.containsKey(node)){
+    private void checkNode(Node node){
+        if(!hasNode(node)){
             throw new IllegalArgumentException("Node is not in the map.");
         }
     }
 
-    public int getWeight(Node node){
+    public int getNodeCost(Node node){
         checkNode(node);
         return node.getCost();
     }
 
-    public void getNodes(){
-
+    public Set<Node> getNodes(){
+        return Collections.unmodifiableSet(adjacencyMap.keySet());
     }
 
-    public Set<Edge> getNeighbors(Node node){
+    public Set<Edge> getEdges(Node node){
         checkNode(node);
-        return adjacencyMap.get(node);
+        return Collections.unmodifiableSet(adjacencyMap.get(node));
     }
 
     public boolean addEdge(Node a, Node b) {
         checkNode(a);
         checkNode(b);
-        adjacencyMap.get(a).add(new Edge(a, b));
-        adjacencyMap.get(b).add(new Edge(b, a));
-        return true;
+        if(a.equals(b)){
+            throw new IllegalArgumentException("Cannot create edge from a node to itself.");
+        }
+        boolean added1 = adjacencyMap.get(a).add(new Edge(a, b)); 
+        boolean added2 = adjacencyMap.get(b).add(new Edge(b, a));
+        return added1 && added2;
     }
 
     public boolean removeEdge(Node a, Node b){
         checkNode(a);
         checkNode(b);
-        adjacencyMap.get(a).remove(new Edge(a, b));
-        adjacencyMap.get(b).remove(new Edge(b, a));
-        return false;
+        boolean removed1 = adjacencyMap.get(a).remove(new Edge(a, b));
+        boolean removed2 = adjacencyMap.get(b).remove(new Edge(b, a));
+        return removed1 && removed2;
     }
 
-    public boolean updateWeight(){
+    public boolean updateWeight(Node a, Node b, Node.TileObject tileObject){
+        checkNode(a);
+        checkNode(b);
+        if(tileObject == null){
+            throw new NullPointerException("Tile Object cannot be null.");
+        }
+        Edge match = new Edge(a, b);
+        for (Edge edge : adjacencyMap.get(a)){
+            if(edge.equals(match)){
+                return edge.updateWeight(tileObject);
+            }
+        }
         return false;
     }
 
     public boolean hasEdge(Node a, Node b){
-        checkNode(a);
-        checkNode(b);
+        if(!hasNode(a) || !hasNode(b)){
+            return false;
+        }
         return adjacencyMap.get(a).contains(new Edge(a, b)) && adjacencyMap.get(b).contains(new Edge(b, a));
     }
 
     public boolean addNode(Node node){
         if(node == null){
-            throw new NullPointerException("Cannot add null node.");
+            throw new NullPointerException("Node cannot be null.");
         }
-        if(adjacencyMap.containsKey(node)){
+        if(hasNode(node)){
             throw new IllegalArgumentException("Cannot add node that already exists.");
         }
         adjacencyMap.put(node, new HashSet<Edge>());
         return true;
     }
 
-    public boolean hasNode(){
-        return false;
+    public boolean hasNode(Node node){
+        if(node == null){
+            throw new NullPointerException("Node cannot be null.");
+        }
+        return adjacencyMap.containsKey(node);
     }
 
-    public boolean removeNode(){
-        return false;
+    public boolean removeNode(Node node){
+        checkNode(node);
+        Set<Edge> edges = new HashSet<>(getEdges(node));
+        for(Edge edge : edges){
+            removeEdge(node, edge.getB());
+        }
+        adjacencyMap.remove(node);
+        return !hasNode(node);
     }
 }

@@ -41,6 +41,7 @@ Since cars move predictably, you can make the weights smarter. Mark a tile dange
 
 Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place. Every edge into a tile must carry that tile's cost.
 
+Nodes are created only in the `World` class, so that no second `Node` object can exist for a position that already has one in the graph. Nodes are equal when their row and column match, so a duplicate at the same position would pass the graph's checks and be accepted by its methods, but it would not be the graph's own instance, and changes made through it would not appear in the graph. All other code retrieves existing nodes from `World` by position. (Unit tests may create nodes directly to build small test graphs.)
 
 ## How to Compile and Run
 
