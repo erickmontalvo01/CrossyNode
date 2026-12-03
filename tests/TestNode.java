@@ -42,38 +42,54 @@ public class TestNode{
         createIncompatibles();
         assertAll(
             ()-> assertEquals(Node.TileObject.NONE, nodeA.getTileObject()), // GRASS w LOG
+            ()-> assertEquals(1, nodeA.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeB.getTileObject()), // GRASS w LILYPAD
+            ()-> assertEquals(1, nodeB.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeC.getTileObject()), // GRASS w CAR
+            ()-> assertEquals(1, nodeC.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeD.getTileObject()), // ROAD w TREE
+            ()-> assertEquals(2, nodeD.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeE.getTileObject()), // ROAD w LOG
+            ()-> assertEquals(2, nodeE.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeF.getTileObject()), // ROAD w LILYPAD
+            ()-> assertEquals(2, nodeF.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeG.getTileObject()), // RIVER w CAR
+            ()-> assertEquals(Node.DEATH_COST, nodeG.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeH.getTileObject()), // RIVER w TREE
+            ()-> assertEquals(Node.DEATH_COST, nodeH.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeI.getTileObject()), // START w TREE
+            ()-> assertEquals(1, nodeI.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeJ.getTileObject()), // START w CAR
+            ()-> assertEquals(1, nodeJ.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeK.getTileObject()), // START w LOG
+            ()-> assertEquals(1, nodeK.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeL.getTileObject()), // START w LILYPAD
+            ()-> assertEquals(1, nodeL.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeM.getTileObject()), // GOAL w TREE
+            ()-> assertEquals(1, nodeM.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeN.getTileObject()), // GOAL w CAR
+            ()-> assertEquals(1, nodeN.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeO.getTileObject()), // GOAL w LOG
-            ()-> assertEquals(Node.TileObject.NONE, nodeP.getTileObject()) // GOAL w LILYPAD
+            ()-> assertEquals(1, nodeO.getCost()),
+            ()-> assertEquals(Node.TileObject.NONE, nodeP.getTileObject()), // GOAL w LILYPAD
+            ()-> assertEquals(1, nodeP.getCost())
 
         );
     }
 
     @Test 
     public void testDifferentNodesNotEqual(){
-        assertFalse(node1.equals(node2));
+        assertAll(
+            ()-> assertFalse(node1.equals(node2)),
+            ()-> assertFalse(node1.equals("Hello")),
+            ()-> assertFalse(node1.equals(5)),
+            ()-> assertFalse(node1.equals(null))
+        );
     }
 
     @Test 
     public void testNodeEqualsItself(){
         assertTrue(node1.equals(node1));
-    }
-
-    @Test 
-    public void testNodeHashCodeEqualsItself(){
-        assertTrue(node1.hashCode() == node1.hashCode());
     }
 
     @Test 
@@ -92,17 +108,17 @@ public class TestNode{
     @Test 
     public void testSetTileObjectChangesObjectAndCost(){
         // Test that setTileObject() properly changes the object on the tile and its cost
-        node3.setTileObject(Node.TileObject.CAR);
-        node4.setTileObject(Node.TileObject.NONE);
-        node5.setTileObject(Node.TileObject.LOG);
-        node6.setTileObject(Node.TileObject.NONE);
         assertAll(
+            ()-> assertTrue(node3.setTileObject(Node.TileObject.CAR)),
             ()-> assertEquals(Node.TileObject.CAR, node3.getTileObject()),
             ()-> assertEquals(Node.DEATH_COST, node3.getCost()),
+            ()-> assertTrue(node4.setTileObject(Node.TileObject.NONE)),
             ()-> assertEquals(Node.TileObject.NONE, node4.getTileObject()),
             ()-> assertEquals(2, node4.getCost()),
+            ()-> assertTrue(node5.setTileObject(Node.TileObject.LOG)),
             ()-> assertEquals(Node.TileObject.LOG, node5.getTileObject()),
             ()-> assertEquals(1, node5.getCost()),
+            ()-> assertTrue(node6.setTileObject(Node.TileObject.NONE)),
             ()-> assertEquals(Node.TileObject.NONE, node6.getTileObject()),
             ()-> assertEquals(Node.DEATH_COST, node6.getCost())
         );
@@ -113,15 +129,48 @@ public class TestNode{
         // Test that attempting to change a tile's object to an incompatible one leaves it unchanged
         assertAll(
             ()-> assertFalse(node2.setTileObject(Node.TileObject.CAR)),
-            ()-> assertEquals(2, node3.getCost())
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertEquals(1, node2.getCost())
         );
         assertAll(
             ()-> assertFalse(node2.setTileObject(Node.TileObject.LOG)),
-            ()-> assertEquals(2, node3.getCost())
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertEquals(1, node2.getCost())
         );
         assertAll(
             ()-> assertFalse(node2.setTileObject(Node.TileObject.LILYPAD)),
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertEquals(1, node2.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node3.setTileObject(Node.TileObject.TREE)),
+            ()-> assertEquals(Node.TileObject.NONE, node3.getTileObject()),
             ()-> assertEquals(2, node3.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node3.setTileObject(Node.TileObject.LOG)),
+            ()-> assertEquals(Node.TileObject.NONE, node3.getTileObject()),
+            ()-> assertEquals(2, node3.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node3.setTileObject(Node.TileObject.LILYPAD)),
+            ()-> assertEquals(Node.TileObject.NONE, node3.getTileObject()),
+            ()-> assertEquals(2, node3.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node6.setTileObject(Node.TileObject.CAR)),
+            ()-> assertEquals(Node.TileObject.LOG, node6.getTileObject()),
+            ()-> assertEquals(1, node6.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node6.setTileObject(Node.TileObject.TREE)),
+            ()-> assertEquals(Node.TileObject.LOG, node6.getTileObject()),
+            ()-> assertEquals(1, node6.getCost())
+        );
+        assertAll(
+            ()-> assertFalse(node5.setTileObject(Node.TileObject.CAR)),
+            ()-> assertEquals(Node.TileObject.NONE, node5.getTileObject()),
+            ()-> assertEquals(Node.DEATH_COST, node5.getCost())
         );
     }
 
@@ -135,22 +184,30 @@ public class TestNode{
 
     @Test
     public void testChangingObjectDoesNotChangeHashCode(){
+        Set<Node> set = new HashSet<>();
+        set.add(node3);
         int temp = node3.hashCode();
-        node3.setTileObject(Node.TileObject.NONE);
-        assertEquals(temp, node3.hashCode());
-    }
-
-    @Test 
-    public void testIsBlockedReturnsProperly(){
+        node3.setTileObject(Node.TileObject.CAR);
         assertAll(
-            ()-> assertTrue(node4.isDeadly()),
-            ()-> assertFalse(node1.isDeadly()),
-            ()-> assertTrue(node5.isDeadly())
+            ()-> assertEquals(temp, node3.hashCode()),
+            ()-> assertTrue(set.contains(node3))
         );
+
     }
 
     @Test 
     public void testIsDeadlyReturnsProperly(){
+        assertAll(
+            ()-> assertTrue(node4.isDeadly()),
+            ()-> assertFalse(node1.isDeadly()),
+            ()-> assertTrue(node5.isDeadly()),
+            ()-> assertFalse(node6.isDeadly()),
+            ()-> assertFalse(node7.isDeadly())
+        );
+    }
+
+    @Test 
+    public void testIsBlockedReturnsProperly(){
         assertAll(
             ()-> assertTrue(node2.isBlocked()),
             ()-> assertFalse(node1.isBlocked())

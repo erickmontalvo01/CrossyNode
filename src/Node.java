@@ -13,7 +13,7 @@ public class Node {
     enum TileType {
         GRASS(1), ROAD(2), RIVER(DEATH_COST), GOAL(1), START(1);
 
-        private int cost;
+        private final int cost;
 
         TileType(int cost) {
             this.cost = cost;
