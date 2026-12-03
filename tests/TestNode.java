@@ -39,7 +39,7 @@ public class TestNode{
     @Test 
     public void testIncompatibleTileObjectsSetToNone(){
         //Test that any incompatible object assignments get reassigned to NONE at creation
-        setUpIncompatibles();
+        createIncompatibles();
         assertAll(
             ()-> assertEquals(Node.TileObject.NONE, nodeA.getTileObject()), // GRASS w LOG
             ()-> assertEquals(Node.TileObject.NONE, nodeB.getTileObject()), // GRASS w LILYPAD
@@ -78,6 +78,7 @@ public class TestNode{
 
     @Test 
     public void testNodeGetters(){
+        // Test that all the getter methods return the proper characteristics
         assertAll(
            ()-> assertEquals(Node.TileType.GRASS, node1.getTileType()),
            ()-> assertEquals(Node.TileObject.NONE, node1.getTileObject()),
@@ -90,23 +91,56 @@ public class TestNode{
 
     @Test 
     public void testSetTileObjectChangesObjectAndCost(){
+        // Test that setTileObject() properly changes the object on the tile and its cost
         node3.setTileObject(Node.TileObject.CAR);
         node4.setTileObject(Node.TileObject.NONE);
+        node5.setTileObject(Node.TileObject.LOG);
+        node6.setTileObject(Node.TileObject.NONE);
         assertAll(
             ()-> assertEquals(Node.TileObject.CAR, node3.getTileObject()),
             ()-> assertEquals(Node.DEATH_COST, node3.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, node4.getTileObject()),
-            ()-> assertEquals(2, node3.getCost())
+            ()-> assertEquals(2, node4.getCost()),
+            ()-> assertEquals(Node.TileObject.LOG, node5.getTileObject()),
+            ()-> assertEquals(1, node5.getCost()),
+            ()-> assertEquals(Node.TileObject.NONE, node6.getTileObject()),
+            ()-> assertEquals(Node.DEATH_COST, node6.getCost())
         );
     }
 
     @Test
     public void testSettingIncompatibleTileObjectReassignsToNone(){
-        node3.setTileObject(Node.TileObject.TREE);
+        // Test that attempting to change a tile's object to an incompatible one leaves it unchanged
+        node2.setTileObject(Node.TileObject.CAR);
         assertAll(
-            ()-> assertEquals(Node.TileObject.NONE, node3.getTileObject()),
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
             ()-> assertEquals(2, node3.getCost())
         );
+        node2.setTileObject(Node.TileObject.LOG);
+        assertAll(
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertEquals(2, node3.getCost())
+        );
+        node2.setTileObject(Node.TileObject.LILYPAD);
+        assertAll(
+            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertEquals(2, node3.getCost())
+        );
+    }
+
+    @Test 
+    public void testRejectNegativeCoordinates(){
+        assertAll(
+            ()-> assertThrows(IllegalArgumentException.class, ()-> new Node(Node.TileType.GRASS, -1, 0, Node.TileObject.NONE)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> new Node(Node.TileType.GRASS, 0, -1, Node.TileObject.NONE))
+        );
+    }
+
+    @Test
+    public void testChangingObjectDoesNotChangeHashCode(){
+        int temp = node3.hashCode();
+        node3.setTileObject(Node.TileObject.NONE);
+        assertEquals(temp, node3.hashCode());
     }
 
 
@@ -117,7 +151,7 @@ public class TestNode{
 
 
 // Helper Methods
-    public void setUpIncompatibles(){
+    public void createIncompatibles(){
         nodeA = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.LOG);
         nodeB = new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.LILYPAD);
         nodeC = new Node(Node.TileType.GRASS, 0, 2, Node.TileObject.CAR);

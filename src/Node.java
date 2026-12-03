@@ -51,6 +51,9 @@ public class Node {
     }
 
     public Node(TileType tileType, int row, int col, TileObject tileObject) {
+        if(row < 0 || col < 0){
+            throw new IllegalArgumentException("Coordinates cannot be negative.");
+        }
         this.tileType = tileType;
         this.row = row;
         this.col = col;
@@ -98,11 +101,16 @@ public class Node {
     }
 
     public void setTileObject(TileObject tileObject) {
-        this.tileObject = tileObject;
-        if(tileObject == TileObject.NONE){
-            setCost(tileType.getCost());
+        // If the object can be on the tile, keep it. Otherwise do nothing
+        if(tileObject.canBeOn(this.tileType)){
+            this.tileObject = tileObject;
         }
-        setCost(tileObject.getCost());
+        // If the object is NONE, set cost to tile type's. Otherwise set to cost of object
+        if(this.tileObject == TileObject.NONE){
+            setCost(this.tileType.getCost());
+        } else{
+            setCost(this.tileObject.getCost());
+        }
     }
 
     
