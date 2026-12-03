@@ -31,8 +31,8 @@ public class Edge {
         return this.b.getCost();
     }
 
-    public void updateWeight(Node.TileObject tileObject) {
-        this.b.setTileObject(tileObject);
+    public boolean updateWeight(Node.TileObject tileObject) {
+        return this.b.setTileObject(tileObject);
     }
 
     @Override
