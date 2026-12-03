@@ -109,21 +109,18 @@ public class TestNode{
     }
 
     @Test
-    public void testSettingIncompatibleTileObjectReassignsToNone(){
+    public void testSettingIncompatibleTileObjectLeavesUnchanged(){
         // Test that attempting to change a tile's object to an incompatible one leaves it unchanged
-        node2.setTileObject(Node.TileObject.CAR);
         assertAll(
-            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertFalse(node2.setTileObject(Node.TileObject.CAR)),
             ()-> assertEquals(2, node3.getCost())
         );
-        node2.setTileObject(Node.TileObject.LOG);
         assertAll(
-            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertFalse(node2.setTileObject(Node.TileObject.LOG)),
             ()-> assertEquals(2, node3.getCost())
         );
-        node2.setTileObject(Node.TileObject.LILYPAD);
         assertAll(
-            ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
+            ()-> assertFalse(node2.setTileObject(Node.TileObject.LILYPAD)),
             ()-> assertEquals(2, node3.getCost())
         );
     }
@@ -143,11 +140,30 @@ public class TestNode{
         assertEquals(temp, node3.hashCode());
     }
 
+    @Test 
+    public void testIsBlockedReturnsProperly(){
+        assertAll(
+            ()-> assertTrue(node4.isDeadly()),
+            ()-> assertFalse(node1.isDeadly()),
+            ()-> assertTrue(node5.isDeadly())
+        );
+    }
 
+    @Test 
+    public void testIsDeadlyReturnsProperly(){
+        assertAll(
+            ()-> assertTrue(node2.isBlocked()),
+            ()-> assertFalse(node1.isBlocked())
+        );
+    }
 
-
-
-
+    @Test 
+    public void testNullTileTypeOrTileObjectThrowsNull(){
+        assertAll(
+            ()-> assertThrows(NullPointerException.class, ()-> new Node(null, 0, 0, Node.TileObject.NONE)),
+            ()-> assertThrows(NullPointerException.class, ()-> new Node(Node.TileType.GRASS, 0, 0, null))
+        );
+    }
 
 
 // Helper Methods

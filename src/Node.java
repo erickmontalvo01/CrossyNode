@@ -51,6 +51,9 @@ public class Node {
     }
 
     public Node(TileType tileType, int row, int col, TileObject tileObject) {
+        if(tileType == null || tileObject == null){
+            throw new NullPointerException("Neither TileType or TileObject can be null");
+        }
         if(row < 0 || col < 0){
             throw new IllegalArgumentException("Coordinates cannot be negative.");
         }
@@ -68,7 +71,7 @@ public class Node {
         if(tileObject == TileObject.NONE){
                 this.cost = tileType.getCost();
         } else{
-            this.cost = tileObject.getCost();
+            this.cost = this.tileObject.getCost();
         }
     }
 
@@ -100,10 +103,12 @@ public class Node {
         this.cost = cost;
     }
 
-    public void setTileObject(TileObject tileObject) {
+    public boolean setTileObject(TileObject tileObject) {
+        boolean didObjectChange = false;
         // If the object can be on the tile, keep it. Otherwise do nothing
         if(tileObject.canBeOn(this.tileType)){
             this.tileObject = tileObject;
+            didObjectChange = true;
         }
         // If the object is NONE, set cost to tile type's. Otherwise set to cost of object
         if(this.tileObject == TileObject.NONE){
@@ -111,6 +116,7 @@ public class Node {
         } else{
             setCost(this.tileObject.getCost());
         }
+        return didObjectChange;
     }
 
     
@@ -125,5 +131,13 @@ public class Node {
     @Override
     public int hashCode() {
         return this.getID().hashCode();
+    }
+
+    public boolean isDeadly(){
+        return this.cost == DEATH_COST;
+    }
+
+    public boolean isBlocked(){
+        return this.getTileObject().equals(Node.TileObject.TREE);
     }
 }
