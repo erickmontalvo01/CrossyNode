@@ -68,8 +68,8 @@ public class Node {
             this.tileObject = TileObject.NONE;
         }
         // if the tile object is NONE, retain the tile type's cost. Otherwise set as cost of the object
-        if(tileObject == TileObject.NONE){
-                this.cost = tileType.getCost();
+        if(this.tileObject == TileObject.NONE){
+            this.cost = tileType.getCost();
         } else{
             this.cost = this.tileObject.getCost();
         }
