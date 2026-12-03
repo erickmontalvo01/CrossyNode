@@ -3,36 +3,36 @@ public class Edge {
     private final String destination;
     private final Node a;
     private final Node b;
-    private int weight;
 
     public Edge(Node a, Node b) {
         if (a == null || b == null) {
             throw new NullPointerException("Node(s) cannot be null.");
         }
+        if (a.equals(b)) {
+            throw new IllegalArgumentException("Node cannot be adjaecent to itself.");
+        }
         this.a = a;
         this.b = b;
         this.destination = a.getID() + "->" + b.getID();
-        this.weight = b.getCost();
     }
 
+    public Node getA() {
+        return this.a;
+    }
+
+    public Node getB() {
+        return this.b;
+    }
     public String getDestination() { 
         return this.destination; 
     }
 
     public int getWeight() {
-        return this.weight;
-    }
-
-    public void setWeight(int weight) {
-        if (weight <= 0) {
-            throw new IllegalArgumentException("Weight cannot be less than or equal to zero.");
-        }
-        this.weight = weight;
+        return this.b.getCost();
     }
 
     public void updateWeight(Node.TileObject tileObject) {
         this.b.setTileObject(tileObject);
-        this.setWeight(b.getCost());
     }
 
     @Override

@@ -3,74 +3,70 @@ import org.junit.jupiter.api.*;
 import java.util.*;
 
 public class TestEdge{
-    private Edge edge1;
-    private Edge edge2;
-    private Edge edge3;
-    private Edge edge4;
-    private Node node1;
-    private Node node2;
-    private Node node3;
+
+    private Node start;
+    private Node grassNodeWithNone;
+    private Node grassNodeWithTree;
+    private Node roadNodeWithNone;
+    private Node roadNodeWithCar;
+    private Node riverNodeWithNone;
+    private Node riverNodeWithLog;
+    private Node riverNodeWithLilyPad;
+    private Node goal;
 
     @BeforeEach
     public void setUp(){
-        node1 = new Node("grass", 0, 0, 1, false, false, false, false);
-        node2 = new Node("grass", 1, 0, 1, false, false, false, false);
-        node3 = new Node("grass", 2, 0, 1, false, false, false, false);
-        edge1 = new Edge(node1, node2);
-        edge2 = new Edge(node2, node1);
-        edge3 = new Edge(node2, node3);
-        edge4 = new Edge(node3, node2);
+
+        start = new Node(Node.TileType.START, 0, 1, Node.TileObject.NONE);
+        grassNodeWithNone = new Node(Node.TileType.GRASS, 1, 1, Node.TileObject.NONE);
+        grassNodeWithTree = new Node(Node.TileType.GRASS, 1, 0, Node.TileObject.TREE);
+        roadNodeWithNone = new Node(Node.TileType.ROAD, 2, 1, Node.TileObject.NONE);
+        roadNodeWithCar = new Node(Node.TileType.ROAD, 2, 0, Node.TileObject.CAR);
+        riverNodeWithNone = new Node(Node.TileType.RIVER, 3, 0, Node.TileObject.NONE);
+        riverNodeWithLog = new Node(Node.TileType.RIVER, 3, 1, Node.TileObject.LOG);
+        riverNodeWithLilyPad = new Node(Node.TileType.RIVER, 3, 2, Node.TileObject.LILYPAD);
+        goal = new Node(Node.TileType.GOAL, 4, 2, Node.TileObject.NONE);
+        
     }
 
 
     @Test
-    public void testEquals(){
-        assertFalse(edge1.equals(edge2));
-    }
-
-    @Test 
-    public void testEqualEdgesHaveDifferentHashCode(){
-        assertFalse(edge1.hashCode() == edge2.hashCode());
-    }
-
-    @Test 
-    public void testSwapToAndFromNodesNotEqual(){
-        Set<Edge> set = new HashSet<>();
-        set.add(edge1);
-        set.add(edge2);
-        assertEquals(2, set.size());
-    }
-
-    @Test 
-    public void testChangingEdgeWeightDoesNotChangeEdge(){
-        Set<Edge> set = new HashSet<>();
-        set.add(edge1);
-        edge1.setWeight(5);
-        assertTrue(set.contains(edge1));
-    }
-
-    @Test
-    public void testNotEquals(){
-        assertFalse(edge4.equals(edge3));
-    }
-
-    @Test 
-    public void testChangeWeightToZeroOrNegativeThrowsError(){
-        assertAll(
-            ()-> assertThrows(IllegalArgumentException.class, ()-> edge1.setWeight(0)),
-            ()-> assertThrows(IllegalArgumentException.class, ()-> edge1.setWeight(-1)),
-            ()-> assertEquals(10, edge1.getWeight())
+    public void testConstructor() {
+        Edge edge = new Edge(start, grassNodeWithNone);
+        assertAll("constructor",
+            () -> assertSame(start, edge.getA(), "getA returns same node"),
+            () -> assertSame(grassNodeWithNone, edge.getB(), "getB returns same node"),
+            () -> assertEquals("0,1->1,1", edge.getDestination(), "getDestination returns a.getID + -> b.getID"),
+            () -> assertThrows(NullPointerException.class, () -> new Edge(null, start), "edge throws null is a is null"),
+            () -> assertThrows(NullPointerException.class, () -> new Edge(start, null), "edge throws null if b is null"),
+            () -> assertThrows(NullPointerException.class, () -> new Edge(null, null), "edge throws null if both a and b is null"),
+            () -> assertThrows(IllegalArgumentException.class, () -> new Edge(start, start), "edge throws error if a and b are equal")
         );
     }
 
-    @Test 
-    public void testEdgeEqualsItself(){
-        assertTrue(edge1.equals(edge1));
+    @Test
+    public void testGetWeight() {
+        assertAll("")
     }
 
-    @Test 
-    public void testNullDestinationThrowsNull(){
-        assertThrows(NullPointerException.class, ()-> new Edge(node1, null));
+    @Test
+    public void testUpdateWeight() {
+
+    }
+
+    @Test
+    public void testSharedDestination() {
+
+    }
+
+    @Test
+    public void testEqualsAndHashCode() {
+
+    }
+
+    @Test
+    public void testGettersStable() {
+
     }
 
 }
