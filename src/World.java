@@ -1,5 +1,6 @@
 import java.util.Set;
 import java.util.HashSet;
+import java.util.List;
 
 public class World {
 
@@ -14,29 +15,5 @@ public class World {
         return this.graph;
     }
 
-    public boolean dfs(Node start) {
-        if (marked.size() == this.graph.size()) {
-            return true;
-        } else {
-            marked.add(start);
-            for (Edge edge : this.graph.getEdges(start)) {
-                if (!marked.contains(edge.getB())) {
-                    dfs(edge.getB());
-                }
-            }
-        }
-        
-    }
 
-    public boolean dfs_iter() {
-        return false;
-    }
-
-    public boolean bfs() {
-        return false;
-    }
-
-    public boolean djikstra() {
-        return false;
-    }
 }
