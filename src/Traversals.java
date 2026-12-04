@@ -21,7 +21,7 @@ public class Traversals {
                 }
             }
         }
-        return Collections.reverse(path);
+        return path.reversed();
     }
 
     public static List<Node> dfs(Graph graph, Node start) {
