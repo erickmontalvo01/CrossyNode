@@ -38,6 +38,16 @@ public class TestGraph{
     }
 
     @Test 
+    public void testGetNeighbors(){
+        fillMapNodes(); 
+        assertEquals(new HashSet<>(), g.getNeighbors(node1));
+        fillMapEdges();
+        Set<Node> neighbors1 = new HashSet<>();
+        neighbors1.add(node2); neighbors1.add(node3);
+        assertEquals(neighbors1, g.getNeighbors(node1));
+    }
+
+    @Test 
     public void testAddNodeOnceWorksTwiceThrows(){
         // test that any kind of node can be added to the graph, and nodes cannot exist in a position
         // where a node already exists

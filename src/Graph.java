@@ -31,6 +31,14 @@ public class Graph {
         return Collections.unmodifiableSet(adjacencyMap.keySet());
     }
 
+    public Set<Node> getNeighbors(Node node){
+        Set<Node> neighbors = new HashSet<>();
+        for(Edge edge : getEdges(node)){
+            neighbors.add(edge.getB());
+        }
+        return neighbors;
+    }
+
     public Set<Edge> getEdges(Node node){
         checkNode(node);
         return Collections.unmodifiableSet(adjacencyMap.get(node));
