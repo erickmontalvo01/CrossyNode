@@ -18,6 +18,10 @@ public class Graph {
         }
     }
 
+    public int getSize(){
+        return adjacencyMap.keySet().size();
+    }
+
     public int getNodeCost(Node node){
         checkNode(node);
         return node.getCost();
@@ -30,6 +34,18 @@ public class Graph {
     public Set<Edge> getEdges(Node node){
         checkNode(node);
         return Collections.unmodifiableSet(adjacencyMap.get(node));
+    }
+
+    public Edge getEdge(Node a, Node b){
+        checkNode(a);
+        checkNode(b);
+        Set<Edge> edges = adjacencyMap.get(a);
+        for(Edge edge : edges){
+            if(edge.getDestination().equals(a.getID()+"->"+b.getID())){
+                return edge;
+            }
+        }
+        throw new IllegalArgumentException("No edge exists between these nodes.");
     }
 
     public boolean addEdge(Node a, Node b) {
@@ -51,19 +67,12 @@ public class Graph {
         return removed1 && removed2;
     }
 
-    public boolean updateWeight(Node a, Node b, Node.TileObject tileObject){
-        checkNode(a);
+    public boolean updateWeight(Node b, Node.TileObject tileObject){
         checkNode(b);
         if(tileObject == null){
             throw new NullPointerException("Tile Object cannot be null.");
         }
-        Edge match = new Edge(a, b);
-        for (Edge edge : adjacencyMap.get(a)){
-            if(edge.equals(match)){
-                return edge.updateWeight(tileObject);
-            }
-        }
-        return false;
+        return b.setTileObject(tileObject);
     }
 
     public boolean hasEdge(Node a, Node b){
