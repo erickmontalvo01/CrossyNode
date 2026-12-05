@@ -191,6 +191,10 @@ public class Traversals {
         return order;
     }
 
+    public static void dfsPlantTileObjects(Graph graph, Node start) {
+        
+    }
+
 
     public static List<Node> dfs(Graph graph, Node start) {
         Set<Node> visited = new HashSet<>();
