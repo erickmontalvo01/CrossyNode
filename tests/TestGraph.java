@@ -190,8 +190,7 @@ public class TestGraph{
 
     @Test 
     public void testRemoveEdge(){
-        fillMapNodes();
-        fillMapEdges();
+        fillMapNodes(); fillMapEdges();
         assertAll(
             ()-> assertTrue(g.removeEdge(node1, node2)),
             ()-> assertFalse(g.hasEdge(node1, node2)),
@@ -210,8 +209,7 @@ public class TestGraph{
     public void testRemoveAllEdges(){
         assertThrows(IllegalArgumentException.class, ()-> g.removeAllEdges(node1));
         assertThrows(NullPointerException.class, ()-> g.removeAllEdges(null));
-        fillMapNodes();
-        fillMapEdges();
+        fillMapNodes(); fillMapEdges();
         g.removeAllEdges(node1);
         assertEquals(new HashSet<Edge>(), g.getEdges(node1));
         g.removeAllEdges(node1);
@@ -222,8 +220,7 @@ public class TestGraph{
 
     @Test 
     public void testUpdateWeight(){
-        fillMapNodes();
-        fillMapEdges();
+        fillMapNodes(); fillMapEdges();
         assertAll(
             ()-> assertTrue(g.updateWeight(node3, Node.TileObject.CAR)),
             ()-> assertEquals(Node.DEATH_COST, g.getNodeCost(node3)),
@@ -319,6 +316,19 @@ public class TestGraph{
             ()-> assertTrue(g.addNode(node1)),
             ()-> assertEquals(new HashSet<>(), g.getEdges(node1))
         );
+    }
+
+    @Test 
+    public void testPlantTree(){
+        assertThrows(IllegalArgumentException.class, ()-> g.plantTree(0,0));
+        fillMapNodes(); fillMapEdges();
+        assertThrows(IllegalArgumentException.class, ()-> g.plantTree(-1, 0));
+        assertThrows(IllegalArgumentException.class, ()-> g.plantTree(0, -1));
+        assertThrows(IllegalArgumentException.class, ()-> g.plantTree(0,5));
+        g.plantTree(0,0);
+        assertEquals(Node.TileObject.TREE, node1.getTileObject());
+        assertEquals(new HashSet<Edge>(), g.getEdges(node1));
+        assertFalse(g.getEdges(node2).contains(new Edge(node2, node1)));
     }
 
 

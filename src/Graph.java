@@ -136,4 +136,13 @@ public class Graph {
         adjacencyMap.remove(node);
         return !hasNode(node);
     }
+
+    public void plantTree(int row, int col){
+        if(getNodeAtPosition(row, col).getTileType().equals(Node.TileType.GRASS)){
+            updateWeight(getNodeAtPosition(row, col), Node.TileObject.TREE);
+            removeAllEdges(getNodeAtPosition(row, col));
+            return;
+        }
+        throw new IllegalArgumentException("Cannot plant tree on a non-grass tile.");
+    }
 }
