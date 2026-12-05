@@ -198,6 +198,18 @@ public class Traversals {
     }
 
     public static List<Node> dfs(Graph graph, Node start, Predicate<Edge> canFollow) {
+        if (graph == null) {
+            throw new NullPointerException("Graph cannot be null.");
+        }
+        if (start == null) {
+            throw new NullPointerException("Start cannot be null.");
+        }
+        if (canFollow == null) {
+            throw new NullPointerException("Predicate cannot be null.");
+        }
+        if (!graph.hasNode(start)) {
+            throw new NullPointerException("Start is not in graph.");
+        }
         List<Node> order = new ArrayList<>();
         Set<Node> visited = new HashSet<>();
         Deque<Node> stack = new ArrayDeque<>();
