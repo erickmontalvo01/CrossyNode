@@ -2,9 +2,11 @@ import java.util.List;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Queue;
+import java.util.function.Predicate;
 
 public class Traversals {
 
@@ -191,12 +193,32 @@ public class Traversals {
         return order;
     }
 
-    public static void dfsPlantTileObjects(Graph graph, Node start) {
-        
+    public static List<Node> dfs(Graph graph, Node start) {
+        return dfs(graph, start, edge -> true);
+    }
+
+    public static List<Node> dfs(Graph graph, Node start, Predicate<Edge> canFollow) {
+        List<Node> order = new ArrayList<>();
+        Set<Node> visited = new HashSet<>();
+        Deque<Node> stack = new ArrayDeque<>();
+
+        stack.push(start);
+        while (!stack.isEmpty()) {
+            Node current = stack.pop();
+            if (visited.contains(current)) continue;
+            visited.add(current);
+            order.add(current);
+            for (Edge edge : graph.getEdges(current)) {
+                if (!visited.contains(edge.getB()) && canFollow.test(edge)) {
+                    stack.push(edge.getB());
+                }
+            }
+        }
+        return order;
     }
 
 
-    public static List<Node> dfs(Graph graph, Node start) {
+    public static List<Node> dfs_recursive(Graph graph, Node start) {
         Set<Node> visited = new HashSet<>();
         List<Node> order = new ArrayList<>();
 
