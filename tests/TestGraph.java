@@ -207,6 +207,20 @@ public class TestGraph{
     }
 
     @Test 
+    public void testRemoveAllEdges(){
+        assertThrows(IllegalArgumentException.class, ()-> g.removeAllEdges(node1));
+        assertThrows(NullPointerException.class, ()-> g.removeAllEdges(null));
+        fillMapNodes();
+        fillMapEdges();
+        g.removeAllEdges(node1);
+        assertEquals(new HashSet<Edge>(), g.getEdges(node1));
+        g.removeAllEdges(node1);
+        assertEquals(new HashSet<Edge>(), g.getEdges(node1));
+        assertSame(node1, g.getNodeAtPosition(0,0));
+        assertEquals(1, g.getNodeCost(node1));
+    }
+
+    @Test 
     public void testUpdateWeight(){
         fillMapNodes();
         fillMapEdges();

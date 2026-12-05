@@ -87,6 +87,13 @@ public class Graph {
         return removed1 && removed2;
     }
 
+    public void removeAllEdges(Node a){
+        checkNode(a);
+        for(Edge edge : new HashSet<>(getEdges(a))){
+            removeEdge(a, edge.getB());
+        }
+    }
+
     public boolean updateWeight(Node b, Node.TileObject tileObject){
         checkNode(b);
         if(tileObject == null){
