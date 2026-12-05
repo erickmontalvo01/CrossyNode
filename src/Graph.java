@@ -138,11 +138,44 @@ public class Graph {
     }
 
     public void plantTree(int row, int col){
-        if(getNodeAtPosition(row, col).getTileType().equals(Node.TileType.GRASS)){
-            updateWeight(getNodeAtPosition(row, col), Node.TileObject.TREE);
-            removeAllEdges(getNodeAtPosition(row, col));
+        Node node = getNodeAtPosition(row, col);
+        if(node.getTileType().equals(Node.TileType.GRASS)){
+            updateWeight(node, Node.TileObject.TREE);
+            removeAllEdges(node);
             return;
         }
         throw new IllegalArgumentException("Cannot plant tree on a non-grass tile.");
+    }
+
+    public void placeCar(int row, int col){
+        Node node = getNodeAtPosition(row, col);
+        if(node.getTileType().equals(Node.TileType.ROAD)){
+            updateWeight(node, Node.TileObject.CAR);
+            return;
+        }
+        throw new IllegalArgumentException("Cannot place car on a non-road tile.");
+    }
+
+    public void placeLog(int row, int col){
+        Node node = getNodeAtPosition(row, col);
+        if(node.getTileType().equals(Node.TileType.RIVER)){
+            updateWeight(node, Node.TileObject.LOG);
+            return;
+        }
+        throw new IllegalArgumentException("Cannot place log on a non-river tile.");
+    }
+
+    public void placeLilypad(int row, int col){
+        Node node = getNodeAtPosition(row, col);
+        if(node.getTileType().equals(Node.TileType.RIVER)){
+            updateWeight(node, Node.TileObject.LILYPAD);
+            return;
+        }
+        throw new IllegalArgumentException("Cannot place lilypad on a non-river tile.");
+    }
+
+    public void clearTileObject(int row, int col){
+        updateWeight(getNodeAtPosition(row, col), Node.TileObject.NONE);
+        return;
     }
 }

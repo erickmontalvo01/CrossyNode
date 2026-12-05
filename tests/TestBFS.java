@@ -29,7 +29,8 @@ public class TestBFS{
         makeRow(Node.TileType.GRASS, 5);
         makeRow(Node.TileType.GOAL, 6);
         //hardcoding tree placement
-        graph.updateWeight(graph.getNodeAtPosition(1,1), Node.TileObject.TREE);
-        graph.removeAllEdges(graph.getNodeAtPosition(1,1));
+        graph.plantTree(1,1);
+        graph.plantTree(4, 1);
+        graph.plantTree(3,5);
     }
 }

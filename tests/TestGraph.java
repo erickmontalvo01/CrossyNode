@@ -331,6 +331,49 @@ public class TestGraph{
         assertFalse(g.getEdges(node2).contains(new Edge(node2, node1)));
     }
 
+    @Test
+    public void testPlacingObjects(){
+        assertAll(
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0,0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0,0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0,0))
+        );
+        fillMapNodes(); fillMapEdges();
+        assertAll(
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(-1, 0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0, -1)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(-1, 0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0, -1)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(-1, 0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0, -1)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(-1, 0)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(0, -1)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(0, 5))
+        );
+        g.placeCar(1,0); g.placeLog(2,0); 
+        assertAll(
+            ()-> assertEquals(Node.TileObject.CAR, node3.getTileObject()),
+            ()-> assertEquals(Node.DEATH_COST, g.getNodeCost(node3)),
+            ()-> assertEquals(Node.TileObject.LOG, node5.getTileObject()),
+            ()-> assertEquals(1, g.getNodeCost(node5))
+        );
+        g.clearTileObject(1,0); g.clearTileObject(2, 0);
+        assertAll(
+            ()-> assertEquals(Node.TileObject.NONE, node3.getTileObject()),
+            ()-> assertEquals(2, g.getNodeCost(node3)),
+            ()-> assertEquals(Node.TileObject.NONE, node5.getTileObject()),
+            ()-> assertEquals(Node.DEATH_COST, g.getNodeCost(node5))
+        );
+        g.placeLilypad(2,0);
+        assertAll(
+            ()-> assertEquals(Node.TileObject.LILYPAD, node5.getTileObject()),
+            ()-> assertEquals(1, g.getNodeCost(node5))
+        );
+    }
+
 
 
 
