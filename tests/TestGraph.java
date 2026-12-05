@@ -48,6 +48,21 @@ public class TestGraph{
     }
 
     @Test 
+    public void testGetNodeAtPosition(){
+        assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0,0));
+        assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(-1, 0));
+        assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0, -1));
+        fillMapNodes(); 
+        assertSame(node1, g.getNodeAtPosition(0,0));
+        assertNotSame(new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE), g.getNodeAtPosition(0,0));
+        assertSame(node3, g.getNodeAtPosition(1,0));
+        fillMapEdges();
+        assertSame(node1, g.getNodeAtPosition(0,0));
+        assertSame(node3, g.getNodeAtPosition(1,0));
+        assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0,5));
+    }
+
+    @Test 
     public void testAddNodeOnceWorksTwiceThrows(){
         // test that any kind of node can be added to the graph, and nodes cannot exist in a position
         // where a node already exists

@@ -31,6 +31,18 @@ public class Graph {
         return Collections.unmodifiableSet(adjacencyMap.keySet());
     }
 
+    public Node getNodeAtPosition(int row, int col){
+        if(row < 0 || col < 0){
+            throw new IllegalArgumentException("Node coordinates cannot be negative.");
+        }
+        for(Node node : getNodes()){
+            if(node.getID().equals(row+","+col)){
+                return node;
+            }
+        }
+        throw new IllegalArgumentException("No node at specified position.");
+    }
+
     public Set<Node> getNeighbors(Node node){
         Set<Node> neighbors = new HashSet<>();
         for(Edge edge : getEdges(node)){
