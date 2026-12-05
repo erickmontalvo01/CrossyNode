@@ -87,6 +87,48 @@ public class Traversals {
     }
 
 
+    public static List<Node> getQuickestSafePathToGrass(Graph graph, Node start) {
+        // Finds the shortest safe path to a grass (safe) node using bfs
+        // finds the nearest empty grass tile with the bfsSafe order and uses it to find
+        // a neighbor of the current node that is one step up, repeating until the end is reached. 
+        // relies on symmetric edges.
+        if(start == null){
+            throw new NullPointerException("Start cannot be null.");
+        }
+        if(graph == null){
+            throw new NullPointerException("Graph cannot be null.");
+        }
+        if(!graph.hasNode(start)){
+            throw new IllegalArgumentException("Start not in the graph.");
+        }
+
+        List<Node> order = bfsSafe(graph, start);
+        Node goal = null;
+        for(Node node : order){
+            if(node.getTileType().equals(Node.TileType.GRASS) && node.getTileObject().equals(Node.TileObject.NONE)){
+                goal = node;
+                break;
+            }
+        }
+        if(goal == null){
+            return new ArrayList<Node>();
+        }
+        List<Node> path = new ArrayList<>(List.of(goal));
+        Node curr = goal;
+        while (!curr.equals(start)) {
+            Set<Node> neighbors = graph.getNeighbors(curr);
+            for (Node node : order) {
+                if (neighbors.contains(node)) {
+                    path.add(node);
+                    curr = node;
+                    break;
+                }
+            }
+        }
+        return path.reversed();
+    }
+
+
     public static List<Node> bfs(Graph graph, Node start) {
         if(graph == null){
             throw new NullPointerException("Graph cannot be null.");
