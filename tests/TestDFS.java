@@ -81,9 +81,11 @@ public class TestDFS{
                 Node a = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
                 Node b = new Node(Node.TileType.GRASS, 0, 2, Node.TileObject.NONE);
                 Node c = new Node(Node.TileType.GRASS, 0, 3, Node.TileObject.NONE);
+                List<Node> graphList = new ArrayList<>();
+                graphList.add(a); graphList.add(b); graphList.add(c);
                 graph.addNode(a); graph.addNode(b); graph.addNode(c);
                 graph.addEdge(a, b); graph.addEdge(b, c);
-                assertEquals(3, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)).size());
+                assertEquals(graphList, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)));
             },
             () -> {
                 Graph graph = new Graph();
@@ -97,6 +99,34 @@ public class TestDFS{
         );
     }
     
+    @Test 
+    public void testDFSDynamic() {
+        assertAll("DFSDynamic",
+            () -> {
+                Graph localGraph = graph;
+                graph.removeEdge(nodeStart, localGraph.getNodeAtPosition(1, 2));
+                assertEquals(1, Traversals.dfs(localGraph, nodeStart).size());
+                graph.addEdge(nodeStart, localGraph.getNodeAtPosition(1, 2));
+                assertEquals(localGraph.getSize(), Traversals.dfs(localGraph, nodeStart).size() + graph.getTotalTrees());
+            },
+            () -> {
+                Graph localGraph = graph;
+                localGraph.removeEdge(nodeGoal, localGraph.getNodeAtPosition(5, 1));
+                List<Node> orderWithoutGoal = Traversals.dfs(localGraph, nodeStart);
+                assertFalse(orderWithoutGoal.contains(nodeGoal));
+                graph.addEdge(nodeGoal, localGraph.getNodeAtPosition(5, 1));
+                assertTrue(Traversals.dfs(localGraph, nodeStart).contains(nodeGoal));
+            },
+            () -> {
+                Graph localGraph = graph;
+                Node node = localGraph.getNodeAtPosition(2, 3);
+                localGraph.placeCar(2, 3);
+                assertFalse(Traversals.dfs(localGraph, nodeStart, edge -> !edge.getB().isDeadly()).contains(node));
+                localGraph.getNodeAtPosition(2, 3).setTileObject(Node.TileObject.NONE);
+                assertTrue(Traversals.dfs(localGraph, nodeStart, edge -> !edge.getB().isDeadly()).contains(node));
+            }
+        );
+    }   
 
     //Helper Methods
     public void makeRow(Node.TileType tileType, int level){
