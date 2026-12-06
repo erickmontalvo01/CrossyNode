@@ -142,7 +142,7 @@ public class Node {
     }
 
     public boolean isGoal() {
-        return this.getTileObject().equals(Node.TileObject.NONE);
+        return this.getTileType().equals(Node.TileType.GOAL);
     }
 
     public boolean isPlantable() {
