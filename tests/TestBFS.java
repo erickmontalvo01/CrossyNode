@@ -48,7 +48,7 @@ public class TestBFS{
             ()-> assertEquals(1, Traversals.getQuickestPath(graph, graph.getNodeAtPosition(6,1), edge -> !edge.getB().isDeadly()).size())
         );
 
-        List<Node> qsp = Traversals.getQuickestPath(graph, nodeStart, edge -> !edge.getB().isDeadly());
+        List<Node> qsp = Traversals.getQuickestPath(graph, nodeStart, Traversals.trackSafely);
         System.out.print("Quickest Safe Path: ");
         for(Node node : qsp){
             System.out.print(node.getID() + " ");
@@ -57,11 +57,11 @@ public class TestBFS{
         assertEquals(10, qsp.size());
 
         graph.placeCar(2,3);
-        List<Node> qspBlocked = Traversals.getQuickestPath(graph, nodeStart, edge -> !edge.getB().isDeadly());
+        List<Node> qspBlocked = Traversals.getQuickestPath(graph, nodeStart, Traversals.trackSafely);
         assertEquals(0, qspBlocked.size());
 
         graph.clearTileObject(2,3); graph.clearTileObject(3,2); graph.placeLog(4,2);
-        List<Node> qspChanged = Traversals.getQuickestPath(graph, nodeStart, edge -> !edge.getB().isDeadly());
+        List<Node> qspChanged = Traversals.getQuickestPath(graph, nodeStart, Traversals.trackSafely);
         System.out.print("New Quickest Safe Path: ");
         for(Node node : qspChanged){
             System.out.print(node.getID() + " ");
@@ -77,14 +77,14 @@ public class TestBFS{
         // Printing output for comparison to the test graph
         nodeStart = graph.getNodeAtPosition(4,3);
         assertAll(
-            ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPathToNearest(blank, nodeStart, edge -> !edge.getB().isDeadly(), node -> node.isPlantable())),
-            ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPathToNearest(null, nodeStart, edge -> !edge.getB().isDeadly(), node -> node.isPlantable())),
-            ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPathToNearest(graph, null, edge -> !edge.getB().isDeadly(), node -> node.isPlantable())),
-            ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPathToNearest(graph, outsideNode, edge -> !edge.getB().isDeadly(), node -> node.isPlantable())),
-            ()-> assertEquals(1, Traversals.getQuickestPathToNearest(graph, graph.getNodeAtPosition(5,1), edge -> !edge.getB().isDeadly(), node -> node.isPlantable()).size())
+            ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPathToNearest(blank, nodeStart, Traversals.trackSafely, node -> node.isPlantable())),
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPathToNearest(null, nodeStart, Traversals.trackSafely, node -> node.isPlantable())),
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPathToNearest(graph, null, Traversals.trackSafely, node -> node.isPlantable())),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPathToNearest(graph, outsideNode, Traversals.trackSafely, node -> node.isPlantable())),
+            ()-> assertEquals(1, Traversals.getQuickestPathToNearest(graph, graph.getNodeAtPosition(5,1), Traversals.trackSafely, node -> node.isPlantable()).size())
         );
 
-        List<Node> qsptg = Traversals.getQuickestPathToNearest(graph, nodeStart, edge -> !edge.getB().isDeadly(), node -> node.isPlantable());
+        List<Node> qsptg = Traversals.getQuickestPathToNearest(graph, nodeStart, Traversals.trackSafely, node -> node.isPlantable());
         System.out.print("Quickest Safe Path To Grass From (4,3): ");
         for(Node node : qsptg){
             System.out.print(node.getID() + " ");
