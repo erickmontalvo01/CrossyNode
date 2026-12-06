@@ -21,7 +21,7 @@ public class Traversals {
         // Finds the shortest safe path between two specified nodes using bfs
         // backtracks from the goal and uses the bfsSafe order to find a neighbor of the current
         // node that is one step up, repeating until the end is reached. relies on symmetric edges.
-        return getQuicketsPathToNearest(graph, start, canFollow, node -> node.isGoal());
+        return getQuickestPathToNearest(graph, start, canFollow, node -> node.isGoal());
     }
 
 
