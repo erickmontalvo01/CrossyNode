@@ -40,7 +40,7 @@ public class TestDFS{
             () -> assertEquals(order, Traversals.dfs(graph, nodeStart, edge -> true)),
             () -> assertEquals(1, Traversals.dfs(graph, nodeStart, edge -> false).size()),
             () -> {
-                List<Node> safeOrder = Traversals.dfs(graph, nodeStart, edge -> !edge.getB().isDeadly());
+                List<Node> safeOrder = Traversals.dfs(graph, nodeStart, Traversals.trackSafely);
                 int deadlyNodes = 0;
                 for (Node node : safeOrder) {
                     if (node.isDeadly()) deadlyNodes += 1;
@@ -121,9 +121,9 @@ public class TestDFS{
                 Graph localGraph = graph;
                 Node node = localGraph.getNodeAtPosition(2, 3);
                 localGraph.placeCar(2, 3);
-                assertFalse(Traversals.dfs(localGraph, nodeStart, edge -> !edge.getB().isDeadly()).contains(node));
+                assertFalse(Traversals.dfs(localGraph, nodeStart, Traversals.trackSafely).contains(node));
                 localGraph.getNodeAtPosition(2, 3).setTileObject(Node.TileObject.NONE);
-                assertTrue(Traversals.dfs(localGraph, nodeStart, edge -> !edge.getB().isDeadly()).contains(node));
+                assertTrue(Traversals.dfs(localGraph, nodeStart, Traversals.trackSafely).contains(node));
             }
         );
     }   
