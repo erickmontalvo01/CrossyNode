@@ -14,82 +14,18 @@ public class Traversals {
         // Finds the shortest path between two specified nodes using bfs
         // backtracks from the goal and uses the bfs order to find a neighbor of the current
         // node that is one step up, repeating until the end is reached. relies on symmetric edges.
-        if(goal == null){
-            throw new NullPointerException("Goal cannot be null.");
-        }
-        if(start == null){
-            throw new NullPointerException("Start cannot be null.");
-        }
-        if(graph == null){
-            throw new NullPointerException("Graph cannot be null.");
-        }
-        if(!graph.hasNode(goal)){
-            throw new IllegalArgumentException("Goal is not in the graph.");
-        }
-        if(!graph.hasNode(start)){
-            throw new IllegalArgumentException("Start not in the graph.");
-        }
-        
-        List<Node> order = bfs(graph, start);
-        if(!order.contains(goal)){
-            return new ArrayList<Node>();
-        }
-        List<Node> path = new ArrayList<>(List.of(goal));
-        Node curr = goal;
-        while (!curr.equals(start)) {
-            Set<Node> neighbors = graph.getNeighbors(curr);
-            for (Node node : order) {
-                if (neighbors.contains(node)) {
-                    path.add(node);
-                    curr = node;
-                    break;
-                }
-            }
-        }
-        return path.reversed();
+        return getQuickestPath(graph, start, goal, edge -> true);
     }
 
-    public static List<Node> getQuickestSafePath(Graph graph, Node start, Node goal) {
+    public static List<Node> getQuickestPath(Graph graph, Node start, Node goal, Predicate<Edge> canFollow) {
         // Finds the shortest safe path between two specified nodes using bfs
         // backtracks from the goal and uses the bfsSafe order to find a neighbor of the current
         // node that is one step up, repeating until the end is reached. relies on symmetric edges.
-        if(goal == null){
-            throw new NullPointerException("Goal cannot be null.");
-        }
-        if(start == null){
-            throw new NullPointerException("Start cannot be null.");
-        }
-        if(graph == null){
-            throw new NullPointerException("Graph cannot be null.");
-        }
-        if(!graph.hasNode(goal)){
-            throw new IllegalArgumentException("Goal is not in the graph.");
-        }
-        if(!graph.hasNode(start)){
-            throw new IllegalArgumentException("Start not in the graph.");
-        }
-
-        List<Node> order = bfsSafe(graph, start);
-        if(!order.contains(goal)){
-            return new ArrayList<Node>();
-        }
-        List<Node> path = new ArrayList<>(List.of(goal));
-        Node curr = goal;
-        while (!curr.equals(start)) {
-            Set<Node> neighbors = graph.getNeighbors(curr);
-            for (Node node : order) {
-                if (neighbors.contains(node)) {
-                    path.add(node);
-                    curr = node;
-                    break;
-                }
-            }
-        }
-        return path.reversed();
+        return getQuicketsPathToNearest(graph, start, canFollow, node -> node.isGoal());
     }
 
 
-    public static List<Node> getQuickestSafePathToGrass(Graph graph, Node start) {
+    public static List<Node> getQuickestPathToNearest(Graph graph, Node start, Predicate<Edge> canFollow, Predicate<Node> isTileCombo) {
         // Finds the shortest safe path to a grass (safe) node using bfs
         // finds the nearest empty grass tile with the bfsSafe order and uses it to find
         // a neighbor of the current node that is one step up, repeating until the end is reached. 
@@ -104,10 +40,10 @@ public class Traversals {
             throw new IllegalArgumentException("Start not in the graph.");
         }
 
-        List<Node> order = bfsSafe(graph, start);
+        List<Node> order = bfs(graph, start, canFollow);
         Node goal = null;
         for(Node node : order){
-            if(node.getTileType().equals(Node.TileType.GRASS) && node.getTileObject().equals(Node.TileObject.NONE)){
+            if(isTileCombo.test(node)){
                 goal = node;
                 break;
             }
@@ -132,37 +68,10 @@ public class Traversals {
 
 
     public static List<Node> bfs(Graph graph, Node start) {
-        if(graph == null){
-            throw new NullPointerException("Graph cannot be null.");
-        }
-        if(start == null){
-            throw new NullPointerException("Start cannot be null.");
-        }
-        if(!graph.hasNode(start)){
-            throw new IllegalArgumentException("Start is not in graph.");
-        }
-
-        Set<Node> visited = new HashSet<>();
-        List<Node> order = new ArrayList<>();
-        Queue<Node> queue = new ArrayDeque<>();
-
-        queue.offer(start);
-        while (!queue.isEmpty()) {
-            Node popped = queue.poll();
-            if (!visited.contains(popped)) {
-                visited.add(popped);
-                order.add(popped);
-                for (Edge edge : graph.getEdges(popped)) {
-                    if (!visited.contains(edge.getB())) {
-                        queue.offer(edge.getB());
-                    }
-                }
-            }
-        }
-        return order;
+        return bfs(graph, start, edge -> true);
     }
 
-    public static List<Node> bfsSafe(Graph graph, Node start) {
+    public static List<Node> bfs(Graph graph, Node start, Predicate<Edge> canFollow) {
         if(graph == null){
             throw new NullPointerException("Graph cannot be null.");
         }
@@ -184,7 +93,7 @@ public class Traversals {
                 visited.add(popped);
                 order.add(popped);
                 for (Edge edge : graph.getEdges(popped)) {
-                    if (!visited.contains(edge.getB()) && !edge.getB().isDeadly()) {
+                    if (!visited.contains(edge.getB()) && canFollow.test(edge)) {
                         queue.offer(edge.getB());
                     }
                 }
