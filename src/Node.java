@@ -140,4 +140,12 @@ public class Node {
     public boolean isBlocked(){
         return this.getTileObject().equals(Node.TileObject.TREE);
     }
+
+    public boolean isGoal() {
+        return this.getTileObject().equals(Node.TileObject.NONE);
+    }
+
+    public boolean isPlantable() {
+        return this.getTileObject().equals(Node.TileObject.NONE) && this.getTileType().equals(Node.TileType.GRASS);
+    }
 }

@@ -250,7 +250,7 @@ public class Traversals {
     }
 
 
-    public static List<Node> djikstra() {
+    public static List<Node> dijkstra() {
         return new ArrayList<Node>();
     }
 }
