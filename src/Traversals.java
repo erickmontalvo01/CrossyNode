@@ -1,10 +1,14 @@
 import java.util.List;
+import java.util.Map;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Queue;
+import java.util.PriorityQueue;
 import java.util.function.Predicate;
 
 public class Traversals {
@@ -160,7 +164,35 @@ public class Traversals {
     }
 
 
-    public static List<Node> dijkstra() {
-        return new ArrayList<Node>();
+    public static List<Node> dijkstra(Graph graph, Node start, Predicate<Node> goal) {
+        Queue<Node> unsettledNodes = new PriorityQueue<>(Collections.singleton(start));
+        Set<Node> settledNodes = new HashSet<>();
+        Map<Node, Integer> distance = new HashMap<>();
+        Map<Node, Node> prev = new HashMap<>();
+        List<Node> path = new ArrayList<>();
+
+        for (Node node : graph.getNodes()) {
+            distance.put(node, Integer.MAX_VALUE);
+            prev.put(node, null);
+        }
+        
+        path.add(start);
+        distance.put(start, 0);
+        prev.put(start, start);
+        
+        while (!unsettledNodes.isEmpty()) {
+            Node curr = unsettledNodes.poll();
+            if (!settledNodes.contains(curr)) {
+                settledNodes.add(curr);
+                for (Node node : graph.getNeighbors(curr)) {
+                    unsettledNodes.offer(node);
+                    if (distance.get(curr) + graph.getEdge(curr, node).getWeight() < distance.get(node)) {
+                        distance.put(node, distance.get(curr) + graph.getEdge(curr, node).getWeight());
+                        prev.put(node, curr);
+                    }
+                }
+            }
+        }
+        return path;
     }
 }
