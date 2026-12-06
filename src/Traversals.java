@@ -9,6 +9,8 @@ import java.util.function.Predicate;
 
 public class Traversals {
 
+    public static final Predicate<Edge> trackSafely = edge -> !edge.getB().isDeadly();
+
     public static List<Node> getQuickestPath(Graph graph, Node start) {
         // Finds the shortest path between two specified nodes using bfs
         // backtracks from the goal and uses the bfs order to find a neighbor of the current
