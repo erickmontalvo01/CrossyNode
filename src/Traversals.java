@@ -116,7 +116,7 @@ public class Traversals {
             throw new NullPointerException("Predicate cannot be null.");
         }
         if (!graph.hasNode(start)) {
-            throw new NullPointerException("Start is not in graph.");
+            throw new IllegalArgumentException("Start is not in graph.");
         }
         List<Node> order = new ArrayList<>();
         Set<Node> visited = new HashSet<>();

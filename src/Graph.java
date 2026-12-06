@@ -178,4 +178,12 @@ public class Graph {
         updateWeight(getNodeAtPosition(row, col), Node.TileObject.NONE);
         return;
     }
+
+    public int getTotalTrees() {
+        int trees = 0;
+        for (Node node : this.adjacencyMap.keySet()) {
+            if (node.getTileObject().equals(Node.TileObject.TREE)) trees += 1;
+        }
+        return trees;
+    }
 }

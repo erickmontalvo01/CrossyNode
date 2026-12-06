@@ -5,24 +5,96 @@ import java.util.*;
 public class TestDFS{
     private Graph graph;
     private Node nodeStart, nodeGoal;
-    private List<Node> nodes;
+    private List<Node> order;
 
     @BeforeEach 
     public void setUp(){
         graph = new Graph();
         makeGraph();
-        nodeStart = graph.getNodeAtPosition(0,4);
-        nodeGoal = graph.getNodeAtPosition(6,1);
+        nodeStart = graph.getNodeAtPosition(0,2);
+        nodeGoal = graph.getNodeAtPosition(6, 1);
+        order = Traversals.dfs(graph, nodeStart);
     }
 
     @Test
     public void testDFS() {
-
+        assertAll("DFS",
+            () -> assertThrows(NullPointerException.class, () -> Traversals.dfs(null, nodeStart)),
+            () -> assertThrows(NullPointerException.class, () -> Traversals.dfs(graph, null)),
+            () -> assertThrows(NullPointerException.class, () -> Traversals.dfs(null, null)),
+            () -> {
+                Set<Node> dfsOrderWithStack = new HashSet<>(order);
+                Set<Node> dfsOrderWithRecursion = new HashSet<>(Traversals.dfs_recursive(graph, nodeStart));
+                assertEquals(dfsOrderWithStack, dfsOrderWithRecursion);
+            },
+            () -> assertSame(nodeStart, order.get(0)),
+            () -> assertEquals(new HashSet<Node>(order).size(), order.size()),
+            () -> assertTrue(order.contains(nodeGoal)),
+            () -> assertEquals(graph.getSize(), order.size() + graph.getTotalTrees())
+        );
     }
 
     @Test
     public void testDFSWithPredicate() {
-        
+        assertAll("DFSWithPredicate",
+            () -> assertEquals(order, Traversals.dfs(graph, nodeStart, edge -> true)),
+            () -> assertEquals(1, Traversals.dfs(graph, nodeStart, edge -> false).size()),
+            () -> {
+                List<Node> safeOrder = Traversals.dfs(graph, nodeStart, edge -> !edge.getB().isDeadly());
+                int deadlyNodes = 0;
+                for (Node node : safeOrder) {
+                    if (node.isDeadly()) deadlyNodes += 1;
+                }
+                assertEquals(0, deadlyNodes);
+                assertTrue(safeOrder.contains(nodeGoal));
+                assertFalse(safeOrder.contains(graph.getNodeAtPosition(2,  2)));
+            },
+            () -> assertThrows(NullPointerException.class, () -> Traversals.dfs(graph, nodeStart, null)),
+            () -> {
+                List<Node> riverOrder = Traversals.dfs(graph, nodeStart, edge -> edge.getB().getTileType() != Node.TileType.RIVER);
+                int riverNodes = 0;
+                for (Node node : riverOrder) {
+                    if (node.getTileType() == Node.TileType.RIVER) riverNodes += 1;
+                }
+                assertFalse(riverOrder.contains(nodeGoal));
+                assertEquals(0, riverNodes);
+            }
+        );
+    }
+
+    @Test 
+    public void testDFSWithSmallGraphs() {
+        assertAll("DFSWithSmallGraphs", 
+            () -> {
+                Graph graph = new Graph();
+                graph.addNode(new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE));
+                assertEquals(1, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)).size());
+            },
+            () -> {
+                Graph graph = new Graph();
+                graph.addNode(new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.NONE));
+                graph.addNode(new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE));
+                assertEquals(1, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)).size());
+            },
+            () -> {
+                Graph graph = new Graph();
+                Node a = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
+                Node b = new Node(Node.TileType.GRASS, 0, 2, Node.TileObject.NONE);
+                Node c = new Node(Node.TileType.GRASS, 0, 3, Node.TileObject.NONE);
+                graph.addNode(a); graph.addNode(b); graph.addNode(c);
+                graph.addEdge(a, b); graph.addEdge(b, c);
+                assertEquals(3, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)).size());
+            },
+            () -> {
+                Graph graph = new Graph();
+                Node a = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
+                Node b = new Node(Node.TileType.GRASS, 0, 2, Node.TileObject.NONE);
+                Node c = new Node(Node.TileType.GRASS, 0, 3, Node.TileObject.NONE);
+                graph.addNode(a); graph.addNode(b); graph.addNode(c);
+                graph.addEdge(a, b); 
+                assertEquals(2, Traversals.dfs(graph, graph.getNodeAtPosition(0, 0)).size());
+            }
+        );
     }
     
 
@@ -34,13 +106,16 @@ public class TestDFS{
     }
 
     public void makeGraph(){
-        makeRow(Node.TileType.START, 0);
+        graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
         makeRow(Node.TileType.GRASS, 1);
         makeRow(Node.TileType.ROAD, 2);
         makeRow(Node.TileType.RIVER, 3);
         makeRow(Node.TileType.RIVER, 4);
         makeRow(Node.TileType.GRASS, 5);
-        makeRow(Node.TileType.GOAL, 6);
+        graph.addNode(new Node(Node.TileType.GOAL, 6, 1, Node.TileObject.NONE));
+
+        graph.addEdge(graph.getNodeAtPosition(0, 2), graph.getNodeAtPosition(1,2));
+        graph.addEdge(graph.getNodeAtPosition(5, 1), graph.getNodeAtPosition(6,1));
 
         addAllGraphEdges();
 
@@ -55,7 +130,7 @@ public class TestDFS{
     public void addAllGraphEdges(){
         //Make i one less than the number of columns, j one less than the number of rows
         for(int i=0; i<4; i++){
-            for(int j=0; j<6; j++){
+            for(int j=1; j<5; j++){
                 Node node1 = graph.getNodeAtPosition(j,i); 
                 Node node2 = graph.getNodeAtPosition(j+1,i);
                 Node node3 = graph.getNodeAtPosition(j, i+1);
@@ -65,12 +140,12 @@ public class TestDFS{
         }
         // fill in the top row
         for(int i=0; i<4; i++){
-            Node node1 = graph.getNodeAtPosition(6,i);
-            Node node2 = graph.getNodeAtPosition(6,i+1);
+            Node node1 = graph.getNodeAtPosition(5,i);
+            Node node2 = graph.getNodeAtPosition(5,i+1);
             graph.addEdge(node1, node2);
         }
         // fill in the rightmost column
-        for(int j=0; j<6; j++){
+        for(int j=1; j<5; j++){
             Node node1 = graph.getNodeAtPosition(j, 4);
             Node node2 = graph.getNodeAtPosition(j+1, 4);
             graph.addEdge(node1, node2);
