@@ -19,6 +19,11 @@ public class TestDFS{
     public void testDFS() {
 
     }
+
+    @Test
+    public void testDFSWithPredicate() {
+        
+    }
     
 
     //Helper Methods
