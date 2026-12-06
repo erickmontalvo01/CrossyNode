@@ -18,7 +18,7 @@ public class TestBFS{
 
     @Test
     public void testGetQuickestPath(){
-        List<Node> qp = Traversals.getQuickestPath(graph, nodeStart, nodeGoal);
+        List<Node> qp = Traversals.getQuickestPath(graph, nodeStart);
         assertEquals(10, qp.size());
     }
 

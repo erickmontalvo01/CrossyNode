@@ -10,14 +10,14 @@ import java.util.function.Predicate;
 
 public class Traversals {
 
-    public static List<Node> getQuickestPath(Graph graph, Node start, Node goal) {
+    public static List<Node> getQuickestPath(Graph graph, Node start) {
         // Finds the shortest path between two specified nodes using bfs
         // backtracks from the goal and uses the bfs order to find a neighbor of the current
         // node that is one step up, repeating until the end is reached. relies on symmetric edges.
-        return getQuickestPath(graph, start, goal, edge -> true);
+        return getQuickestPath(graph, start, edge -> true);
     }
 
-    public static List<Node> getQuickestPath(Graph graph, Node start, Node goal, Predicate<Edge> canFollow) {
+    public static List<Node> getQuickestPath(Graph graph, Node start, Predicate<Edge> canFollow) {
         // Finds the shortest safe path between two specified nodes using bfs
         // backtracks from the goal and uses the bfsSafe order to find a neighbor of the current
         // node that is one step up, repeating until the end is reached. relies on symmetric edges.
