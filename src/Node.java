@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.Collections;
 import java.util.EnumSet;
 
 public class Node {
@@ -39,14 +40,15 @@ public class Node {
         }
 
         public Set<TileType> getAllowedTiles() { 
-            return allowedTiles; 
+            return Collections.unmodifiableSet(allowedTiles); 
         }
+
         public int getCost() { 
             return cost; 
         }
 
         public boolean canBeOn(TileType type) {
-            return allowedTiles.contains(type);
+            return getAllowedTiles().contains(type);
         }
     }
 

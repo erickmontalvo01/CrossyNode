@@ -54,7 +54,6 @@ public class TestGraph{
         assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0, -1));
         fillMapNodes(); 
         assertSame(node1, g.getNodeAtPosition(0,0));
-        assertNotSame(new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE), g.getNodeAtPosition(0,0));
         assertSame(node3, g.getNodeAtPosition(1,0));
         fillMapEdges();
         assertSame(node1, g.getNodeAtPosition(0,0));
@@ -216,6 +215,7 @@ public class TestGraph{
         assertEquals(new HashSet<Edge>(), g.getEdges(node1));
         assertSame(node1, g.getNodeAtPosition(0,0));
         assertEquals(1, g.getNodeCost(node1));
+        assertFalse(g.getEdges(node2).contains(new Edge(node2, node1)));
     }
 
     @Test 
@@ -343,12 +343,18 @@ public class TestGraph{
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(-1, 0)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0, -1)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeCar(0,0)),
+            ()-> assertEquals(Node.TileObject.NONE, node1.getTileObject()),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(-1, 0)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0, -1)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLog(0,0)),
+            ()-> assertEquals(Node.TileObject.NONE, node1.getTileObject()),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(-1, 0)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0, -1)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0, 5)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> g.placeLilypad(0,0)),
+            ()-> assertEquals(Node.TileObject.NONE, node1.getTileObject()),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(-1, 0)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(0, -1)),
             ()-> assertThrows(IllegalArgumentException.class, ()-> g.clearTileObject(0, 5))

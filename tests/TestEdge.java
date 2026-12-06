@@ -172,7 +172,6 @@ public class TestEdge{
                 Edge edge1 = new Edge(start, grassNodeWithNone);
                 Edge edge2 = new Edge(grassNodeWithNone, start);
                 assertFalse(edge1.equals(edge2), "two edges that point to same nodes in different directions are not equal");
-                assertTrue(edge1.hashCode() != edge2.hashCode(), "since edges are not identical, hash codes should also be different");
             },
             () -> assertFalse(new Edge(grassNodeWithNone, roadNodeWithNone).equals(null), "edge equal to null returns false"),
             () -> assertFalse(new Edge(grassNodeWithNone, roadNodeWithNone).equals("string"), "edge equal to a string returns false"),

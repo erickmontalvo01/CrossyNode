@@ -109,6 +109,7 @@ public class TestNode{
     public void testSetTileObjectChangesObjectAndCost(){
         // Test that setTileObject() properly changes the object on the tile and its cost
         assertAll(
+            ()-> assertThrows(NullPointerException.class, ()-> node1.setTileObject(null)),
             ()-> assertTrue(node3.setTileObject(Node.TileObject.CAR)),
             ()-> assertEquals(Node.TileObject.CAR, node3.getTileObject()),
             ()-> assertEquals(Node.DEATH_COST, node3.getCost()),
@@ -219,6 +220,29 @@ public class TestNode{
         assertAll(
             ()-> assertThrows(NullPointerException.class, ()-> new Node(null, 0, 0, Node.TileObject.NONE)),
             ()-> assertThrows(NullPointerException.class, ()-> new Node(Node.TileType.GRASS, 0, 0, null))
+        );
+    }
+
+    @Test 
+    public void testIsGoal(){
+        assertAll(
+            ()-> assertTrue(node9.isGoal()),
+            ()-> assertFalse(node1.isGoal()),
+            ()-> assertFalse(node3.isGoal()),
+            ()-> assertFalse(node5.isGoal()),
+            ()-> assertFalse(node8.isGoal())
+        );
+    }
+
+    @Test
+    public void testIsPlantable(){
+        assertAll(
+            ()-> assertTrue(node1.isPlantable()),
+            ()-> assertFalse(node2.isPlantable()),
+            ()-> assertFalse(node3.isPlantable()),
+            ()-> assertFalse(node5.isPlantable()),
+            ()-> assertFalse(node8.isPlantable()),
+            ()-> assertFalse(node9.isPlantable())
         );
     }
 
