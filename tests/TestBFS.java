@@ -11,15 +11,17 @@ public class TestBFS{
     public void setUp(){
         graph = new Graph();
         makeGraph();
-        nodeStart = graph.getNodeAtPosition(0,4);
-        nodeGoal = graph.getNodeAtPosition(6,1);
+        nodeStart = graph.getNodeAtPosition(0,2);
 
     }
 
     @Test
     public void testGetQuickestPath(){
         List<Node> qp = Traversals.getQuickestPath(graph, nodeStart);
-        assertEquals(10, qp.size());
+        for (Node node : qp){
+            System.out.print(node.getID() + " ");
+        }
+        assertEquals(8, qp.size());
     }
 
 
@@ -35,13 +37,16 @@ public class TestBFS{
     }
 
     public void makeGraph(){
-        makeRow(Node.TileType.START, 0);
+        graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
         makeRow(Node.TileType.GRASS, 1);
         makeRow(Node.TileType.ROAD, 2);
         makeRow(Node.TileType.RIVER, 3);
         makeRow(Node.TileType.RIVER, 4);
         makeRow(Node.TileType.GRASS, 5);
-        makeRow(Node.TileType.GOAL, 6);
+        graph.addNode(new Node(Node.TileType.GOAL, 6, 1, Node.TileObject.NONE));
+
+        graph.addEdge(graph.getNodeAtPosition(0, 2), graph.getNodeAtPosition(1,2));
+        graph.addEdge(graph.getNodeAtPosition(5, 1), graph.getNodeAtPosition(6,1));
 
         addAllGraphEdges();
 
@@ -56,7 +61,7 @@ public class TestBFS{
     public void addAllGraphEdges(){
         //Make i one less than the number of columns, j one less than the number of rows
         for(int i=0; i<4; i++){
-            for(int j=0; j<6; j++){
+            for(int j=1; j<5; j++){
                 Node node1 = graph.getNodeAtPosition(j,i); 
                 Node node2 = graph.getNodeAtPosition(j+1,i);
                 Node node3 = graph.getNodeAtPosition(j, i+1);
@@ -66,12 +71,12 @@ public class TestBFS{
         }
         // fill in the top row
         for(int i=0; i<4; i++){
-            Node node1 = graph.getNodeAtPosition(6,i);
-            Node node2 = graph.getNodeAtPosition(6,i+1);
+            Node node1 = graph.getNodeAtPosition(5,i);
+            Node node2 = graph.getNodeAtPosition(5,i+1);
             graph.addEdge(node1, node2);
         }
         // fill in the rightmost column
-        for(int j=0; j<6; j++){
+        for(int j=1; j<5; j++){
             Node node1 = graph.getNodeAtPosition(j, 4);
             Node node2 = graph.getNodeAtPosition(j+1, 4);
             graph.addEdge(node1, node2);
