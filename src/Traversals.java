@@ -165,6 +165,18 @@ public class Traversals {
 
 
     public static List<Node> dijkstra(Graph graph, Node start, Predicate<Node> goal) {
+        if (graph == null) {
+            throw new NullPointerException("Graph cannot be null.");
+        }
+        if (start == null) {
+            throw new NullPointerException("Start cannot be null.");
+        }
+        if (goal == null) {
+            throw new NullPointerException("Predicate goal cannot be null.");
+        }
+        if (!graph.hasNode(start)) {
+            throw new IllegalArgumentException("Start does not exist in graph.");
+        }
         Queue<Node> unsettledNodes = new PriorityQueue<>(Collections.singleton(start));
         Set<Node> settledNodes = new HashSet<>();
         Map<Node, Integer> distance = new HashMap<>();
@@ -204,6 +216,13 @@ public class Traversals {
             return path;
         }
         //solve for path
+        Node current = goalNode;
+        while (current != start) {
+            path.add(current);
+            current = prev.get(current);
+        }
+
+        return path.reversed();
         
     }
 }
