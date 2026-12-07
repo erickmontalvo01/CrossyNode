@@ -179,20 +179,31 @@ public class Traversals {
         path.add(start);
         distance.put(start, 0);
         prev.put(start, start);
-        
+        Node goalNode = null;
+
         while (!unsettledNodes.isEmpty()) {
             Node curr = unsettledNodes.poll();
+            if (goal.test(curr)) {
+                goalNode = curr;
+                break;
+            }
             if (!settledNodes.contains(curr)) {
                 settledNodes.add(curr);
                 for (Node node : graph.getNeighbors(curr)) {
-                    unsettledNodes.offer(node);
                     if (distance.get(curr) + graph.getEdge(curr, node).getWeight() < distance.get(node)) {
+                        unsettledNodes.offer(node);
                         distance.put(node, distance.get(curr) + graph.getEdge(curr, node).getWeight());
                         prev.put(node, curr);
                     }
                 }
             }
         }
-        return path;
+
+        if (goalNode == null) {
+            path.clear();
+            return path;
+        }
+        //solve for path
+        
     }
 }
