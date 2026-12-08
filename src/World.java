@@ -2,6 +2,7 @@ import java.util.Set;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 
 public class World {
 
@@ -65,6 +66,10 @@ public class World {
             if (node.isGoal()) return true;
         }
         return false;
+    }
+
+    private Map.Entry<List<Node>, Integer> djikstraSafe(Graph graph, Node start) {
+        return Traversals.dijkstra(graph, start, node -> node.isGoal(), Traversals.trackSafely);
     }
     
 
