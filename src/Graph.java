@@ -186,4 +186,18 @@ public class Graph {
         }
         return trees;
     }
+
+    public Node getStart() {
+        for (Node node : this.adjacencyMap.keySet()) {
+            if (node.getTileType().equals(Node.TileType.START)) return node;
+        }
+        return null;
+    }
+
+    public Node getGoal() {
+        for (Node node : this.adjacencyMap.keySet()) {
+            if (node.getTileType().equals(Node.TileType.GOAL)) return node;
+        }
+        return null;
+    }
 }

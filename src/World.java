@@ -7,21 +7,37 @@ import java.util.Map;
 public class World {
 
     private final Graph graph;
-    private Node player;
     private Node start;
     private Node goal;
-    private int turnCounter = 0;
+    private Player player;
+    private int turnCounter;
 
-    public World(Graph graph, Node start, Node goal) {
+    public World(Graph graph) {
         this.graph = graph;
-        // need to place player on a tile with start
-        this.start = start;
-        this.goal = goal;
-        this.turnCounter = 0; //not sure what this means yet
+        this.setStart();
+        this.setGoal();
+        this.setPlayer();
+        this.turnCounter = 0;
+        if (!this.validGrid()) {
+            throw new IllegalArgumentException("Grid is not valid.");
+        }
     }
 
     public Graph getGraph() {
         return this.graph;
+    }
+
+    public void setPlayer() {
+        player.setRow(start.getRow());
+        player.setCol(start.getCol());
+    }
+
+    public void setStart() {
+        this.start = this.graph.getStart();
+    }
+
+    public void setGoal() {
+        this.goal = this.graph.getGoal();
     }
 
     public boolean goalConnected(Node node) {
@@ -30,11 +46,14 @@ public class World {
     }
 
     public boolean canWin() {
-        return canWin(this.player);
-    }
-
-    public boolean canWin(Node node) {
-        List<Node> order = Traversals.dfs(this.graph, node, edge -> !edge.getB().isDeadly());
+        Node startPosition = null;
+        for (Node node : this.graph.getNodes()) {
+            if (node.getID().equals(this.player.getID())) {
+                startPosition = node;
+                break;
+            }
+        }
+        List<Node> order = Traversals.dfs(this.graph, startPosition, Traversals.trackSafely);
         return this.containsGoal(order);
     }
 
@@ -44,8 +63,8 @@ public class World {
         return false;
     }
 
-    public List<Node> plantableTiles(Node node) {
-        List<Node> order = Traversals.dfs(this.graph, node);
+    public List<Node> plantableTiles() {
+        List<Node> order = Traversals.dfs(this.graph, this.start);
         List<Node> plantable = new ArrayList<>();
         for (Node curr : order) {
             if (curr.isPlantable()) plantable.add(curr);
@@ -55,6 +74,13 @@ public class World {
 
     public void plantTrees() {
         // where to pick where to plant? random?
+        int everyOther = 0;
+        for (Node node : this.plantableTiles()) {
+            if (everyOther % 2 == 0) {
+                this.graph.plantTree(node.getRow(), node.getCol());
+            }
+            everyOther += 1;
+        }
     }
 
     public boolean validGrid() {
@@ -68,9 +94,8 @@ public class World {
         return false;
     }
 
-    public Map.Entry<List<Node>, Integer> getSafestPath(Graph graph, Node start) {
-        return Traversals.dijkstra(graph, start, node -> node.isGoal(), Traversals.trackSafely);
+    public Map.Entry<List<Node>, Integer> getSafestPath(Node start) {
+        return Traversals.dijkstra(this.graph, start, node -> node.isGoal(), Traversals.trackSafely);
     }
-    
 
 }
