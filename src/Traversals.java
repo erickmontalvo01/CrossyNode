@@ -210,10 +210,10 @@ public class Traversals {
                 settledNodes.add(curr.getKey());
                 for (Node node : graph.getNeighbors(curr.getKey())) {
                     Edge edge = graph.getEdge(curr.getKey(), node);
-                    int next_distance = distance.get(curr.getKey()) + edge.getWeight();
-                    if (next_distance < distance.get(node) && canFollow.test(edge)){
-                        unsettledNodes.offer(Map.entry(node, next_distance));
-                        distance.put(node, next_distance);
+                    int nextDistance = distance.get(curr.getKey()) + edge.getWeight();
+                    if (nextDistance < distance.get(node) && canFollow.test(edge)){
+                        unsettledNodes.offer(Map.entry(node, nextDistance));
+                        distance.put(node, nextDistance);
                         prev.put(node, curr.getKey());
                     }
                 }
