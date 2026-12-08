@@ -3,41 +3,121 @@ import org.junit.jupiter.api.*;
 import java.util.*;
 
 public class TestDijkstra{
-    private Graph graph;
-    private Node nodeStart, nodeGoal;
+    private Graph graph, smallGraph;
+    private Node nodeStart, nodeGoal, outsideNode;
     private Map.Entry<List<Node>, Integer> pathWithCost;
 
     @BeforeEach 
     public void setUp(){
         graph = new Graph();
+        smallGraph = new Graph();
         makeGraph();
+        makeSmallGraph();
         nodeStart = graph.getNodeAtPosition(0,2);
         nodeGoal = graph.getNodeAtPosition(6, 1);
         pathWithCost = Traversals.dijkstra(graph, nodeStart, node -> node.equals(nodeGoal));
-
+        outsideNode = new Node(Node.TileType.GRASS, 0, 10, Node.TileObject.NONE);
     }
     
     @Test
     public void testDijkstra() {
-        assertAll("dijkstra" 
+        assertAll(
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.dijkstra(null, nodeStart, goal -> goal.isGoal())),
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.dijkstra(graph, null, goal -> goal.isGoal())),
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.dijkstra(graph, nodeStart, null)),
+            ()-> assertThrows(NullPointerException.class, ()-> Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal(), null)),
+            ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.dijkstra(graph, outsideNode, goal -> goal.isGoal(), Traversals.trackSafely))
+        );
+        assertAll(
+            ()-> assertEquals(10, pathWithCost.getValue()),
+            ()-> assertEquals(10, pathWithCost.getKey().size())
         );
     }
 
     @Test 
     public void testDijkstraWithPredicate() {
-        assertAll("dijkstraWithPredicate" 
+        Map.Entry<List<Node>, Integer> predPathWithCost = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal(), Traversals.trackSafely);
+        assertAll(
+            ()-> assertEquals(10, predPathWithCost.getValue()),
+            ()-> assertEquals(10, predPathWithCost.getKey().size())
+        );
+        graph.placeCar(2,3);
+        Map.Entry<List<Node>, Integer> predPathWithCostDeadly = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal());
+        Map.Entry<List<Node>, Integer> predPathWithCostSafe = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal(), Traversals.trackSafely);
+        assertAll(
+            ()-> assertEquals(1006, predPathWithCostDeadly.getValue()),
+            ()-> assertEquals(8, predPathWithCostDeadly.getKey().size()),
+            ()-> assertEquals(-1, predPathWithCostSafe.getValue()),
+            ()-> assertEquals(0, predPathWithCostSafe.getKey().size())
         );
     }
 
     @Test 
     public void testDijkstraWithSmallGraphs() {
-        assertAll("dijkstraWithSmallGraphs" 
+        Map.Entry<List<Node>, Integer> pathJustStart = Traversals.dijkstra(graph, nodeStart, goal -> goal.equals(nodeStart));
+        Map.Entry<List<Node>, Integer> pathOneForward = Traversals.dijkstra(graph, nodeStart, goal -> goal.equals(graph.getNodeAtPosition(1, 2)));
+        Map.Entry<List<Node>, Integer> pathToFirstRoad = Traversals.dijkstra(graph, nodeStart, goal -> goal.equals(graph.getNodeAtPosition(2,3)));
+        assertAll(
+            ()-> assertEquals(0, pathJustStart.getValue()),
+            ()-> assertEquals(1, pathJustStart.getKey().size()),
+            ()-> assertEquals(1, pathOneForward.getValue()),
+            ()-> assertEquals(2, pathOneForward.getKey().size()),
+            ()-> assertEquals(4, pathToFirstRoad.getValue()),
+            ()-> assertEquals(4, pathToFirstRoad.getKey().size())
+        );
+
+        Map.Entry<List<Node>, Integer> path = Traversals.dijkstra(smallGraph, smallGraph.getNodeAtPosition(0,0), goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(2, path.getValue()),
+            ()-> assertEquals(3, path.getKey().size())
+        );
+        Map.Entry<List<Node>, Integer> path2 = Traversals.dijkstra(smallGraph, smallGraph.getNodeAtPosition(0,0), goal -> goal.equals(smallGraph.getNodeAtPosition(0,0)));
+        assertAll(
+            ()-> assertEquals(0, path2.getValue()),
+            ()-> assertEquals(1, path2.getKey().size())
+        );
+        smallGraph.plantTree(0,1);
+        Map.Entry<List<Node>, Integer> path3 = Traversals.dijkstra(smallGraph, smallGraph.getNodeAtPosition(0,0), goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(3, path3.getValue()),
+            ()-> assertEquals(3, path3.getKey().size())
+        );
+        smallGraph.placeCar(1,0);
+        Map.Entry<List<Node>, Integer> path4 = Traversals.dijkstra(smallGraph, smallGraph.getNodeAtPosition(0,0), goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(1001, path4.getValue()),
+            ()-> assertEquals(3, path4.getKey().size())
+        );
+        Map.Entry<List<Node>, Integer> path5 = Traversals.dijkstra(smallGraph, smallGraph.getNodeAtPosition(0,0), goal -> goal.isGoal(), Traversals.trackSafely);
+        assertAll(
+            ()-> assertEquals(-1, path5.getValue()),
+            ()-> assertEquals(0, path5.getKey().size())
         );
     }
 
     @Test 
     public void testDijkstraDynamic() {
-        assertAll("dijkstraDynamic" 
+        assertAll(
+            ()-> assertEquals(10, pathWithCost.getValue()),
+            ()-> assertEquals(10, pathWithCost.getKey().size())
+        );
+        graph.clearTileObject(2,2);
+        Map.Entry<List<Node>, Integer> path = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(8, path.getValue()),
+            ()-> assertEquals(8, path.getKey().size())
+        );
+        graph.clearTileObject(3,2);
+        Map.Entry<List<Node>, Integer> path2 = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(9, path2.getValue()),
+            ()-> assertEquals(8, path2.getKey().size())
+        );
+        graph.placeLilypad(3,0); graph.placeLog(4,0); graph.clearTileObject(3,1);
+        Map.Entry<List<Node>, Integer> path3 = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal());
+        assertAll(
+            ()-> assertEquals(12, path3.getValue()),
+            ()-> assertEquals(10, path3.getKey().size())
         );
     }
 
@@ -94,4 +174,35 @@ public class TestDijkstra{
             graph.addEdge(node1, node2);
         }
     }
+
+    //Test Graph
+    // 6| [    Go            ]
+    // 5| [Tr, Gr, Tr, Tr, Gr]
+    // 4| [Ri, Lo, Ri, Lo, Ri]
+    // 3| [Ri, Li, Li, Li, Ri]
+    // 2| [Ro, Ro, Cr, Ro, Cr]
+    // 1| [Gr, Tr, Gr, Gr, Tr]
+    // 0| [        St        ]
+    //   ---------------------
+    //     0,  1,  2,  3,  4
+
+    public void makeSmallGraph(){
+        Node node1 = new Node(Node.TileType.START, 0, 0, Node.TileObject.NONE);
+        Node node2 = new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.NONE);
+        Node node3 = new Node(Node.TileType.ROAD, 1, 0, Node.TileObject.NONE);
+        Node node4 = new Node(Node.TileType.GOAL, 1, 1, Node.TileObject.NONE);
+        smallGraph.addNode(node1);
+        smallGraph.addNode(node2);
+        smallGraph.addNode(node3);
+        smallGraph.addNode(node4);
+
+        smallGraph.addEdge(node1, node2); smallGraph.addEdge(node1, node3);
+        smallGraph.addEdge(node2, node4); smallGraph.addEdge(node3, node4);
+    }
+
+    //Small Graph
+    // 1| [Ro  Go]
+    // 0| [St  Gr]
+    //    --------
+    //    0    1
 }
