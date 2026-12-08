@@ -163,8 +163,11 @@ public class Traversals {
         }
     }
 
+    public static Map.Entry<List<Node>, Integer> dijkstra(Graph graph, Node start, Predicate<Node> goal) {
+        return dijkstra(graph, start, goal, edge -> true);
+    }
 
-    public static List<Node> dijkstra(Graph graph, Node start, Predicate<Node> goal) {
+    public static Map.Entry<List<Node>, Integer> dijkstra(Graph graph, Node start, Predicate<Node> goal, Predicate<Edge> canFollow) {
         if (graph == null) {
             throw new NullPointerException("Graph cannot be null.");
         }
@@ -174,10 +177,14 @@ public class Traversals {
         if (goal == null) {
             throw new NullPointerException("Predicate goal cannot be null.");
         }
+        if (canFollow == null) {
+            throw new NullPointerException("Predicate canFollow cannot be null.");
+        }
         if (!graph.hasNode(start)) {
             throw new IllegalArgumentException("Start does not exist in graph.");
         }
-        Queue<Node> unsettledNodes = new PriorityQueue<>(Collections.singleton(start));
+
+        Queue<Map.Entry<Node, Integer>> unsettledNodes = new PriorityQueue<>((entry1, entry2) -> Integer.compare(entry1.getValue(), entry2.getValue()));
         Set<Node> settledNodes = new HashSet<>();
         Map<Node, Integer> distance = new HashMap<>();
         Map<Node, Node> prev = new HashMap<>();
@@ -188,41 +195,44 @@ public class Traversals {
             prev.put(node, null);
         }
         
-        path.add(start);
+        unsettledNodes.offer(Map.entry(start, 0));
         distance.put(start, 0);
         prev.put(start, start);
         Node goalNode = null;
 
         while (!unsettledNodes.isEmpty()) {
-            Node curr = unsettledNodes.poll();
-            if (goal.test(curr)) {
-                goalNode = curr;
+            Map.Entry<Node, Integer> curr = unsettledNodes.poll();
+            if (goal.test(curr.getKey())) {
+                goalNode = curr.getKey();
                 break;
             }
-            if (!settledNodes.contains(curr)) {
-                settledNodes.add(curr);
-                for (Node node : graph.getNeighbors(curr)) {
-                    if (distance.get(curr) + graph.getEdge(curr, node).getWeight() < distance.get(node)) {
-                        unsettledNodes.offer(node);
-                        distance.put(node, distance.get(curr) + graph.getEdge(curr, node).getWeight());
-                        prev.put(node, curr);
+            if (!settledNodes.contains(curr.getKey())) {
+                settledNodes.add(curr.getKey());
+                for (Node node : graph.getNeighbors(curr.getKey())) {
+                    Edge edge = graph.getEdge(curr.getKey(), node);
+                    int next_distance = distance.get(curr.getKey()) + edge.getWeight();
+                    if (next_distance < distance.get(node) && canFollow.test(edge)){
+                        unsettledNodes.offer(Map.entry(node, next_distance));
+                        distance.put(node, next_distance);
+                        prev.put(node, curr.getKey());
                     }
                 }
             }
         }
 
         if (goalNode == null) {
-            path.clear();
-            return path;
+            return Map.entry(path, -1);
         }
         //solve for path
         Node current = goalNode;
-        while (current != start) {
+        while (!current.equals(start)) {
             path.add(current);
             current = prev.get(current);
         }
 
-        return path.reversed();
+        path.add(start);
+        Collections.reverse(path);
+        return Map.entry(path, distance.get(goalNode));
         
     }
 }
