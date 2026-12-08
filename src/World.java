@@ -68,7 +68,7 @@ public class World {
         return false;
     }
 
-    private Map.Entry<List<Node>, Integer> djikstraSafe(Graph graph, Node start) {
+    public Map.Entry<List<Node>, Integer> djikstraSafe(Graph graph, Node start) {
         return Traversals.dijkstra(graph, start, node -> node.isGoal(), Traversals.trackSafely);
     }
     
