@@ -123,18 +123,32 @@ public class TestStaticWorld{
     public void testWorldAnalysis() {
         assertAll(
             ()->{
-                assertTrue(world.validGrid());
-                assertTrue(world.goalConnected(nodeStart));
-                assertFalse(world.goalConnected(world.getGraph().getNodeAtPosition(5,4)));
-                assertTrue(world.canWin());
-                world.getGraph().placeCar(2,3);
-                assertFalse(world.validGrid());
-                assertFalse(world.goalConnected(nodeStart));
-                assertTrue(world.goalConnected(world.getGraph().getNodeAtPosition(3,3)));
-                assertFalse(world.canWin());
-                world.getGraph().clearTileObject(2,3);
+                World localWorld = world;
+                assertTrue(localWorld.validGrid());
+                assertTrue(localWorld.goalConnected(nodeStart));
+                assertFalse(localWorld.goalConnected(localWorld.getGraph().getNodeAtPosition(5,4)));
+                assertTrue(localWorld.canWin());
+                localWorld.getGraph().placeCar(2,3);
+                assertFalse(localWorld.validGrid());
+                assertFalse(localWorld.goalConnected(nodeStart));
+                assertTrue(localWorld.goalConnected(localWorld.getGraph().getNodeAtPosition(3,3)));
+                assertFalse(localWorld.canWin());
+                localWorld.getGraph().clearTileObject(2,3);
+            },
+            () -> {
+                World localWorld = world;
+                assertEquals(10, localWorld.getSafestPath(nodeStart).getKey().size());
+                assertEquals(5, localWorld.plantableTiles().size());
+            },
+            () -> {
+                World localWorld = world;
+                world.plantTrees();
+                assertEquals(0, localWorld.plantableTiles().size());
+                assertFalse(localWorld.goalConnected(nodeStart));
+                assertFalse(localWorld.validGrid());
+                assertFalse(localWorld.canWin());
+                assertEquals(0, localWorld.getSafestPath(nodeStart).getKey().size());
             }
-            //Not quite done here yet!
         );
         
     }
