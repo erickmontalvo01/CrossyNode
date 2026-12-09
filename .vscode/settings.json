@@ -1,5 +1,5 @@
 {
-    "java.project.sourcePaths": ["src", "tests"],
+    "java.project.sourcePaths": ["src", "tests", "images"],
     "java.project.referencedLibraries": [
         "lib/**/*.jar",
         "c:\\Users\\gnath\\OneDrive - CSBSJU\\CSCI200\\lib\\hamcrest-core-1.3.jar",
