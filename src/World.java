@@ -158,4 +158,15 @@ public class World {
         return graph.getNodeAtPosition(this.player.getRow(), this.player.getCol());
     }
 
+    public Player getPlayer(){
+        return this.player;
+    }
+
+    public int getTurnCounter(){
+        return this.turnCounter;
+    }
+
+    public boolean getVictory(){
+        return this.victory;
+    }
 }
