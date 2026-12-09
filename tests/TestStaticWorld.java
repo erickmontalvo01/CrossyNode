@@ -2,10 +2,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
-public class TestWorld{
+public class TestStaticWorld{
     private World world;
     private Graph graph;
-    private Node nodeStart, nodeGoal;
+    private Node nodeStart;
+    private Node nodeGoal;
     private List<Node> nodes;
 
     @BeforeEach 
@@ -14,7 +15,7 @@ public class TestWorld{
         makeGraph();
         nodeStart = graph.getNodeAtPosition(0,4);
         nodeGoal = graph.getNodeAtPosition(6,1);
-        world = new World(graph, nodeStart, nodeGoal);
+        world = new World(graph);
     }
 
     @Test 

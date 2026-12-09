@@ -9,8 +9,15 @@ public class World {
     private final Graph graph;
     private Node start;
     private Node goal;
-    private Player player;
+    private Player player = new Player();
     private int turnCounter;
+    boolean victory = false;
+
+    enum Direction {
+        UP, DOWN, LEFT, RIGHT;
+
+        Direction() {}
+    }
 
     public World(Graph graph) {
         this.graph = graph;
@@ -40,8 +47,19 @@ public class World {
         this.goal = this.graph.getGoal();
     }
 
+    public void movePlayer(Direction dir) {
+
+        if (dir == null) {
+            throw new NullPointerException("Invalid direction.");
+        }
+        if (dir.equals(Direction.UP)) moveUp();
+        if (dir.equals(Direction.DOWN)) moveDown();
+        if (dir.equals(Direction.LEFT)) moveLeft();
+        if (dir.equals(Direction.RIGHT)) moveRight();
+        this.checkPlayerPosition();
+    }    
     public boolean goalConnected(Node node) {
-        List<Node> order = Traversals.dfs(this.graph, node);
+        List<Node> order = Traversals.dfs(this.graph, node, Traversals.trackSafely);
         return this.containsGoal(order);
     }
 
@@ -96,6 +114,48 @@ public class World {
 
     public Map.Entry<List<Node>, Integer> getSafestPath(Node start) {
         return Traversals.dijkstra(this.graph, start, node -> node.isGoal(), Traversals.trackSafely);
+    }
+    
+    private void moveRight() {
+        if (graph.hasNode(this.player.getRow(), this.player.getCol() + 1) && !(graph.getNodeAtPosition(this.player.getRow(), this.player.getCol() + 1).isBlocked())) {
+            this.player.setCol(this.player.getCol() + 1);
+            this.turnCounter += 1;
+        }
+    }   
+
+    private void moveLeft() {
+        if (graph.hasNode(this.player.getRow(), this.player.getCol() - 1) && !(graph.getNodeAtPosition(this.player.getRow(), this.player.getCol() - 1).isBlocked())) {
+            this.player.setCol(this.player.getCol() - 1);
+            this.turnCounter += 1;
+        }
+    }
+
+    private void moveUp() {
+        if (graph.hasNode(this.player.getRow() + 1, this.player.getCol()) && !(graph.getNodeAtPosition(this.player.getRow() + 1, this.player.getCol()).isBlocked())) {
+            this.player.setRow(this.player.getRow() + 1);
+            this.turnCounter += 1;
+        }
+    }
+
+    private void moveDown() {
+        if (graph.hasNode(this.player.getRow() - 1, this.player.getCol()) && !(graph.getNodeAtPosition(this.player.getRow() - 1, this.player.getCol()).isBlocked())) {
+            this.player.setRow(this.player.getRow() - 1);
+            this.turnCounter += 1;
+
+        }
+    }
+
+    public void checkPlayerPosition() {
+        Node node = this.getPlayerPosition();
+        if (node.isGoal()) {
+            this.victory = true;
+        } else if (node.isDeadly()) {
+            this.player.setAlive(false);
+        }
+    }
+
+    public Node getPlayerPosition() {
+        return graph.getNodeAtPosition(this.player.getRow(), this.player.getCol());
     }
 
 }

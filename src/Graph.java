@@ -127,6 +127,16 @@ public class Graph {
         return adjacencyMap.containsKey(node);
     }
 
+    public boolean hasNode(int row, int col) {
+        Set<Node> nodes = this.getNodes();
+        for (Node node : nodes) {
+            if (node.getRow() == row && node.getCol() == col) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean removeNode(Node node){
         checkNode(node);
         Set<Edge> edges = new HashSet<>(getEdges(node));
