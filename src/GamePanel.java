@@ -1,8 +1,13 @@
 import javax.swing.*;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import java.io.File;
+import java.io.IOException;
+import java.util.Map;
+import java.util.EnumMap;
 
 public class GamePanel extends JPanel {
 
@@ -12,10 +17,15 @@ public class GamePanel extends JPanel {
     private final int tileSize = 100;
     private final int panelWidth = tileSize * COLS;
     private final int panelLength = tileSize * ROWS;
+    private final Map<Node.TileType, BufferedImage> terrainImages;
+    private final Map<Node.TileObject, BufferedImage> objectImages;
 
     public GamePanel(World world) {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
         this.world = world;
+        this.terrainImages = new EnumMap<>(Node.TileType.class);
+        this.objectImages = new EnumMap<>(Node.TileObject.class);
+        this.loadImages();
     }
 
     public int getPixelX(int col) {
@@ -49,12 +59,16 @@ public class GamePanel extends JPanel {
     private void drawTerrain(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        Color color = getTileColor(node.getTileType());
+        if (node.getTileType() == Node.TileType.GRASS) {
+            g.drawImage(this.grass, x, y, this.tileSize, this.tileSize, this);
+        } else {
+            Color color = getTileColor(node.getTileType());
 
-        g.setColor(color);
-        g.fillRect(x, y, this.tileSize, this.tileSize);
-        g.setColor(Color.BLACK);
-        g.drawRect(x, y, this.tileSize, this.tileSize);
+            g.setColor(color);
+            g.fillRect(x, y, this.tileSize, this.tileSize);
+            g.setColor(Color.BLACK);
+            g.drawRect(x, y, this.tileSize, this.tileSize);
+        }
     }
 
     private void drawTileObject(Graphics g, Node node){
@@ -99,6 +113,22 @@ public class GamePanel extends JPanel {
             this.drawTileObject(g, node);
         }
         this.drawPlayer(g);
+    }
+
+    private void loadImages() {
+        this.terrainImages.put(Node.TileType.GRASS, loadImage("images/grass.png"));
+        this.terrainImages.put(Node.TileType.RIVER, loadImage("images/river.png"));
+        this.terrainImages.put(Node.TileType.ROAD, loadImage("images/road.png"));
+        this.terrainImages.put(Node.TileType.START, loadImage("images/start.png"));
+        this.terrainImages.put(Node.TileType.GOAL, loadImage("images/goal.png"));
+    }
+
+    private BufferedImage loadImage(String path) {
+        try {
+            return ImageIO.read(new File(path));
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not load file: " + path, e);
+        }
     }
 
 }

@@ -9,6 +9,7 @@ public class MyFrame extends JFrame {
         this.add(gamePanel);
         this.pack();
         this.setLocationRelativeTo(null);
+        this.setResizable(false);
         this.setVisible(true);
     }
 
