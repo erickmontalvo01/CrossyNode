@@ -1,5 +1,4 @@
 import javax.swing.*;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
@@ -75,14 +74,24 @@ public class GamePanel extends JPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
+
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.setRenderingHint(
+            RenderingHints.KEY_INTERPOLATION,
+            RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
+        );
+
         for(Node node : this.world.getGraph().getNodes()) {
-            this.drawTerrain(g, node);
+            this.drawTerrain(g2, node);
         }
         for (Node node : this.world.getGraph().getNodes()) {
-            this.drawTileObject(g, node);
+            this.drawTileObject(g2, node);
         }
-        this.drawPlayer(g);
+        this.drawPlayer(g2);
+
+        g2.dispose();
     }
 
     private void loadImages() {
@@ -98,7 +107,6 @@ public class GamePanel extends JPanel {
         this.objectImages.put(Node.TileObject.CAR, loadImage("images/objects/car.png"));
         this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
         this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
-        this.objectImages.put(Node.TileObject.NONE, null);
 
         //player images
         this.playerImage = loadImage("images/player/chicken.png");
