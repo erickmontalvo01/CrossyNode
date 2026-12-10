@@ -62,8 +62,8 @@ public class GamePanel extends JPanel {
         int y = getPixelY(node.getRow());
         BufferedImage image = getTileImage(node.getTileType());
         g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
-        g.setColor(Color.BLACK);
-        g.drawRect(x, y, this.tileSize, this.tileSize);
+       // g.setColor(Color.BLACK);
+        //g.drawRect(x, y, this.tileSize, this.tileSize);
     }
 
     private void drawTileObject(Graphics g, Node node){
@@ -72,32 +72,15 @@ public class GamePanel extends JPanel {
         BufferedImage image = getTileObjectImage(node.getTileObject());
 
         if(image != null){
-            g.drawImage(image, x+5, y+5, this.tileSize - 10, this.tileSize - 10, this);
+            g.drawImage(image, x, y, this.tileSize-10, this.tileSize-10, this);
         }
-        /*switch (node.getTileObject()){
-            case NONE:
-                break;
-            case TREE:
-                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
-                break;
-            case CAR:
-                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
-                break;
-            case LOG:
-                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 20, this);
-                break;
-            case LILYPAD:
-                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
-                break;
-        }*/
     }
 
     private void drawPlayer(Graphics g){
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        g.setColor(Color.BLACK);
-        g.fillOval(x + 10, y + 8, this.tileSize - 20, this.tileSize - 15);
+        g.drawImage(this.playerImage, x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
     }
 
     @Override
