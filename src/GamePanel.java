@@ -8,6 +8,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 import java.util.EnumMap;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 
 public class GamePanel extends JPanel {
 
@@ -38,23 +40,11 @@ public class GamePanel extends JPanel {
     }
 
     public BufferedImage getTileImage(Node.TileType type){
-        return switch(type){
-            case GRASS -> this.terrainImages.get(Node.TileType.GRASS);
-            case ROAD -> this.terrainImages.get(Node.TileType.ROAD);
-            case RIVER -> this.terrainImages.get(Node.TileType.RIVER);
-            case START -> this.terrainImages.get(Node.TileType.START);
-            case GOAL -> this.terrainImages.get(Node.TileType.GOAL);
-        };
+        return this.terrainImages.get(type);
     }
 
     public BufferedImage getTileObjectImage(Node.TileObject object){
-         return switch(object){
-            case CAR -> this.objectImages.get(Node.TileObject.CAR);
-            case LOG -> this.objectImages.get(Node.TileObject.LOG);
-            case LILYPAD -> this.objectImages.get(Node.TileObject.LILYPAD);
-            case TREE -> this.objectImages.get(Node.TileObject.TREE);
-            case NONE -> null;
-        };
+        return this.objectImages.get(object);
     }
 
     private void drawTerrain(Graphics g, Node node){
@@ -72,7 +62,7 @@ public class GamePanel extends JPanel {
         BufferedImage image = getTileObjectImage(node.getTileObject());
 
         if(image != null){
-            g.drawImage(image, x, y, this.tileSize-10, this.tileSize-10, this);
+            g.drawImage(image, x + 5, y + 5, this.tileSize-10, this.tileSize-10, this);
         }
     }
 
@@ -96,23 +86,31 @@ public class GamePanel extends JPanel {
     }
 
     private void loadImages() {
+        //terrain images
         this.terrainImages.put(Node.TileType.GRASS, loadImage("images/terrain/grass.png"));
         this.terrainImages.put(Node.TileType.RIVER, loadImage("images/terrain/river.png"));
         this.terrainImages.put(Node.TileType.ROAD, loadImage("images/terrain/road.png"));
         this.terrainImages.put(Node.TileType.START, loadImage("images/terrain/start.png"));
         this.terrainImages.put(Node.TileType.GOAL, loadImage("images/terrain/goal.png"));
 
+        //object images
         this.objectImages.put(Node.TileObject.TREE, loadImage("images/objects/tree.png"));
         this.objectImages.put(Node.TileObject.CAR, loadImage("images/objects/car.png"));
         this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
         this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
+        this.objectImages.put(Node.TileObject.NONE, null);
 
+        //player images
         this.playerImage = loadImage("images/player/chicken.png");
     }
 
     private BufferedImage loadImage(String path) {
         try {
-            return ImageIO.read(new File(path));
+            BufferedImage image = ImageIO.read(new File(path));
+            if (image == null) {
+                throw new IOException("Unsupported image format.");
+            }
+            return image;
         } catch (IOException e) {
             throw new IllegalStateException("Could not load file: " + path, e);
         }

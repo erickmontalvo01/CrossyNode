@@ -10,3 +10,26 @@ public class Main{
         });
     }
 }
+
+/*
+Javadoc to do list:
+Gabe:
+    -Node
+    -TestNode
+    -Graph
+    -TestGraph
+    -TestBFS
+    -TestDijkstra
+    -TestStaticWorld
+    -Player
+
+Erick:
+    -Edge
+    -TestEdge
+    -World
+    -GamePanel
+    -MyFrame
+    -Traversals
+    -TestDFS
+    -WorldBuilder
+ */
