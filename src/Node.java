@@ -29,7 +29,6 @@ public class Node {
 
         private final int cost;
 
-        
         /**
          * Constructor for the TileType enum class.
          * @param cost the weight/danger associated with that type of tile.

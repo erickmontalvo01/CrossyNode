@@ -2,10 +2,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * A test suite for the node class.
+ */
 public class TestNode{
     private Node node1, node2, node3, node4, node5, node6, node7, node8, node9, nodeA, nodeB, nodeC,
     nodeD, nodeE, nodeF, nodeG, nodeH, nodeI, nodeJ, nodeK, nodeL, nodeM, nodeN, nodeO, nodeP;
 
+    /**
+     * Sets up before each test one node of every compatible tile and object combination allowed
+     * by the game.
+     */
     @BeforeEach 
     public void setUp(){
         node1 = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.NONE);
@@ -19,10 +26,11 @@ public class TestNode{
         node9 = new Node(Node.TileType.GOAL, 4, 0, Node.TileObject.NONE);
     }
 
-
+    /**
+     * Test that tiles with and without objects have proper weights at creation.
+     */
     @Test 
     public void testTileTypeWeightsWithCompatibleObjects(){
-        // Test that tiles with and without objects have proper weights at creation
         assertAll(
             ()-> assertEquals(1, node1.getCost()), // GRASS node with NONE
             ()-> assertEquals(1, node2.getCost()), // GRASS node with TREE
@@ -36,9 +44,11 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that any incompatible object assignments get reassigned to NONE at creation.
+     */
     @Test 
     public void testIncompatibleTileObjectsSetToNone(){
-        //Test that any incompatible object assignments get reassigned to NONE at creation
         createIncompatibles();
         assertAll(
             ()-> assertEquals(Node.TileObject.NONE, nodeA.getTileObject()), // GRASS w LOG
@@ -73,10 +83,13 @@ public class TestNode{
             ()-> assertEquals(1, nodeO.getCost()),
             ()-> assertEquals(Node.TileObject.NONE, nodeP.getTileObject()), // GOAL w LILYPAD
             ()-> assertEquals(1, nodeP.getCost())
-
         );
     }
 
+    /**
+     * test that different nodes are not equal to each other and that a node cannot equal
+     * a string, integer, or null.
+     */
     @Test 
     public void testDifferentNodesNotEqual(){
         assertAll(
@@ -87,14 +100,19 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that a node equals itself.
+     */
     @Test 
     public void testNodeEqualsItself(){
         assertTrue(node1.equals(node1));
     }
 
+    /**
+     * Test that all the getter methods return the proper characteristics.
+     */
     @Test 
     public void testNodeGetters(){
-        // Test that all the getter methods return the proper characteristics
         assertAll(
            ()-> assertEquals(Node.TileType.GRASS, node1.getTileType()),
            ()-> assertEquals(Node.TileObject.NONE, node1.getTileObject()),
@@ -105,9 +123,11 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that setTileObject() properly changes the object on the tile and its cost.
+     */
     @Test 
     public void testSetTileObjectChangesObjectAndCost(){
-        // Test that setTileObject() properly changes the object on the tile and its cost
         assertAll(
             ()-> assertThrows(NullPointerException.class, ()-> node1.setTileObject(null)),
             ()-> assertTrue(node3.setTileObject(Node.TileObject.CAR)),
@@ -125,9 +145,11 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that attempting to change a tile's object to an incompatible one leaves it unchanged.
+     */
     @Test
     public void testSettingIncompatibleTileObjectLeavesUnchanged(){
-        // Test that attempting to change a tile's object to an incompatible one leaves it unchanged
         assertAll(
             ()-> assertFalse(node2.setTileObject(Node.TileObject.CAR)),
             ()-> assertEquals(Node.TileObject.TREE, node2.getTileObject()),
@@ -175,6 +197,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that negative row and column coordinates throw an IllegalArgumentException.
+     */
     @Test 
     public void testRejectNegativeCoordinates(){
         assertAll(
@@ -183,6 +208,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that changing the object on a node does not change the node's hashcode value.
+     */
     @Test
     public void testChangingObjectDoesNotChangeHashCode(){
         Set<Node> set = new HashSet<>();
@@ -193,9 +221,11 @@ public class TestNode{
             ()-> assertEquals(temp, node3.hashCode()),
             ()-> assertTrue(set.contains(node3))
         );
-
     }
 
+    /**
+     * Test that the isDeadly() method returns the proper values.
+     */
     @Test 
     public void testIsDeadlyReturnsProperly(){
         assertAll(
@@ -207,6 +237,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that the isBlocked() method returns the proper values.
+     */
     @Test 
     public void testIsBlockedReturnsProperly(){
         assertAll(
@@ -215,6 +248,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that a null tileType or null tileObject throws a NullPointerException.
+     */
     @Test 
     public void testNullTileTypeOrTileObjectThrowsNull(){
         assertAll(
@@ -223,6 +259,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that the isGoal() method returns the proper values.
+     */
     @Test 
     public void testIsGoal(){
         assertAll(
@@ -234,6 +273,9 @@ public class TestNode{
         );
     }
 
+    /**
+     * Test that the isPlantable() method returns the proper values.
+     */
     @Test
     public void testIsPlantable(){
         assertAll(
@@ -246,8 +288,11 @@ public class TestNode{
         );
     }
 
-
 // Helper Methods
+
+    /**
+     * Creates node instances of every incompatible combination of tileTypes and tileObjects
+     */
     public void createIncompatibles(){
         nodeA = new Node(Node.TileType.GRASS, 0, 0, Node.TileObject.LOG);
         nodeB = new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.LILYPAD);
@@ -266,5 +311,4 @@ public class TestNode{
         nodeO = new Node(Node.TileType.GOAL, 3, 0, Node.TileObject.LOG);
         nodeP = new Node(Node.TileType.GOAL, 3, 0, Node.TileObject.LILYPAD);
     }
-
 }
