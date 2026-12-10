@@ -3,14 +3,13 @@ import java.awt.Color;
 
 public class MyFrame extends JFrame {
 
-    public MyFrame() {
-        World world = WorldBuilder.createStaticWorld();
+    public MyFrame(GamePanel gamePanel) {
         this.setTitle("Crossy Node");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        GamePanel panel = new GamePanel(world);
-        this.add(panel);
+        this.add(gamePanel);
         this.pack();
         this.setLocationRelativeTo(null);
+        this.setVisible(true);
     }
 
 }
