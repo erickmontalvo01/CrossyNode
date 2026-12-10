@@ -19,6 +19,7 @@ public class GamePanel extends JPanel {
     private final int panelLength = tileSize * ROWS;
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
+    private BufferedImage playerImage;
 
     public GamePanel(World world) {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
@@ -36,63 +37,59 @@ public class GamePanel extends JPanel {
         return this.panelLength - ((row + 1) * this.tileSize);
     }
 
-    public Color getTileColor(Node.TileType type){
+    public BufferedImage getTileImage(Node.TileType type){
         return switch(type){
-            case GRASS -> Color.GREEN;
-            case ROAD -> Color.GRAY;
-            case RIVER -> Color.BLUE;
-            case START -> Color.WHITE;
-            case GOAL -> Color.YELLOW;
+            case GRASS -> this.terrainImages.get(Node.TileType.GRASS);
+            case ROAD -> this.terrainImages.get(Node.TileType.ROAD);
+            case RIVER -> this.terrainImages.get(Node.TileType.RIVER);
+            case START -> this.terrainImages.get(Node.TileType.START);
+            case GOAL -> this.terrainImages.get(Node.TileType.GOAL);
         };
     }
 
-    public Color getTileObjectColor(Node.TileObject object){
+    public BufferedImage getTileObjectImage(Node.TileObject object){
          return switch(object){
-            case CAR -> Color.RED;
-            case LOG -> new Color(102, 51, 0);
-            case LILYPAD -> Color.GREEN;
-            case TREE -> new Color(0, 51, 0);
-            case NONE -> new Color(0, 0, 0, 0);
+            case CAR -> this.objectImages.get(Node.TileObject.CAR);
+            case LOG -> this.objectImages.get(Node.TileObject.LOG);
+            case LILYPAD -> this.objectImages.get(Node.TileObject.LILYPAD);
+            case TREE -> this.objectImages.get(Node.TileObject.TREE);
+            case NONE -> null;
         };
     }
 
     private void drawTerrain(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        if (node.getTileType() == Node.TileType.GRASS) {
-            g.drawImage(this.grass, x, y, this.tileSize, this.tileSize, this);
-        } else {
-            Color color = getTileColor(node.getTileType());
-
-            g.setColor(color);
-            g.fillRect(x, y, this.tileSize, this.tileSize);
-            g.setColor(Color.BLACK);
-            g.drawRect(x, y, this.tileSize, this.tileSize);
-        }
+        BufferedImage image = getTileImage(node.getTileType());
+        g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
+        g.setColor(Color.BLACK);
+        g.drawRect(x, y, this.tileSize, this.tileSize);
     }
 
     private void drawTileObject(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        Color color = getTileObjectColor(node.getTileObject());
-        g.setColor(color);
+        BufferedImage image = getTileObjectImage(node.getTileObject());
 
-        switch (node.getTileObject()){
+        if(image != null){
+            g.drawImage(image, x+5, y+5, this.tileSize - 10, this.tileSize - 10, this);
+        }
+        /*switch (node.getTileObject()){
             case NONE:
                 break;
             case TREE:
-                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
+                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
                 break;
             case CAR:
-                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
+                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
                 break;
             case LOG:
-                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 20);
+                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 20, this);
                 break;
             case LILYPAD:
-                g.fillOval(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
+                g.drawImage(image, x + 5, y + 5, this.tileSize - 10, this.tileSize - 10, this);
                 break;
-        }
+        }*/
     }
 
     private void drawPlayer(Graphics g){
@@ -116,13 +113,18 @@ public class GamePanel extends JPanel {
     }
 
     private void loadImages() {
-        this.terrainImages.put(Node.TileType.GRASS, loadImage("images/grass.png"));
-        this.terrainImages.put(Node.TileType.RIVER, loadImage("images/river.png"));
-        this.terrainImages.put(Node.TileType.ROAD, loadImage("images/road.png"));
-        this.terrainImages.put(Node.TileType.START, loadImage("images/start.png"));
-        this.terrainImages.put(Node.TileType.GOAL, loadImage("images/goal.png"));
+        this.terrainImages.put(Node.TileType.GRASS, loadImage("images/terrain/grass.png"));
+        this.terrainImages.put(Node.TileType.RIVER, loadImage("images/terrain/river.png"));
+        this.terrainImages.put(Node.TileType.ROAD, loadImage("images/terrain/road.png"));
+        this.terrainImages.put(Node.TileType.START, loadImage("images/terrain/start.png"));
+        this.terrainImages.put(Node.TileType.GOAL, loadImage("images/terrain/goal.png"));
 
-        
+        this.objectImages.put(Node.TileObject.TREE, loadImage("images/objects/tree.png"));
+        this.objectImages.put(Node.TileObject.CAR, loadImage("images/objects/car.png"));
+        this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
+        this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
+
+        this.playerImage = loadImage("images/player/chicken.png");
     }
 
     private BufferedImage loadImage(String path) {
