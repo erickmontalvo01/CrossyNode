@@ -36,6 +36,16 @@ public class GamePanel extends JPanel {
         };
     }
 
+    public Color getTileObjectColor(Node.TileObject object){
+         return switch(object){
+            case CAR -> Color.RED;
+            case LOG -> new Color(102, 51, 0);
+            case LILYPAD -> Color.GREEN;
+            case TREE -> new Color(0, 51, 0);
+            case NONE -> new Color(0, 0, 0, 0);
+        };
+    }
+
     public void drawTerrain(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
@@ -47,12 +57,46 @@ public class GamePanel extends JPanel {
         g.drawRect(x, y, this.tileSize, this.tileSize);
     }
 
+    public void drawTileObject(Graphics g, Node node){
+        int x = getPixelX(node.getCol());
+        int y = getPixelY(node.getRow());
+        Color color = getTileObjectColor(node.getTileObject());
+        g.setColor(color);
+
+        switch (node.getTileObject()){
+            case NONE:
+                break;
+            case TREE:
+                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 10);
+                break;
+            case CAR:
+                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 10);
+                break;
+            case LOG:
+                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 20);
+                break;
+            case LILYPAD:
+                g.fillOval(x, y, this.tileSize - 10, this.tileSize - 10);
+                break;
+        }
+    }
+
+    public void drawPlayer(Graphics g){
+        Node node = world.getPlayerPosition();
+        int x = getPixelX(node.getCol());
+        int y = getPixelY(node.getRow());
+        g.setColor(Color.WHITE);
+        g.fillOval(x, y, this.tileSize - 20, this.tileSize - 15);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         for(Node node : this.world.getGraph().getNodes()){
             this.drawTerrain(g, node);
+            this.drawTileObject(g, node);
         }
+        this.drawPlayer(g);
     }
 
 }
