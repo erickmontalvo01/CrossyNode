@@ -7,9 +7,9 @@ import java.awt.Graphics;
 public class GamePanel extends JPanel {
 
     private final World world;
-    private final int ROWS = 25;
-    private final int COLS = 15;
-    private final int tileSize = 35;
+    private final int ROWS = 7;
+    private final int COLS = 5;
+    private final int tileSize = 100;
     private final int panelWidth = tileSize * COLS;
     private final int panelLength = tileSize * ROWS;
 
@@ -46,7 +46,7 @@ public class GamePanel extends JPanel {
         };
     }
 
-    public void drawTerrain(Graphics g, Node node){
+    private void drawTerrain(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
         Color color = getTileColor(node.getTileType());
@@ -57,7 +57,7 @@ public class GamePanel extends JPanel {
         g.drawRect(x, y, this.tileSize, this.tileSize);
     }
 
-    public void drawTileObject(Graphics g, Node node){
+    private void drawTileObject(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
         Color color = getTileObjectColor(node.getTileObject());
@@ -67,33 +67,35 @@ public class GamePanel extends JPanel {
             case NONE:
                 break;
             case TREE:
-                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 10);
+                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
                 break;
             case CAR:
-                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 10);
+                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
                 break;
             case LOG:
-                g.fillRect(x, y, this.tileSize - 10, this.tileSize - 20);
+                g.fillRect(x + 5, y + 5, this.tileSize - 10, this.tileSize - 20);
                 break;
             case LILYPAD:
-                g.fillOval(x, y, this.tileSize - 10, this.tileSize - 10);
+                g.fillOval(x + 5, y + 5, this.tileSize - 10, this.tileSize - 10);
                 break;
         }
     }
 
-    public void drawPlayer(Graphics g){
+    private void drawPlayer(Graphics g){
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        g.setColor(Color.WHITE);
-        g.fillOval(x, y, this.tileSize - 20, this.tileSize - 15);
+        g.setColor(Color.BLACK);
+        g.fillOval(x + 10, y + 8, this.tileSize - 20, this.tileSize - 15);
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for(Node node : this.world.getGraph().getNodes()){
+        for(Node node : this.world.getGraph().getNodes()) {
             this.drawTerrain(g, node);
+        }
+        for (Node node : this.world.getGraph().getNodes()) {
             this.drawTileObject(g, node);
         }
         this.drawPlayer(g);
