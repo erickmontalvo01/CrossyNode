@@ -4,35 +4,69 @@ import java.util.HashMap;
 import java.util.Set;
 import java.util.HashSet;
 
+/**
+ * Graph class, creates the graph, or the grid, of the game which contains
+ * nodes and will be traversed by the player. Stores an adjacencyMap containing keys of Nodes
+ * and values of that nodes set of edges, and a positionMap containing key keys of string locations 
+ * on the grid and values of the node at that location (if there is one).
+ */
 public class Graph {
 
     private Map<Node, Set<Edge>> adjacencyMap;
     private Map<String, Node> positionMap;
 
+    /**
+     * Constructor for the Graph class, creates a Graph object. Initializes its two maps.
+     */
     public Graph() {
         this.adjacencyMap = new HashMap<>();
         this.positionMap = new HashMap<>();
     }
 
+    /**
+     * Checks if a specified node exists in the graph's map.
+     * @param node a Node object, the object to be checked.
+     */
     private void checkNode(Node node){
         if(!hasNode(node)){
             throw new IllegalArgumentException("Node is not in the map.");
         }
     }
 
+    /**
+     * Getter method for the size of the graph.
+     * @return an integer, the number of nodes in the graph (the size of the adjacencyMap's keyset).
+     */
     public int getSize(){
         return adjacencyMap.keySet().size();
     }
 
+    /**
+     * Getter method for the cost of a node, accessed from the graph.
+     * @param node the Node object that we want the cost of.
+     * @return returns the cost of the node using node's helper method (@see Node#getCost()).
+     */
     public int getNodeCost(Node node){
         checkNode(node);
         return node.getCost();
     }
 
+    /**
+     * Getter method for all the nodes in the graph.
+     * @return an unmodifiable set of the node keys from the graph's adjacencyMap.
+     */
     public Set<Node> getNodes(){
         return Collections.unmodifiableSet(adjacencyMap.keySet());
     }
 
+    /**
+     * Getter method to find a node at a specific grid location.
+     * @param row an integer, the row coordinate we want to search at
+     * @param col an integer, the column coordinate we want to search at.
+     * @return a Node object, if one exists at that location.
+     * @throws IllegalArgumentException if the row or column coordinates are negative or if their is
+     * no node at the position of the graph.
+     */
     public Node getNodeAtPosition(int row, int col){
         if(row < 0 || col < 0){
             throw new IllegalArgumentException("Node coordinates cannot be negative.");
@@ -44,6 +78,11 @@ public class Graph {
         return node;
     }
 
+    /**
+     * Getter method for the neighbors of a node (all nodes reachable from a node).
+     * @param node the Node object whose neighbors are desired.
+     * @return a set of Node objects, those that are the neighbors of the parameter node.
+     */
     public Set<Node> getNeighbors(Node node){
         Set<Node> neighbors = new HashSet<>();
         for(Edge edge : getEdges(node)){
@@ -52,11 +91,23 @@ public class Graph {
         return neighbors;
     }
 
+    /**
+     * Getter method for the edges of a particular node.
+     * @param node the Node object whose edges are desired.
+     * @return an unmodifiable set of the edges of the node, taken from the graph's adjacencyMap.
+     */
     public Set<Edge> getEdges(Node node){
         checkNode(node);
         return Collections.unmodifiableSet(adjacencyMap.get(node));
     }
 
+    /**
+     * Getter method for a particular edge between two specified nodes.
+     * @param a a Node object, the node your desired edge starts at.
+     * @param b a Node object, the node you desired edge points to.
+     * @return an Edge object, if an edge exists between the two specified nodes.
+     * @throws IllegalArgumentException if no edge exists between the two specified nodes.
+     */
     public Edge getEdge(Node a, Node b){
         checkNode(a);
         checkNode(b);
@@ -69,6 +120,14 @@ public class Graph {
         throw new IllegalArgumentException("No edge exists between these nodes.");
     }
 
+    /**
+     * Adds an edge (two edges, one each way) between two specified nodes.
+     * @param a a Node object, will be connected to another node with an edge and have another 
+     * node connect to it as well.
+     * @param b a Node object, will be connected to node the other node passed in.
+     * @return a boolean, whether or not edges were added. Only returns true if 2 edges were added.
+     * @throws IllegalArgumentException if the same node gets passed twice (Cannot create an edge).
+     */
     public boolean addEdge(Node a, Node b) {
         checkNode(a);
         checkNode(b);
@@ -80,6 +139,12 @@ public class Graph {
         return added1 && added2;
     }
 
+    /**
+     * Removes the edge from a to b and from b to a. 
+     * @param a a Node object, from which an edge to b will be removed.
+     * @param b a Node object, from which an edge to a will be removed.
+     * @return a boolean, whether or not an edge in both directions was removed.
+     */
     public boolean removeEdge(Node a, Node b){
         checkNode(a);
         checkNode(b);
@@ -88,6 +153,10 @@ public class Graph {
         return removed1 && removed2;
     }
 
+    /**
+     * Removes all the edges pointing to and from a specific node.
+     * @param a a Node object, the node from which all edges to and from will be removed.
+     */
     public void removeAllEdges(Node a){
         checkNode(a);
         for(Edge edge : new HashSet<>(getEdges(a))){
@@ -95,6 +164,12 @@ public class Graph {
         }
     }
 
+    /**
+     * Places a new tile object onto a node and changes its stored cost value accordingly.
+     * @param b a Node object, the node whose tile object is to be changed.
+     * @param tileObject the new tile object that will be placed onto node b.
+     * @return a boolean, whether or not a new tile object was actually placed @see Node#setTileObject(tileObject).
+     */
     public boolean updateWeight(Node b, Node.TileObject tileObject){
         checkNode(b);
         if(tileObject == null){
@@ -103,6 +178,12 @@ public class Graph {
         return b.setTileObject(tileObject);
     }
 
+    /**
+     * Checks whether edges exist both ways between two specified nodes.
+     * @param a a Node object, which will be checked for an edge to node b.
+     * @param b a Node object, which will be checked for an edge to node a.
+     * @return a boolean, whether or not the two nodes have edges going both ways between them.
+     */
     public boolean hasEdge(Node a, Node b){
         if(!hasNode(a) || !hasNode(b)){
             return false;
@@ -110,6 +191,13 @@ public class Graph {
         return adjacencyMap.get(a).contains(new Edge(a, b)) && adjacencyMap.get(b).contains(new Edge(b, a));
     }
 
+    /**
+     * Adds a node to the graph in adjacencyMap and records its location in positionMap.
+     * @param node the Node object to be added to the graph.
+     * @return a boolean, whether or not the node was successfully added.
+     * @throws NullPointerException if the node passed is null.
+     * @throws IllegalArgumentException if that node already exists in the graph.
+     */
     public boolean addNode(Node node){
         if(node == null){
             throw new NullPointerException("Node cannot be null.");
