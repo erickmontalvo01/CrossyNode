@@ -1,5 +1,6 @@
 /**
  * Represents an edge in the graph, connecting two nodes. 
+ * Edges have a weight and a destination.
  * 
  * @author Erick Montalvo
  * @version 1.0
@@ -19,8 +20,8 @@ public class Edge {
     /**
      * Initializes a new edge between two nodes. 
      * 
-     * @param a
-     * @param b
+     * @param a the first node
+     * @param b the destination node 
      * @throws NullPointerException if either node is null
      * @throws IllegalArgumentException if the nodes are the same
      */
@@ -64,9 +65,9 @@ public class Edge {
     }
 
     /**
-     * Returns the weight of the edge. Represented as the cost of the destination node.
+     * Returns the weight of the edge. 
      * 
-     * @return the weight
+     * @return the weight, represented as the cost of the destination node.
      */
     public int getWeight() {
         return this.b.getCost();

@@ -11,30 +11,67 @@ import java.util.Queue;
 import java.util.PriorityQueue;
 import java.util.function.Predicate;
 
+/**
+ * Various traversal methods for graphs applying the algorithms of
+ * Breadth-First Search (BFS)
+ * Depth-First Search (DFS)
+ * Dijkstra's Algorithm
+ *
+ * @author Erick Montalvo
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class Traversals {
 
+    /** A predicate constant for tracking nodes safely throughout any given graph. */
     public static final Predicate<Edge> trackSafely = edge -> !edge.getB().isDeadly();
 
+    /**
+     * Finds the shortest path between two specified nodes using BFS and backtracks from the goal and uses the 
+     * BFS order to find a neighbor of the current nnode that is one step up, repeating until the end is reached. 
+     * Relies on symmetric edges.
+     * 
+     * @param graph the graph to traverse 
+     * @param start the starting node
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the quickest path as a list of nodes
+     */
     public static List<Node> getQuickestPath(Graph graph, Node start) {
-        // Finds the shortest path between two specified nodes using bfs
-        // backtracks from the goal and uses the bfs order to find a neighbor of the current
-        // node that is one step up, repeating until the end is reached. relies on symmetric edges.
         return getQuickestPath(graph, start, edge -> true);
     }
 
+    /**
+     * Finds the shortest safe path between two specified nodes using BFS and backtracks from the goal and uses the 
+     * BFS safe order to find a neighbor of the current node that is one step up, repeating until the end is reached. 
+     * Relies on symmetric edges.
+     * 
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param canFollow the predicate to determine if an edge can be followed
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the quickest path as a list of nodes
+     */
     public static List<Node> getQuickestPath(Graph graph, Node start, Predicate<Edge> canFollow) {
-        // Finds the shortest safe path between two specified nodes using bfs
-        // backtracks from the goal and uses the bfsSafe order to find a neighbor of the current
-        // node that is one step up, repeating until the end is reached. relies on symmetric edges.
         return getQuickestPathToNearest(graph, start, canFollow, node -> node.isGoal());
     }
 
-
+    /**
+     * Finds the shortest safe path to a grass (safe) node using BFS and finds the nearest empty grass tile with the 
+     * BFS safe order and uses it to finds a neighbor of the current node that is one step up, repeating until the end is reached. 
+     * Relies on symmetric edges.
+     * 
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param canFollow the predicate to determine if an edge can be followed
+     * @param isTileCombo the predicate to determine if a node is a target tile
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the quickest path as a list of nodes
+     */
     public static List<Node> getQuickestPathToNearest(Graph graph, Node start, Predicate<Edge> canFollow, Predicate<Node> isTileCombo) {
-        // Finds the shortest safe path to a grass (safe) node using bfs
-        // finds the nearest empty grass tile with the bfsSafe order and uses it to find
-        // a neighbor of the current node that is one step up, repeating until the end is reached. 
-        // relies on symmetric edges.
+
         if(start == null){
             throw new NullPointerException("Start cannot be null.");
         }
@@ -71,11 +108,31 @@ public class Traversals {
         return path.reversed();
     }
 
-
+    /**
+     * Generic BFS implementation that calls the same BFS method, with a predicate.
+     * This implementation ignores the weights of the edges.
+     * 
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the nodes in the order they were visited
+     */
     public static List<Node> bfs(Graph graph, Node start) {
         return bfs(graph, start, edge -> true);
     }
 
+    /**
+     * BFS implementation that traverses through a graph, depending on the predicate to
+     * determine which edges are allowed to be followed. Given a starting node.
+     * 
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param canFollow the predicate to determine if an edge can be followed
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the nodes in the order they were visited
+     */
     public static List<Node> bfs(Graph graph, Node start, Predicate<Edge> canFollow) {
         if(graph == null){
             throw new NullPointerException("Graph cannot be null.");
@@ -107,10 +164,31 @@ public class Traversals {
         return order;
     }
 
+    /**
+     * Generic DFS implementation that calls the same DFS method, with a predicate.
+     * This implementation ignores the weights of the edges.
+     *
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the nodes in the order they were visited
+     */
     public static List<Node> dfs(Graph graph, Node start) {
         return dfs(graph, start, edge -> true);
     }
 
+    /**
+     * DFS implementation that traverses through a graph, depending on the predicate to
+     * determine which edges are allowed to be followed. Given a starting node.
+     *
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param canFollow the predicate to determine if an edge can be followed
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the nodes in the order they were visited
+     */
     public static List<Node> dfs(Graph graph, Node start, Predicate<Edge> canFollow) {
         if (graph == null) {
             throw new NullPointerException("Graph cannot be null.");
@@ -143,7 +221,13 @@ public class Traversals {
         return order;
     }
 
-
+    /**
+     * Recursive implementation of DFS that traverses through a graph starting from a given node.
+     *
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @return the nodes in the order they were visited
+     */
     public static List<Node> dfs_recursive(Graph graph, Node start) {
         Set<Node> visited = new HashSet<>();
         List<Node> order = new ArrayList<>();
@@ -153,6 +237,14 @@ public class Traversals {
         return order;
     }
 
+    /**
+     * Helper method for the recursive DFS implementation.
+     *
+     * @param graph the graph to traverse
+     * @param current the current node
+     * @param visited the set of visited nodes
+     * @param order the list of nodes in the order they were visited
+     */
     public static void dfsHelper(Graph graph, Node current, Set<Node> visited, List<Node> order) {
         visited.add(current);
         order.add(current);
@@ -162,11 +254,34 @@ public class Traversals {
             }
         }
     }
-
+    
+    /**
+     * Implements Dijkstra's algorithm to find the shortest path in a weighted graph. 
+     * Ignores edge weights and treats all edges as having the same weight by passing a predicate that always returns true.
+     * 
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param goal the predicate to determine if a node is the goal
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the shortest path and its distance as a Map.Entry
+     */
     public static Map.Entry<List<Node>, Integer> dijkstra(Graph graph, Node start, Predicate<Node> goal) {
         return dijkstra(graph, start, goal, edge -> true);
     }
 
+    /**
+     * Implements Dijkstra's algorithm to find the shortest path in a weighted graph given a 
+     * predicate to determine which goal node to target and which edges can be followed.
+     *
+     * @param graph the graph to traverse
+     * @param start the starting node
+     * @param goal the predicate to determine if a node is the goal
+     * @param canFollow the predicate to determine if an edge can be followed
+     * @throws NullPointerException if any of the parameters are null
+     * @throws IllegalArgumentException if the starting node does not exist in the graph
+     * @return the shortest path and its distance as a Map.Entry
+     */
     public static Map.Entry<List<Node>, Integer> dijkstra(Graph graph, Node start, Predicate<Node> goal, Predicate<Edge> canFollow) {
         if (graph == null) {
             throw new NullPointerException("Graph cannot be null.");
