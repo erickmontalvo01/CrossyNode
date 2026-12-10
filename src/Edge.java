@@ -55,7 +55,7 @@ public class Edge {
     }
 
     /**
-     * Returns the destination string of the edge.
+     * Returns the destination string of the edge represented by the IDs of its nodes.
      * 
      * @return the destination string
      */
@@ -64,7 +64,7 @@ public class Edge {
     }
 
     /**
-     * Returns the weight of the edge.
+     * Returns the weight of the edge. Represented as the cost of the destination node.
      * 
      * @return the weight
      */
@@ -73,7 +73,7 @@ public class Edge {
     }
 
     /**
-     * Updates the weight of the edge.
+     * Updates the weight of the edge by adding a tile object onto the destination node.
      * 
      * @param tileObject the tile object to set
      * @return true if the weight was updated, false otherwise
@@ -83,7 +83,7 @@ public class Edge {
     }
 
     /**
-     * Checks if this edge is equal to another object.
+     * Checks if this edge is equal to another object. 
      * 
      * @param o the object to compare
      * @return true if the objects are equal, false otherwise
