@@ -28,11 +28,11 @@ public class GamePanel extends JPanel {
 
     public Color getTileColor(Node.TileType type){
         return switch(type){
-            case Node.TileType.GRASS -> Color.GREEN;
-            case Node.TileType.ROAD -> Color.GRAY;
-            case Node.TileType.RIVER -> Color.BLUE;
-            case Node.TileType.START -> Color.WHITE;
-            case Node.TileType.GOAL -> Color.YELLOW;
+            case GRASS -> Color.GREEN;
+            case ROAD -> Color.GRAY;
+            case RIVER -> Color.BLUE;
+            case START -> Color.WHITE;
+            case GOAL -> Color.YELLOW;
         };
     }
 
