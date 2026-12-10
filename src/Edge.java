@@ -1,9 +1,29 @@
+/**
+ * Represents an edge in the graph, connecting two nodes. 
+ * 
+ * @author Erick Montalvo
+ * @version 1.0
+ */
+
 public class Edge {
     
+    /** The destination node of the edge. */
     private final String destination;
+
+    /** The first node of the edge. */
     private final Node a;
+
+    /** The second node of the edge. */
     private final Node b;
 
+    /**
+     * Initializes a new edge between two nodes. 
+     * 
+     * @param a
+     * @param b
+     * @throws NullPointerException if either node is null
+     * @throws IllegalArgumentException if the nodes are the same
+     */
     public Edge(Node a, Node b) {
         if (a == null || b == null) {
             throw new NullPointerException("Node(s) cannot be null.");
@@ -16,25 +36,58 @@ public class Edge {
         this.destination = a.getID() + "->" + b.getID();
     }
 
+    /**
+     * Returns the first node of the edge.
+     * 
+     * @return the first node
+     */
     public Node getA() {
         return this.a;
     }
 
+    /**
+     * Returns the second node of the edge.
+     * 
+     * @return the second node
+     */
     public Node getB() {
         return this.b;
     }
+
+    /**
+     * Returns the destination string of the edge.
+     * 
+     * @return the destination string
+     */
     public String getDestination() { 
         return this.destination; 
     }
 
+    /**
+     * Returns the weight of the edge.
+     * 
+     * @return the weight
+     */
     public int getWeight() {
         return this.b.getCost();
     }
 
+    /**
+     * Updates the weight of the edge.
+     * 
+     * @param tileObject the tile object to set
+     * @return true if the weight was updated, false otherwise
+     */
     public boolean updateWeight(Node.TileObject tileObject) {
         return this.b.setTileObject(tileObject);
     }
 
+    /**
+     * Checks if this edge is equal to another object.
+     * 
+     * @param o the object to compare
+     * @return true if the objects are equal, false otherwise
+     */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Edge)) {
@@ -43,6 +96,11 @@ public class Edge {
         return this.destination.equals(((Edge) o).destination);
     }
 
+    /**
+     * Returns the hash code of the edge.
+     * 
+     * @return the hash code
+     */
     @Override
     public int hashCode() {
         return this.destination.hashCode();
