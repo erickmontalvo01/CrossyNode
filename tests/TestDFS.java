@@ -2,11 +2,32 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test class for DFS functionality using JUnit.
+ * 
+ * @author Erick Montalvo
+ * @version 1.0 
+ */
 public class TestDFS{
+
+    /** Test graph */
     private Graph graph;
+
+    /** Start and goal nodes for testing */
     private Node nodeStart, nodeGoal;
+
+    /** Order of nodes visited by DFS represented as a list */
     private List<Node> order;
 
+    /**
+     * Sets up the test environment before each test method is executed.
+     * Initializes all the instance variables, nodes, used in all test methods
+     * and creates the test graph using the makeGraph method.
+     * 
+     * @see Graph#Graph()
+     * @see Graph#getNodeAtPosition(int, int)
+     * @see Traversals#dfs(Graph, Node)
+     */
     @BeforeEach 
     public void setUp(){
         graph = new Graph();

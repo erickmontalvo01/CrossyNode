@@ -38,7 +38,7 @@ public class TestEdge{
     private Node goal;
 
     /**
-     * A method to set up the test environment before each test method is executed.
+     * Sets up the test environment before each test method is executed.
      * Initializes all the instance variables, nodes, used in all test methods.
      * 
      * @see Node#Node(Node.TileType, int, int, Node.TileObject)
