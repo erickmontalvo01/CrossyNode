@@ -121,6 +121,8 @@ public class GamePanel extends JPanel {
         this.terrainImages.put(Node.TileType.ROAD, loadImage("images/road.png"));
         this.terrainImages.put(Node.TileType.START, loadImage("images/start.png"));
         this.terrainImages.put(Node.TileType.GOAL, loadImage("images/goal.png"));
+
+        
     }
 
     private BufferedImage loadImage(String path) {
