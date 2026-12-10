@@ -43,6 +43,7 @@ public class GamePanel extends JPanel {
 
         g.setColor(color);
         g.fillRect(x, y, this.tileSize, this.tileSize);
+        g.setColor(Color.BLACK);
         g.drawRect(x, y, this.tileSize, this.tileSize);
     }
 
