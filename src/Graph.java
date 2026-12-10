@@ -7,9 +7,11 @@ import java.util.HashSet;
 public class Graph {
 
     private Map<Node, Set<Edge>> adjacencyMap;
+    private Map<String, Node> positionMap;
 
     public Graph() {
         this.adjacencyMap = new HashMap<>();
+        this.positionMap = new HashMap<>();
     }
 
     private void checkNode(Node node){
@@ -35,12 +37,11 @@ public class Graph {
         if(row < 0 || col < 0){
             throw new IllegalArgumentException("Node coordinates cannot be negative.");
         }
-        for(Node node : getNodes()){
-            if(node.getID().equals(row+","+col)){
-                return node;
-            }
+        Node node = positionMap.get(row+","+col);
+        if(node == null){
+            throw new IllegalArgumentException("No node at specified position.");
         }
-        throw new IllegalArgumentException("No node at specified position.");
+        return node;
     }
 
     public Set<Node> getNeighbors(Node node){
@@ -117,6 +118,7 @@ public class Graph {
             throw new IllegalArgumentException("Cannot add node that already exists.");
         }
         adjacencyMap.put(node, new HashSet<Edge>());
+        positionMap.put(node.getID(), node);
         return true;
     }
 
@@ -128,13 +130,8 @@ public class Graph {
     }
 
     public boolean hasNode(int row, int col) {
-        Set<Node> nodes = this.getNodes();
-        for (Node node : nodes) {
-            if (node.getRow() == row && node.getCol() == col) {
-                return true;
-            }
-        }
-        return false;
+        String id = row + "," + col;
+        return positionMap.containsKey(id);
     }
 
     public boolean removeNode(Node node){
@@ -144,6 +141,7 @@ public class Graph {
             removeEdge(node, edge.getB());
         }
         adjacencyMap.remove(node);
+        positionMap.remove(node.getID());
         return !hasNode(node);
     }
 
