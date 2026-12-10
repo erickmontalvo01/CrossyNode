@@ -2,18 +2,47 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test class for functionality of Edge using JUnit.
+ * 
+ * @author Erick Montalvo
+ * @version 1.0
+ */
 public class TestEdge{
 
+    /** The starting node for the edge. */
     private Node start;
+
+    /** The grass node with no object. */
     private Node grassNodeWithNone;
+
+    /** The grass node with a tree. */
     private Node grassNodeWithTree;
+
+    /** The road node with no object. */    
     private Node roadNodeWithNone;
+
+    /** The road node with a car. */
     private Node roadNodeWithCar;
+
+    /** The river node with no object. */
     private Node riverNodeWithNone;
+
+    /** The river node with a log. */
     private Node riverNodeWithLog;
+
+    /** The river node with a lily pad. */
     private Node riverNodeWithLilyPad;
+
+    /** The goal node. */
     private Node goal;
 
+    /**
+     * A method to set up the test environment before each test method is executed.
+     * Initializes all the instance variables, nodes, used in all test methods.
+     * 
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
+     */
     @BeforeEach
     public void setUp() {
         start = new Node(Node.TileType.START, 0, 1, Node.TileObject.NONE);
@@ -27,6 +56,19 @@ public class TestEdge{
         goal = new Node(Node.TileType.GOAL, 4, 2, Node.TileObject.NONE);
     }
 
+    /**
+     * A test method to verify the behavior of the Edge constructor.
+     * Test cases include:
+     * - Assert that the constructor initializes the edge with the correct nodes.
+     * - Assert that the constructor sets the correct destination.
+     * - Assert that the constructor throws a NullPointerException if either node is null.
+     * - Assert that the constructor throws an IllegalArgumentException if both nodes are the same.
+     * 
+     * @see Edge#getA()
+     * @see Edge#getB()
+     * @see Edge#getDestination()
+     * @see Edge#Edge(Node, Node)
+     */
     @Test
     public void testConstructor() {
         Edge edge = new Edge(start, grassNodeWithNone);
@@ -41,6 +83,16 @@ public class TestEdge{
         );
     }
 
+    /**
+     * A test method to verify the behavior of the getWeight method.
+     * Test cases include:
+     * - Assert that the method returns the correct weight for each edge.
+     * - Assert that the method updates the weight when the tile object of a node is changed.
+     * 
+     * @see Edge#Edge(Node, Node)
+     * @see Edge#getWeight()
+     * @see Node#setTileObject(Node.TileObject)
+     */
     @Test
     public void testGetWeight() {
         assertAll("getWeight",
@@ -60,6 +112,17 @@ public class TestEdge{
         );
     }
 
+    /**
+     * A test method to verify the behavior of the updateWeight method.
+     * 
+     * @see Edge#updateWeight(Node.TileObject)
+     * @see Edge#getWeight()
+     * @see Edge#getB()
+     * @see Node#getTileObject()
+     * @see Edge#Edge(Node, Node)
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
+     * @see Node#getCost()
+     */
     @Test
     public void testUpdateWeight() {
         assertAll("updateWeight",
@@ -140,6 +203,15 @@ public class TestEdge{
         );
     }
 
+    /**
+     * A test method to verify the behavior of edges with a shared destination.
+     * 
+     * @see Edge#Edge(Node, Node)
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
+     * @see Edge#updateWeight(Node.TileObject)
+     * @see Edge#getWeight()
+     * @see Node#setTileObject(Node.TileObject)
+     */
     @Test
     public void testSharedDestination() {
        assertAll("sharedDestination",
@@ -159,6 +231,16 @@ public class TestEdge{
        );
     }
 
+    /**
+     * A test method to verify the behavior of the equals and hashCode methods.
+     * 
+     * @see Edge#equals(Object)
+     * @see Edge#hashCode()
+     * @see Edge#Edge(Node, Node)
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
+     * @see Edge#getWeight()
+     * @see Edge#updateWeight(Node.TileObject)
+     */
     @Test
     public void testEqualsAndHashCode() {
         assertAll("equalsAndHashCode",
@@ -203,6 +285,15 @@ public class TestEdge{
         );
     }
 
+    /**
+     * A test method to verify the behavior of the getters when the edge is updated.
+     * 
+     * @see Edge#Edge(Node, Node)
+     * @see Edge#getA()
+     * @see Edge#getB()
+     * @see Edge#getDestination()
+     * @see Edge#updateWeight(Node.TileObject)
+     */
     @Test
     public void testGettersStable() {
         assertAll("gettersStable",
