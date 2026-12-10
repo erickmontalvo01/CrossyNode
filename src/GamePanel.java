@@ -26,19 +26,32 @@ public class GamePanel extends JPanel {
         return this.panelLength - ((row + 1) * this.tileSize);
     }
 
+    public Color getTileColor(Node.TileType type){
+        return switch(type){
+            case Node.TileType.GRASS -> Color.GREEN;
+            case Node.TileType.ROAD -> Color.GRAY;
+            case Node.TileType.RIVER -> Color.BLUE;
+            case Node.TileType.START -> Color.WHITE;
+            case Node.TileType.GOAL -> Color.YELLOW;
+        };
+    }
+
+    public void drawTerrain(Graphics g, Node node){
+        int x = getPixelX(node.getCol());
+        int y = getPixelY(node.getRow());
+        Color color = getTileColor(node.getTileType());
+
+        g.setColor(color);
+        g.fillRect(x, y, this.tileSize, this.tileSize);
+        g.drawRect(x, y, this.tileSize, this.tileSize);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (int row = 0; row < this.ROWS; row++) {
-            for (int col = 0; col < this.COLS; col++) {
-                int x = col * this.tileSize;
-                int y = row * this.tileSize;
-
-                g.setColor(Color.BLACK);
-                g.fillRect(x, y, this.tileSize, this.tileSize);
-                g.setColor(Color.WHITE);
-                g.drawRect(x, y, this.tileSize, this.tileSize);
-            }
+        for(Node node : this.world.getGraph().getNodes()){
+            this.drawTerrain(g, node);
         }
     }
+
 }
