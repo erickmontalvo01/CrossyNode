@@ -64,10 +64,10 @@ public class TestEdge{
      * - Assert that the constructor throws a NullPointerException if either node is null.
      * - Assert that the constructor throws an IllegalArgumentException if both nodes are the same.
      * 
+     * @see Edge#Edge(Node, Node)
      * @see Edge#getA()
      * @see Edge#getB()
      * @see Edge#getDestination()
-     * @see Edge#Edge(Node, Node)
      */
     @Test
     public void testConstructor() {
@@ -86,8 +86,8 @@ public class TestEdge{
     /**
      * A test method to verify the behavior of the getWeight method.
      * Test cases include:
-     * - Assert that the method returns the correct weight for each edge.
-     * - Assert that the method updates the weight when the tile object of a node is changed.
+     * - Assert that getweight() returns the correct weight for each edge.
+     * - Assert that getWeight() returns the correct weight when the tile object of a node is changed.
      * 
      * @see Edge#Edge(Node, Node)
      * @see Edge#getWeight()
@@ -114,13 +114,21 @@ public class TestEdge{
 
     /**
      * A test method to verify the behavior of the updateWeight method.
+     * Test cases include:
+     * - Assert that updateWeight() returns true when the weight is updated and false when it is not
+     * - Assert that the weight of an edge is updated when the tile object of its destination node is changed
+     * - Assert that the tile object of a node is updated when updateWeight() returns true
+     * - Assert that the tile object of a node is not updated when updateWeight() returns false
+     * - Assert that the weight of an edge is equal to the cost of the tile object of its destination node
+     * - Assert that updateWeight() throws a NullPointerException when passing a null TileObject to an edge
+     * - Assert that the weight and tile object of an edge are unchanged when updateWeight() throws an exception
      * 
+     * @see Edge#Edge(Node, Node)
      * @see Edge#updateWeight(Node.TileObject)
      * @see Edge#getWeight()
      * @see Edge#getB()
-     * @see Node#getTileObject()
-     * @see Edge#Edge(Node, Node)
      * @see Node#Node(Node.TileType, int, int, Node.TileObject)
+     * @see Node#getTileObject()
      * @see Node#getCost()
      */
     @Test
@@ -205,11 +213,14 @@ public class TestEdge{
 
     /**
      * A test method to verify the behavior of edges with a shared destination.
+     * Test cases include:
+     * - Assert that the weight of two edges when the destination node is the same
+     * - Assert that updating the tile object of a node updates the weight of all edges connected to that node
      * 
      * @see Edge#Edge(Node, Node)
-     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
      * @see Edge#updateWeight(Node.TileObject)
      * @see Edge#getWeight()
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
      * @see Node#setTileObject(Node.TileObject)
      */
     @Test
@@ -233,13 +244,23 @@ public class TestEdge{
 
     /**
      * A test method to verify the behavior of the equals and hashCode methods.
+     * Test cases include:
+     * - Assert that equals() returns true for identical edges
+     * - Assert that hashCode() returns the same value for identical edges
+     * - Assert that an edge equal to null returns false
+     * - Assert that an edge equal to a string returns false
+     * - Assert that getWeight() returns the correct weight for a node with a specific TileObject
+     * - Assert that equals() returns true for identical edges that have the same ids but different weights
+     * - Assert that the hashcode() of an edge is unchanged even the weight is updated
+     * - Assert that when two identical edges are created and added to a set, only one is kept
+     * - Assert that the set remains the same when the weight of an edge is updated
      * 
      * @see Edge#equals(Object)
      * @see Edge#hashCode()
      * @see Edge#Edge(Node, Node)
-     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
      * @see Edge#getWeight()
      * @see Edge#updateWeight(Node.TileObject)
+     * @see Node#Node(Node.TileType, int, int, Node.TileObject)
      */
     @Test
     public void testEqualsAndHashCode() {
@@ -287,6 +308,9 @@ public class TestEdge{
 
     /**
      * A test method to verify the behavior of the getters when the edge is updated.
+     * Test cases include:
+     * - Assert that the getters for the start and end nodes return the correct node even when the weight of the edge is updated
+     * - Assert that the getter for the destination returns the correct destination even when the weight of the edge is updated
      * 
      * @see Edge#Edge(Node, Node)
      * @see Edge#getA()

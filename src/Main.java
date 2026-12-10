@@ -25,8 +25,7 @@ Gabe:
 
 Erick:
     -Edge (completed)
-    -TestEdge
-    -World
+    -TestEdge (completed)
     -GamePanel
     -MyFrame
     -Traversals (completed)
