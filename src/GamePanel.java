@@ -79,7 +79,7 @@ public class GamePanel extends JPanel {
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        g.drawImage(this.playerImage, x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
+        g.drawImage(this.idleFrames[this.currentFrame], x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
     }
 
     @Override
@@ -213,11 +213,10 @@ public class GamePanel extends JPanel {
 
     private void updateAnimation(){
         this.currentFrame = (this.currentFrame + 1) % 4;
-        System.out.println("Frame: " + this.currentFrame);
     }
 
     private void setUpTimer(){
-        this.animationTimer = new Timer(500, e -> {
+        this.animationTimer = new Timer(200, e -> {
             this.updateAnimation();
             this.repaint();
         });
