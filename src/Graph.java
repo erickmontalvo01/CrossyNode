@@ -9,6 +9,9 @@ import java.util.HashSet;
  * nodes and will be traversed by the player. Stores an adjacencyMap containing keys of Nodes
  * and values of that nodes set of edges, and a positionMap containing key keys of string locations 
  * on the grid and values of the node at that location (if there is one).
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
  */
 public class Graph {
 
@@ -223,16 +226,21 @@ public class Graph {
     }
 
     /**
-     * 
-     * @param row
-     * @param col
-     * @return
+     * Checks if the graph has a node at a specified position.
+     * @param row an integer, the row coordinate to be checked
+     * @param col an integer, the column coordinate to be checked.
+     * @return a boolean, whether or not the graph has a node at that location (checked by positionMap).
      */
     public boolean hasNode(int row, int col) {
         String id = row + "," + col;
         return positionMap.containsKey(id);
     }
 
+    /**
+     * Removes a node from the graph and deletes all edges pointing to and from it.
+     * @param node the node to be removed from the graph.
+     * @return a boolean, whether or not a node was successfully removed from the graph.
+     */
     public boolean removeNode(Node node){
         checkNode(node);
         Set<Edge> edges = new HashSet<>(getEdges(node));
@@ -244,6 +252,12 @@ public class Graph {
         return !hasNode(node);
     }
 
+    /**
+     * Places a tree object on the vertex at a specified location.
+     * @param row an integer, the row coordinate of the vertex to be planted
+     * @param col an integer, the column coordinate of the vertex to be planted
+     * @throws IllegalArgumentException if the specified coordinate is not a grass tile.
+     */
     public void plantTree(int row, int col){
         Node node = getNodeAtPosition(row, col);
         if(node.getTileType().equals(Node.TileType.GRASS)){
@@ -254,6 +268,12 @@ public class Graph {
         throw new IllegalArgumentException("Cannot plant tree on a non-grass tile.");
     }
 
+    /**
+     * Places a car object on the vertex at a specified location.
+     * @param row an integer, the row coordinate of the vertex to be placed.
+     * @param col an integer, the column coordinate of the vertex to be placed.
+     * @throws IllegalArgumentException if the specified tile is not a road tile.
+     */
     public void placeCar(int row, int col){
         Node node = getNodeAtPosition(row, col);
         if(node.getTileType().equals(Node.TileType.ROAD)){
@@ -263,6 +283,12 @@ public class Graph {
         throw new IllegalArgumentException("Cannot place car on a non-road tile.");
     }
 
+    /**
+     * Places a log object on the vertex at a specified location.
+     * @param row an integer, the row coordinate of the vertex to be placed.
+     * @param col an integer, the column coordinate of the vertex to be placed.
+     * @throws IllegalArgumentException if the specified vertex is not a river tile.
+     */
     public void placeLog(int row, int col){
         Node node = getNodeAtPosition(row, col);
         if(node.getTileType().equals(Node.TileType.RIVER)){
@@ -272,6 +298,12 @@ public class Graph {
         throw new IllegalArgumentException("Cannot place log on a non-river tile.");
     }
 
+    /**
+     * Places a lilypad object on the vertex at a specified location.
+     * @param row an integer, the row coordinate of the vertex to be placed.
+     * @param col an integer, the column coordinate of the vertex to be placed.
+     * @throws IllegalArgumentException if the specified vertex is not a river tile.
+     */
     public void placeLilypad(int row, int col){
         Node node = getNodeAtPosition(row, col);
         if(node.getTileType().equals(Node.TileType.RIVER)){
@@ -281,11 +313,20 @@ public class Graph {
         throw new IllegalArgumentException("Cannot place lilypad on a non-river tile.");
     }
 
+    /**
+     * Clears a specified vertex location of any tile objects that may be on it, leaving it with NONE.
+     * @param row an integer, the row coordinate of the vertex to be cleared.
+     * @param col an integer, the column coordinate of the vertex to be cleared.
+     */
     public void clearTileObject(int row, int col){
         updateWeight(getNodeAtPosition(row, col), Node.TileObject.NONE);
         return;
     }
 
+    /**
+     * gets the total number vertices with tree objects in the graph.
+     * @return an integer, the number of vertices in the graph with tree objects.
+     */
     public int getTotalTrees() {
         int trees = 0;
         for (Node node : this.adjacencyMap.keySet()) {
@@ -294,6 +335,10 @@ public class Graph {
         return trees;
     }
 
+    /**
+     * Finds and returns the start node of the graph (since there is only one).
+     * @return a Node object, the start node of the graph.
+     */
     public Node getStart() {
         for (Node node : this.adjacencyMap.keySet()) {
             if (node.getTileType().equals(Node.TileType.START)) return node;
@@ -301,6 +346,10 @@ public class Graph {
         return null;
     }
 
+    /**
+     * Finds and returns the goal node of the graph (since there is only one).
+     * @return a Node object, the goal node of the graph.
+     */
     public Node getGoal() {
         for (Node node : this.adjacencyMap.keySet()) {
             if (node.getTileType().equals(Node.TileType.GOAL)) return node;

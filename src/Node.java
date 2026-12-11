@@ -7,6 +7,9 @@ import java.util.EnumSet;
  * 
  * The vertex of our graph, stores row and column coordinates, a weight/cost, what tile type
  * the node is, and what tile object is on the vertex.
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
  */
 
 public class Node {
