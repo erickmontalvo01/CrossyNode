@@ -27,8 +27,14 @@ public class GamePanel extends JPanel {
     private final Map<Node.TileObject, BufferedImage> objectImages;
     private BufferedImage playerImage;
     private BufferedImage[] idleFrames;
+    private BufferedImage[] hopFrames;
     private Timer animationTimer;
     private int currentFrame = 0;
+    private AnimationState animationState = AnimationState.IDLE;
+
+    private enum AnimationState {
+        IDLE, HOP, DEATH, VICTORY;
+    }
 
     public GamePanel(World world) {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
@@ -79,7 +85,7 @@ public class GamePanel extends JPanel {
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        g.drawImage(this.idleFrames[this.currentFrame], x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
+        g.drawImage(this.getCurrentAnimation()[this.currentFrame], x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
     }
 
     @Override
@@ -124,6 +130,7 @@ public class GamePanel extends JPanel {
 
         //animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
+        this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
     }
 
     private BufferedImage loadImage(String path) {
@@ -136,6 +143,15 @@ public class GamePanel extends JPanel {
         } catch (IOException e) {
             throw new IllegalStateException("Could not load file: " + path, e);
         }
+    }
+
+    private BufferedImage[] loadSpriteSheet(String path, int frameWidth, int frameHeight, int frameCount){
+        BufferedImage sheet = this.loadImage(path);
+        BufferedImage[] frames = new BufferedImage[frameCount];
+        for(int i = 0; i<frameCount; i++){
+            frames[i] = sheet.getSubimage(i*frameWidth, 0, frameWidth, frameHeight);
+        }
+        return frames;
     }
 
     private void setUpKeyBindings(){
@@ -152,6 +168,9 @@ public class GamePanel extends JPanel {
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
                 world.movePlayer(direction);
+                if (world.getGameStatus() == World.Status.PLAYING) {
+                    GamePanel.this.updateAnimation();
+                }
                 GamePanel.this.repaint();
             }
         });
@@ -212,7 +231,7 @@ public class GamePanel extends JPanel {
     }
 
     private void updateAnimation(){
-        this.currentFrame = (this.currentFrame + 1) % 4;
+        this.currentFrame = (this.currentFrame + 1) % this.getCurrentAnimation().length;
     }
 
     private void setUpTimer(){
@@ -224,12 +243,20 @@ public class GamePanel extends JPanel {
         this.animationTimer.start();
     }
 
-    private BufferedImage[] loadSpriteSheet(String path, int frameWidth, int frameHeight, int frameCount){
-        BufferedImage sheet = this.loadImage(path);
-        BufferedImage[] frames = new BufferedImage[frameCount];
-        for(int i = 0; i<frameCount; i++){
-            frames[i] = sheet.getSubimage(i*frameWidth, 0, frameWidth, frameHeight);
-        }
-        return frames;
+    public void setAnimationState(AnimationState state){
+        this.animationState = state;
+    }
+
+    public AnimationState getAnimationState(){
+        return this.animationState;
+    }
+
+    private BufferedImage[] getCurrentAnimation(){
+        return switch(this.animationState){
+            case IDLE -> this.idleFrames;
+            case HOP -> this.hopFrames;
+            case DEATH -> this.idleFrames;
+            case VICTORY -> this.idleFrames;
+        };
     }
 }
