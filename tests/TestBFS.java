@@ -2,10 +2,19 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test suite for the BFS algorithm from Class Traversals, testing all implementations of BFS.
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class TestBFS{
     private Graph graph, blank;
     private Node nodeStart, outsideNode;
 
+    /**
+     * Setup method to run before each test, initializes a full graph with edges (layout at the bottom
+     * of the file), identifies the start node, makes a random separated node, and makes a blank graph.
+     */
     @BeforeEach 
     public void setUp(){
         graph = new Graph();
@@ -15,10 +24,14 @@ public class TestBFS{
         blank = new Graph(); // blank graph for testing
     }
 
+    /**
+     * Test that the getQuickestPath() method properly travevrses the test graph, console print outputs
+     * are in place to trace the path on the graph image for comparison.
+     * 
+     * Throws for empty graph, null graph, Start node outside the graph, and null node
+     */
     @Test
     public void testGetQuickestPath(){
-        // tests to see if the getQuickestPath() method properly traverses the test graph
-        // Printing outputs are for comparison to the test graph, shows the path the method found
         assertAll(
             ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPath(blank, nodeStart)),
             ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPath(null, nodeStart)),
@@ -36,10 +49,14 @@ public class TestBFS{
         assertEquals(8, qp.size());
     }
 
+    /**
+     * Test that the getQuickestSafePath() method properly traverses the test graph given the predicate
+     * to avoid all deadly tiles. Printing output in place to trace against the test graph image.
+     * 
+     * Tests dynamic changes to the map also change the output of the quickest safe path available.
+     */
     @Test 
     public void testGetQuickestSafePath(){
-        // tests to see if the getQuickestPath() method properly traverses the test graph given the 
-        // predicate to avoid all deadly tiles. Printing output for comparison to the test graph
         assertAll(
             ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPath(blank, nodeStart, edge -> !edge.getB().isDeadly())),
             ()-> assertThrows(NullPointerException.class, ()-> Traversals.getQuickestPath(null, nodeStart, edge -> !edge.getB().isDeadly())),
@@ -70,11 +87,15 @@ public class TestBFS{
         assertEquals(10, qspChanged.size());
     }
 
+    /**
+     * Tests to see if the getQuicketsPathToNearest() method properly traverses the test graph to find
+     * any speficifed tileType given the predicate and to avoid all deadly tiles. Printing output in
+     * place for tracing against the test graph.
+     * 
+     * Dynamic changes made to the graph to see if the path returned by the method adjusts accordingly.
+     */
     @Test
     public void testGetQuickestPathToNearest(){
-        // tests to see if the getQuickestPathToNearest() method properly traverses the test graph 
-        // to find any specified tileType given the predicate to avoid all deadly tiles. 
-        // Printing output for comparison to the test graph
         nodeStart = graph.getNodeAtPosition(4,3);
         assertAll(
             ()-> assertThrows(IllegalArgumentException.class, ()-> Traversals.getQuickestPathToNearest(blank, nodeStart, Traversals.trackSafely, node -> node.isPlantable())),
@@ -94,12 +115,21 @@ public class TestBFS{
     }
 
     //Helper Methods
+
+    /**
+     * Makes a row of nodes in the graph, 5 tiles long
+     * @param tileType the type of tile that you want all the nodes in the row to be (uniform rows)
+     * @param level the height of the row in the graph that is being added
+     */
     public void makeRow(Node.TileType tileType, int level){
         for(int i=0; i<5; i++){
             graph.addNode(new Node(tileType, level, i, Node.TileObject.NONE));
         }
     }
 
+    /**
+     * Fills in an empty graph with nodes and all of those nodes edges.
+     */
     public void makeGraph(){
         graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
         makeRow(Node.TileType.GRASS, 1);
@@ -122,6 +152,9 @@ public class TestBFS{
         graph.placeLog(4,1); graph.placeLog(4,3);
     }
 
+    /**
+     * Helper method for makeGraph() that adds all the appropriate edges between nodes.
+     */
     public void addAllGraphEdges(){
         //Make i one less than the number of columns, j one less than the number of rows
         for(int i=0; i<4; i++){

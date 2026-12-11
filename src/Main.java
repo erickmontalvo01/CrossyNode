@@ -17,8 +17,8 @@ Gabe:
     -Node (completed)
     -TestNode (completed)
     -Graph (completed)
-    -TestGraph
-    -TestBFS
+    -TestGraph (completed)
+    -TestBFS (completed)
     -TestDijkstra
     -TestStaticWorld
     -Player
