@@ -10,6 +10,9 @@ import java.util.EnumMap;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
+import java.awt.Color;
+import java.awt.Font;
+
 
 public class GamePanel extends JPanel {
 
@@ -91,6 +94,9 @@ public class GamePanel extends JPanel {
         for (Node node : this.world.getGraph().getNodes()) {
             this.drawTileObject(g2, node);
         }
+        if (world.isGameOver()) {
+            this.drawGameOver(g);
+        }
         this.drawPlayer(g2);
 
         g2.dispose();
@@ -142,6 +148,15 @@ public class GamePanel extends JPanel {
                 GamePanel.this.repaint();
             }
         });
+    }
+
+    private void drawGameOver(Graphics g) {
+        if (world.isGameOver()) {
+            g.setColor(new Color(0, 0, 0, 150));
+            g.fillRect(0, 0, this.panelWidth, this.panelLength);
+            g.setFont(new Font("SansSerif", Font.BOLD, 40));
+            g.drawString("GAME OVER", this.panelWidth / 2, this.panelLength / 2);
+        }
     }
 
 }

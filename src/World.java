@@ -48,6 +48,9 @@ public class World {
     }
 
     public void movePlayer(Direction dir) {
+        if (this.isGameOver()) {
+            return;
+        }
 
         if (dir == null) {
             throw new NullPointerException("Invalid direction.");
@@ -168,5 +171,9 @@ public class World {
 
     public boolean getVictory(){
         return this.victory;
+    }
+
+    public boolean isGameOver() {
+        return !this.player.getAlive();
     }
 }
