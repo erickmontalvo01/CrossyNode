@@ -127,13 +127,21 @@ public class GamePanel extends JPanel {
     }
 
     private void setUpKeyBindings(){
-        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "moveUp");
+        bindKey("UP", "moveUp", World.Direction.UP);
+        bindKey("DOWN", "moveDown", World.Direction.DOWN);
+        bindKey("LEFT", "moveLeft", World.Direction.LEFT);
+        bindKey("RIGHT", "moveRight", World.Direction.RIGHT);
+    }
 
-        this.getActionMap().put("moveUp", new AbstractAction() {
+    private void bindKey(String key, String action, World.Direction direction){
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
+
+        this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
-                System.out.println("UP pressed!");
+                world.movePlayer(direction);
             }
         });
+        this.repaint();
     }
 
 }
