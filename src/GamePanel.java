@@ -12,6 +12,7 @@ import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontMetrics;
 
 
 public class GamePanel extends JPanel {
@@ -94,10 +95,8 @@ public class GamePanel extends JPanel {
         for (Node node : this.world.getGraph().getNodes()) {
             this.drawTileObject(g2, node);
         }
-        if (world.isGameOver()) {
-            this.drawGameOver(g);
-        }
-        this.drawPlayer(g2);
+        
+        this.drawGameStatus(g2);
 
         g2.dispose();
     }
@@ -137,6 +136,7 @@ public class GamePanel extends JPanel {
         bindKey("DOWN", "moveDown", World.Direction.DOWN);
         bindKey("LEFT", "moveLeft", World.Direction.LEFT);
         bindKey("RIGHT", "moveRight", World.Direction.RIGHT);
+        bindRestartKey("R", "restartGame");
     }
 
     private void bindKey(String key, String action, World.Direction direction){
@@ -151,12 +151,57 @@ public class GamePanel extends JPanel {
     }
 
     private void drawGameOver(Graphics g) {
-        if (world.isGameOver()) {
-            g.setColor(new Color(0, 0, 0, 150));
-            g.fillRect(0, 0, this.panelWidth, this.panelLength);
-            g.setFont(new Font("SansSerif", Font.BOLD, 40));
-            g.drawString("GAME OVER", this.panelWidth / 2, this.panelLength / 2);
+        g.setColor(new Color(0, 0, 0, 150));
+        g.fillRect(0, 0, this.panelWidth, this.panelLength);
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("SansSerif", Font.BOLD, this.panelWidth / 10));
+        FontMetrics metrics = g.getFontMetrics();
+        int textWidth = metrics.stringWidth("GAME OVER");
+        int y = (this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2;
+        g.drawString("GAME OVER", (this.panelWidth - textWidth) / 2, y);
+        this.drawRestartInstruction(g);
+    }
+
+    private void drawGameStatus(Graphics g) {
+        switch (world.getGameStatus()) {
+            case VICTORY -> this.drawVictory(g);
+            case DEAD -> this.drawGameOver(g);
+            case PLAYING -> this.drawPlayer(g);
         }
+    }
+
+    private void drawVictory(Graphics g) {
+        this.drawPlayer(g);
+        g.setColor(new Color(0, 0, 0, 150));
+        g.fillRect(0, 0, this.panelWidth, this.panelLength);
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("SansSerif", Font.BOLD, this.panelWidth / 10));
+        FontMetrics metrics = g.getFontMetrics();
+        int textWidth = metrics.stringWidth("VICTORY");
+        int y = (this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2;
+        g.drawString("VICTORY", (this.panelWidth - textWidth) / 2, y);
+        this.drawRestartInstruction(g);
+    }
+
+    private void bindRestartKey(String key, String action) {
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
+
+        this.getActionMap().put(action, new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) {
+                if (world.reset()) {
+                    GamePanel.this.repaint();
+                }
+            }
+        });
+    }
+
+    private void drawRestartInstruction(Graphics g) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("SansSerif", Font.PLAIN, this.panelWidth / 25));
+        FontMetrics metrics = g.getFontMetrics();
+        int textWidth = metrics.stringWidth("Press R to restart game");
+        int y = ((this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2) + metrics.getAscent() * 2;
+        g.drawString("Press R to restart game", (this.panelWidth - textWidth) / 2, y);
     }
 
 }

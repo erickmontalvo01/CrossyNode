@@ -19,6 +19,12 @@ public class World {
         Direction() {}
     }
 
+    enum Status {
+        PLAYING, DEAD, VICTORY;
+
+        Status() {}
+    }
+
     public World(Graph graph) {
         this.graph = graph;
         this.setStart();
@@ -48,7 +54,7 @@ public class World {
     }
 
     public void movePlayer(Direction dir) {
-        if (this.isGameOver()) {
+        if (this.isGameOver() || this.getVictory()) {
             return;
         }
 
@@ -173,7 +179,32 @@ public class World {
         return this.victory;
     }
 
+    public void setVictory(boolean bool) {
+        this.victory = bool;
+    }
+
     public boolean isGameOver() {
         return !this.player.getAlive();
+    }
+
+    public void setTurnCounter(int turns) {
+        this.turnCounter = turns;
+    }
+
+    public Status getGameStatus() {
+        if (this.getVictory()) return Status.VICTORY;
+        if (this.isGameOver()) return Status.DEAD;
+        return Status.PLAYING;
+    }
+
+    public boolean reset() {
+        if (!this.isGameOver() && !this.getVictory()) {
+            return false;
+        }
+        this.setPlayer();
+        this.player.setAlive(true);
+        this.setVictory(false);
+        this.setTurnCounter(0);
+        return true;
     }
 }
