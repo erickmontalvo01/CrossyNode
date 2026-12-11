@@ -26,6 +26,9 @@ public class GamePanel extends JPanel {
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
     private BufferedImage playerImage;
+    private BufferedImage[] idleFrames;
+    private Timer animationTimer;
+    private int currentFrame = 0;
 
     public GamePanel(World world) {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
@@ -34,6 +37,7 @@ public class GamePanel extends JPanel {
         this.objectImages = new EnumMap<>(Node.TileObject.class);
         this.loadImages();
         this.setUpKeyBindings();
+        this.setUpTimer();
     }
 
     public int getPixelX(int col) {
@@ -117,6 +121,9 @@ public class GamePanel extends JPanel {
 
         //player images
         this.playerImage = loadImage("images/player/chicken.png");
+
+        //animations
+        this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
     }
 
     private BufferedImage loadImage(String path) {
@@ -204,4 +211,26 @@ public class GamePanel extends JPanel {
         g.drawString("Press R to restart game", (this.panelWidth - textWidth) / 2, y);
     }
 
+    private void updateAnimation(){
+        this.currentFrame = (this.currentFrame + 1) % 4;
+        System.out.println("Frame: " + this.currentFrame);
+    }
+
+    private void setUpTimer(){
+        this.animationTimer = new Timer(500, e -> {
+            this.updateAnimation();
+            this.repaint();
+        });
+
+        this.animationTimer.start();
+    }
+
+    private BufferedImage[] loadSpriteSheet(String path, int frameWidth, int frameHeight, int frameCount){
+        BufferedImage sheet = this.loadImage(path);
+        BufferedImage[] frames = new BufferedImage[frameCount];
+        for(int i = 0; i<frameCount; i++){
+            frames[i] = sheet.getSubimage(i*frameWidth, 0, frameWidth, frameHeight);
+        }
+        return frames;
+    }
 }
