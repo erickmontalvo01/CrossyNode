@@ -210,6 +210,11 @@ public class Graph {
         return true;
     }
 
+    /**
+     * Checks whether a certain Node object exists in the graph by checking for its key in the adjacencyMap.
+     * @param node a Node object, the one you are looking for.
+     * @return a boolean, whether or not the specified node exists.
+     */
     public boolean hasNode(Node node){
         if(node == null){
             throw new NullPointerException("Node cannot be null.");
@@ -217,6 +222,12 @@ public class Graph {
         return adjacencyMap.containsKey(node);
     }
 
+    /**
+     * 
+     * @param row
+     * @param col
+     * @return
+     */
     public boolean hasNode(int row, int col) {
         String id = row + "," + col;
         return positionMap.containsKey(id);
