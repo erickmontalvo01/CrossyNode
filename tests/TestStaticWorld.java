@@ -2,6 +2,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test suite for testing a static implementation of the world class.
+ * 
+ * @author Gabe Nathe, Erick Montalvo
+ * @version 1.0
+ */
 public class TestStaticWorld{
     private World world;
     private Graph graph, smallGraph;
@@ -9,6 +15,11 @@ public class TestStaticWorld{
     private Node nodeGoal;
     private List<Node> nodes;
 
+    /**
+     * Setup method to run before each test; intializes and fills a large and small graph (depictions at
+     * the bottom of the file), identifies the start node and the goal node of the graph, and initializes
+     * a world with them.
+     */
     @BeforeEach 
     public void setUp(){
         graph = new Graph();
@@ -20,6 +31,10 @@ public class TestStaticWorld{
         world = new World(graph);
     }
 
+    /**
+     * Test that the world object gets properly initialized with the player at the start, the
+     * turnCounter at 0, the player being alive, and victory being false.
+     */
     @Test 
     public void testInitialization() {
         assertAll(
@@ -30,6 +45,11 @@ public class TestStaticWorld{
         );
     }
 
+    /**
+     * Test that moving a player along in the graph behaves as expected, updating turnCounter and the
+     * player's position as it should. Checks that nodes with trees cannot be traversed to and that
+     * landing on a deadly node changes the player's alive status to false.
+     */
     @Test
     public void testMovement() {
         assertAll(
@@ -84,6 +104,9 @@ public class TestStaticWorld{
         );
     }
 
+    /**
+     * Test that the player dies and achieves victory at the appropriate times and locations.
+     */
     @Test 
     public void testSurvivalAndVictory() {
         assertAll(
@@ -119,6 +142,10 @@ public class TestStaticWorld{
         );
     }
 
+    /**
+     * Test that the world is initialized with a reachable goal, and that the helper methods catch
+     * when the goal is unreachable.
+     */
     @Test
     public void testWorldAnalysis() {
         assertAll(
@@ -153,14 +180,21 @@ public class TestStaticWorld{
         
     }
 
-
     //Helper Methods
+    /**
+     * Makes a row of nodes in the graph, 5 tiles long
+     * @param tileType the type of tile that you want all the nodes in the row to be (uniform rows)
+     * @param level the height of the row in the graph that is being added
+     */
     public void makeRow(Node.TileType tileType, int level){
         for(int i=0; i<5; i++){
             graph.addNode(new Node(tileType, level, i, Node.TileObject.NONE));
         }
     }
 
+     /**
+     * Fills in an empty graph with nodes and all of those nodes edges.
+     */
     public void makeGraph(){
         graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
         makeRow(Node.TileType.GRASS, 1);
@@ -183,6 +217,9 @@ public class TestStaticWorld{
         graph.placeLog(4,1); graph.placeLog(4,3);
     }
 
+    /**
+     * Helper method for makeGraph() that adds all the appropriate edges between nodes.
+     */
     public void addAllGraphEdges(){
         //Make i one less than the number of columns, j one less than the number of rows
         for(int i=0; i<4; i++){
@@ -219,6 +256,9 @@ public class TestStaticWorld{
     //   ---------------------
     //     0,  1,  2,  3,  4
 
+    /**
+     * Makes a small graph for more testing; creates and adds all nodes and edges.
+     */
     public void makeSmallGraph(){
         Node node1 = new Node(Node.TileType.START, 0, 0, Node.TileObject.NONE);
         Node node2 = new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.NONE);
