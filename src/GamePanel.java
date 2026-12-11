@@ -139,9 +139,9 @@ public class GamePanel extends JPanel {
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
                 world.movePlayer(direction);
+                GamePanel.this.repaint();
             }
         });
-        this.repaint();
     }
 
 }
