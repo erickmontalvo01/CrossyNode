@@ -14,9 +14,9 @@ public class Main{
 /*
 Javadoc to do list:
 Gabe:
-    -Node
-    -TestNode
-    -Graph
+    -Node (completed)
+    -TestNode (completed)
+    -Graph (completed)
     -TestGraph
     -TestBFS
     -TestDijkstra

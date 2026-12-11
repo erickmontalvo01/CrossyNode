@@ -2,11 +2,20 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test suite for the graph class
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class TestGraph{
     private Graph g;
     private Node node1, node2, node3, node4, node5, node6, node7, node8, node9, node10;
     private List<Node> nodes;
 
+    /**
+     * Setup method that runs before each test.
+     * Creates an empty graph initializes nodes of each compatible tile and object combination.
+     */
     @BeforeEach 
     public void setUp(){
         g = new Graph();
@@ -25,6 +34,10 @@ public class TestGraph{
         nodes.add(node6); nodes.add(node7); nodes.add(node8); nodes.add(node9);
     }
 
+    /**
+     * Testing the getter method for the size of the graph returns the proper size, including an empty
+     * graph and before and after changing the size of the graph.
+     */
     @Test 
     public void testGetSize(){
         assertEquals(0, g.getSize());
@@ -37,6 +50,9 @@ public class TestGraph{
 
     }
 
+    /**
+     * Testing that the getNeighbors() method returns the proper list of a node's neighbors.
+     */
     @Test 
     public void testGetNeighbors(){
         fillMapNodes(); 
@@ -47,6 +63,10 @@ public class TestGraph{
         assertEquals(neighbors1, g.getNeighbors(node1));
     }
 
+    /**
+     * test that getNodeAtPosition throws for negative coordinates and nodes that don't exist in the
+     * graph. Checks that the method returns the exact object at the location as well.
+     */
     @Test 
     public void testGetNodeAtPosition(){
         assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0,0));
@@ -61,10 +81,12 @@ public class TestGraph{
         assertThrows(IllegalArgumentException.class, ()-> g.getNodeAtPosition(0,5));
     }
 
+    /**
+     * Test that any kind of node can be added to the graph, and nodes cannot exist in a position
+     * where a node already exists.
+     */
     @Test 
     public void testAddNodeOnceWorksTwiceThrows(){
-        // test that any kind of node can be added to the graph, and nodes cannot exist in a position
-        // where a node already exists
         for(Node node : nodes){
             assertTrue(g.addNode(node));
             assertThrows(IllegalArgumentException.class, ()-> g.addNode(node));
@@ -76,9 +98,11 @@ public class TestGraph{
         assertThrows(NullPointerException.class, ()-> g.addNode(null));
     }
 
+    /**
+     * Test that hasNode returns true when nodes exist, false when they don't and throws when null
+     */
     @Test 
     public void testHasNode(){
-        // test that hasNode returns true when nodes exist, false when they don't, and throws when null
         fillMapNodes();
         for(Node node : nodes){
             assertTrue(g.hasNode(node));
@@ -87,9 +111,12 @@ public class TestGraph{
         assertThrows(NullPointerException.class, ()-> g.hasNode(null));
     }
 
+    /**
+     * test that getNodes() properly returns the set of nodes in the graph's adjacencyMap,
+     * and that the list is unmodifiable.
+     */
     @Test 
     public void testGetNodes(){
-        // test that getNodes() properly returns the set of nodes in the map
         assertEquals(new HashSet<Node>(), g.getNodes());
         g.addNode(node1); g.addNode(node2); g.addNode(node3);
         Set<Node> nodes = new HashSet<>();
@@ -99,9 +126,11 @@ public class TestGraph{
         assertThrows(UnsupportedOperationException.class, ()-> g.getNodes().remove(node1));
     }
 
+    /**
+     * Test that getNodeCost() returns the proper cost of each node and throws appropriately.
+     */
     @Test 
     public void testGetNodeCost(){
-        // test that getNodeCost() returns the proper cost of each node and throws appropriately
         fillMapNodes();
         assertAll(
             ()-> assertEquals(1, g.getNodeCost(node1)),
@@ -118,6 +147,11 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that adding an edge between two valid nodes (where an edge does not currently exist)
+     * returns true, while adding that same edge again returns false. Also checks that it throws for
+     * null nodes and nodes that do not exist in the graph.
+     */
     @Test
     public void testAddEdgeOnceTrueTwiceFalseAndThrows(){
         fillMapNodes();
@@ -153,6 +187,10 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that hasEdge() returns true for all nodes with edges between each other and false for nodes
+     * that do not have edges. Throws for checking null.
+     */
     @Test 
     public void testHasEdge(){
         fillMapNodes(); fillMapEdges();
@@ -172,6 +210,11 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that getEdges() properly returns a given node's set of edges. Checks that adding an edge
+     * is also tracked, and that asking for the edges of a null node or a node that is not in the graph
+     * throws. Checks that the list is unmodifiable as well.
+     */
     @Test 
     public void testGetEdges(){
         fillMapNodes();
@@ -187,6 +230,11 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that removedEdge() properly removes both edges between two nodes. Checks that edges going
+     * both directions are removed, throws for removing edges between a node an itself or a node that
+     * does not exist in the graph, and throws for null.
+     */
     @Test 
     public void testRemoveEdge(){
         fillMapNodes(); fillMapEdges();
@@ -204,6 +252,10 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that removeAllEdges removes all the edges of a given node, both the ones point from it and
+     * the ones pointing to it. Throws for nodes that don't exist in the graph and null.
+     */
     @Test 
     public void testRemoveAllEdges(){
         assertThrows(IllegalArgumentException.class, ()-> g.removeAllEdges(node1));
@@ -218,6 +270,11 @@ public class TestGraph{
         assertFalse(g.getEdges(node2).contains(new Edge(node2, node1)));
     }
 
+    /**
+     * Test that updateWeight properly adjusts the tile object and cost of a node appropriately. 
+     * Every compatible instance is checked, and every incompatible attempt is made to show that
+     * original tile object and cost remain unchanged.
+     */
     @Test 
     public void testUpdateWeight(){
         fillMapNodes(); fillMapEdges();
@@ -286,6 +343,10 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that getEdge() properly returns the edge between two specified nodes, and throws
+     * for null, for nodes that don't have edges, and nodes that don't exist in the graph.
+     */
     @Test 
     public void testGetEdge(){
         fillMapNodes(); fillMapEdges();
@@ -298,6 +359,10 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that removeNode() properly removes a node from the graph and deletes all edges pointing
+     * to and from it.
+     */
     @Test 
     public void testRemoveNode(){
         fillMapNodes(); fillMapEdges();
@@ -318,6 +383,11 @@ public class TestGraph{
         );
     }
 
+    /**
+     * Test that plantTree() properly sets the object of a plantable tile to a TREE and removes
+     * all of that nodes edges, both those pointing from it and to it. Throws for negative coordinates
+     * and nodes that don't exist in the graph.
+     */
     @Test 
     public void testPlantTree(){
         assertThrows(IllegalArgumentException.class, ()-> g.plantTree(0,0));
@@ -331,6 +401,12 @@ public class TestGraph{
         assertFalse(g.getEdges(node2).contains(new Edge(node2, node1)));
     }
 
+    /**
+     * Test all other helper methods involving placing or clearing other tile objects, including
+     * placeCar(), placeLog(), placeLilypad(), and clearTIleObject(). All throw for nodes that don't 
+     * exist in the graph, negative coordinates, and that invalid combinations leave the original tile
+     * and it's cost unchanged.
+     */
     @Test
     public void testPlacingObjects(){
         assertAll(
@@ -384,12 +460,19 @@ public class TestGraph{
 
 
     //Helper Methods
+
+    /**
+     * Adds all the nodes from the list in the setup method to the graph.
+     */
     public void fillMapNodes(){
         for(Node node : nodes){
             g.addNode(node);
         }
     }
 
+    /**
+     * Adds all the appropriate edges between the nodes in the test graph.
+     */
     public void fillMapEdges(){
         g.addEdge(node1, node2); g.addEdge(node1, node3); g.addEdge(node3, node4);
         g.addEdge(node3, node5); g.addEdge(node5, node6); g.addEdge(node6, node7);
