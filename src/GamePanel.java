@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.EnumMap;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 
 public class GamePanel extends JPanel {
 
@@ -28,6 +29,7 @@ public class GamePanel extends JPanel {
         this.terrainImages = new EnumMap<>(Node.TileType.class);
         this.objectImages = new EnumMap<>(Node.TileObject.class);
         this.loadImages();
+        this.setUpKeyBindings();
     }
 
     public int getPixelX(int col) {
@@ -122,6 +124,16 @@ public class GamePanel extends JPanel {
         } catch (IOException e) {
             throw new IllegalStateException("Could not load file: " + path, e);
         }
+    }
+
+    private void setUpKeyBindings(){
+        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "moveUp");
+
+        this.getActionMap().put("moveUp", new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e){
+                System.out.println("UP pressed!");
+            }
+        });
     }
 
 }
