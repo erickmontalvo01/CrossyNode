@@ -24,12 +24,11 @@ Gabe:
     -Player
 
 Erick:
-    -Edge
-    -TestEdge
-    -World
+    -Edge (completed)
+    -TestEdge (completed)
     -GamePanel
     -MyFrame
-    -Traversals
+    -Traversals (completed)
     -TestDFS
     -WorldBuilder
  */
