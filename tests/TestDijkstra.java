@@ -2,11 +2,24 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import java.util.*;
 
+/**
+ * Test suite for the dijkstra method in Class Traversals.
+ * 
+ * Tests dijkstra with small and large graphs, dynamic changes, and unreachable goals.
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class TestDijkstra{
     private Graph graph, smallGraph;
     private Node nodeStart, nodeGoal, outsideNode;
     private Map.Entry<List<Node>, Integer> pathWithCost;
 
+    /**
+     * Setup method to run before each test, initializes and fills a large and small test graph, both
+     * with depictions at the bottom of the file. Stores the start and goal nodes of the large graph,
+     * and runs the generic dijkstra method on the large graph.
+     */
     @BeforeEach 
     public void setUp(){
         graph = new Graph();
@@ -19,6 +32,11 @@ public class TestDijkstra{
         outsideNode = new Node(Node.TileType.GRASS, 0, 10, Node.TileObject.NONE);
     }
     
+    /**
+     * Test that the dijkstra() method throws null for null graph, start, goal, and predicate, 
+     * and throws illegal argument for a startNode that does not exist in the graph. Also asserts that
+     * the proper length and cost of a full graph traversal are correct.
+     */
     @Test
     public void testDijkstra() {
         assertAll(
@@ -34,6 +52,10 @@ public class TestDijkstra{
         );
     }
 
+    /**
+     * Testing the dijkstra method with extra predicates, and making dynamic changes to the map to see
+     * that the dijkstra traversal calculates the path and cost accordingly.
+     */
     @Test 
     public void testDijkstraWithPredicate() {
         Map.Entry<List<Node>, Integer> predPathWithCost = Traversals.dijkstra(graph, nodeStart, goal -> goal.isGoal(), Traversals.trackSafely);
@@ -52,6 +74,9 @@ public class TestDijkstra{
         );
     }
 
+    /**
+     * Testing dijkstra on a small 2x2 graph for predictable movements and to test small path scenarios.
+     */
     @Test 
     public void testDijkstraWithSmallGraphs() {
         Map.Entry<List<Node>, Integer> pathJustStart = Traversals.dijkstra(graph, nodeStart, goal -> goal.equals(nodeStart));
@@ -95,6 +120,9 @@ public class TestDijkstra{
         );
     }
 
+    /**
+     * Testing more dynamic graph changes on the dijkstra method to ensure that it returns properly.
+     */
     @Test 
     public void testDijkstraDynamic() {
         assertAll(
@@ -122,12 +150,21 @@ public class TestDijkstra{
     }
 
     //Helper Methods
+
+    /**
+     * Makes a row of nodes in the graph, 5 tiles long
+     * @param tileType the type of tile that you want all the nodes in the row to be (uniform rows)
+     * @param level the height of the row in the graph that is being added
+     */
     public void makeRow(Node.TileType tileType, int level){
         for(int i=0; i<5; i++){
             graph.addNode(new Node(tileType, level, i, Node.TileObject.NONE));
         }
     }
 
+     /**
+     * Fills in an empty graph with nodes and all of those nodes edges.
+     */
     public void makeGraph(){
         graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
         makeRow(Node.TileType.GRASS, 1);
@@ -150,6 +187,9 @@ public class TestDijkstra{
         graph.placeLog(4,1); graph.placeLog(4,3);
     }
 
+    /**
+     * Helper method for makeGraph() that adds all the appropriate edges between nodes.
+     */
     public void addAllGraphEdges(){
         //Make i one less than the number of columns, j one less than the number of rows
         for(int i=0; i<4; i++){
@@ -186,6 +226,9 @@ public class TestDijkstra{
     //   ---------------------
     //     0,  1,  2,  3,  4
 
+    /**
+     * Makes a small graph for more testing; creates and adds all nodes and edges.
+     */
     public void makeSmallGraph(){
         Node node1 = new Node(Node.TileType.START, 0, 0, Node.TileObject.NONE);
         Node node2 = new Node(Node.TileType.GRASS, 0, 1, Node.TileObject.NONE);

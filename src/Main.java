@@ -19,7 +19,7 @@ Gabe:
     -Graph (completed)
     -TestGraph (completed)
     -TestBFS (completed)
-    -TestDijkstra
+    -TestDijkstra (completed)
     -TestStaticWorld
     -Player
 
