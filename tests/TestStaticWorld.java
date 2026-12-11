@@ -177,10 +177,10 @@ public class TestStaticWorld{
                 assertEquals(0, localWorld.getSafestPath(nodeStart).getKey().size());
             }
         );
-        
     }
 
     //Helper Methods
+    
     /**
      * Makes a row of nodes in the graph, 5 tiles long
      * @param tileType the type of tile that you want all the nodes in the row to be (uniform rows)

@@ -47,7 +47,6 @@ public class TestGraph{
         assertEquals(8, g.getSize());
         g.addNode(node1);
         assertEquals(9, g.getSize());
-
     }
 
     /**
@@ -455,9 +454,6 @@ public class TestGraph{
             ()-> assertEquals(1, g.getNodeCost(node5))
         );
     }
-
-
-
 
     //Helper Methods
 

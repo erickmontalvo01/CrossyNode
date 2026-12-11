@@ -20,8 +20,8 @@ Gabe:
     -TestGraph (completed)
     -TestBFS (completed)
     -TestDijkstra (completed)
-    -TestStaticWorld
-    -Player
+    -TestStaticWorld (completed)
+    -Player (completed)
 
 Erick:
     -Edge (completed)
