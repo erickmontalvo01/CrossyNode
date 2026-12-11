@@ -25,7 +25,6 @@ public class GamePanel extends JPanel {
     private final int panelLength = tileSize * ROWS;
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
-    private BufferedImage playerImage;
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
     private Timer animationTimer;
@@ -125,9 +124,6 @@ public class GamePanel extends JPanel {
         this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
         this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
 
-        //player images
-        this.playerImage = loadImage("images/player/chicken.png");
-
         //animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
@@ -167,10 +163,20 @@ public class GamePanel extends JPanel {
 
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
-                world.movePlayer(direction);
-                if (world.getGameStatus() == World.Status.PLAYING) {
-                    GamePanel.this.updateAnimation();
+                if(GamePanel.this.animationState == AnimationState.HOP){
+                    return;
                 }
+
+                if(world.getGameStatus() != World.Status.PLAYING){
+                    return;
+                }
+
+                world.movePlayer(direction);
+
+                if(world.getGameStatus() == World.Status.PLAYING){
+                    GamePanel.this.setAnimationState(AnimationState.HOP);
+                }
+
                 GamePanel.this.repaint();
             }
         });
@@ -215,6 +221,7 @@ public class GamePanel extends JPanel {
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e) {
                 if (world.reset()) {
+                    GamePanel.this.setAnimationState(AnimationState.IDLE);
                     GamePanel.this.repaint();
                 }
             }
@@ -231,7 +238,22 @@ public class GamePanel extends JPanel {
     }
 
     private void updateAnimation(){
-        this.currentFrame = (this.currentFrame + 1) % this.getCurrentAnimation().length;
+        switch(this.animationState){
+            case IDLE -> {
+                this.currentFrame = (this.currentFrame + 1)
+                    % this.idleFrames.length;
+            }
+            case HOP -> {
+                if(this.currentFrame == this.hopFrames.length - 1){
+                    this.setAnimationState(AnimationState.IDLE);
+                } else {
+                    this.currentFrame++;
+                }
+            }
+            case DEATH, VICTORY -> {
+                // Next lesson
+            }
+        }
     }
 
     private void setUpTimer(){
@@ -245,6 +267,17 @@ public class GamePanel extends JPanel {
 
     public void setAnimationState(AnimationState state){
         this.animationState = state;
+        this.currentFrame = 0;
+
+        int delay = switch(state){
+            case IDLE -> 200;
+            case HOP -> 60;
+            case DEATH, VICTORY -> 200;
+        };
+
+        this.animationTimer.setDelay(delay);
+        this.animationTimer.setInitialDelay(delay);
+        this.animationTimer.restart();
     }
 
     public AnimationState getAnimationState(){
