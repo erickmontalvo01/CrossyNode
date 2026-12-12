@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class WorldBuilder {
-    private static final int numRows = 25;
+    private static final int numRows = 12;
     private static final int numCols = 9;
     private static Random rand = new Random();
 
@@ -37,6 +37,14 @@ public class WorldBuilder {
         graph.placeLog(4,1); graph.placeLog(4,3);
     }
     */
+
+    public static int getRows(){
+        return numRows;
+    }
+
+    public static int getCols(){
+        return numCols;
+    }
 
     public static void makeGraph(Graph graph){
         //generate the first row with START in the middle
@@ -82,9 +90,9 @@ public class WorldBuilder {
 
     private static int getChunkSize(Node.TileType tileType){
         return switch(tileType){
-            case GRASS -> rand.nextInt(3)+1;
-            case ROAD -> rand.nextInt(8)+1;
-            case RIVER -> rand.nextInt(5)+1;
+            case GRASS -> rand.nextInt(1)+1;
+            case ROAD -> rand.nextInt(4)+1;
+            case RIVER -> rand.nextInt(2)+1;
             case START, GOAL -> throw new IllegalArgumentException("Start and Goal cannot be chunks.");
         };
     }
@@ -124,7 +132,7 @@ public class WorldBuilder {
             graph.addEdge(node1, node2);
         }
         // fill in the rightmost column
-        for(int j=1; j<numRows-1; j++){
+        for(int j=0; j<numRows-1; j++){
             Node node1 = graph.getNodeAtPosition(j, numCols-1);
             Node node2 = graph.getNodeAtPosition(j+1, numCols-1);
             graph.addEdge(node1, node2);

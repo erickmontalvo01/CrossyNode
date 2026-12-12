@@ -8,21 +8,24 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.EnumMap;
 import java.awt.Graphics2D;
+import java.awt.GraphicsEnvironment;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
+import java.awt.Rectangle;
 
 
 public class GamePanel extends JPanel {
 
     private final World world;
-    private final int ROWS = 7;
-    private final int COLS = 5;
-    private final int tileSize = 100;
-    private final int panelWidth = tileSize * COLS;
+    private final int ROWS = WorldBuilder.getRows();
+    private final int COLS = WorldBuilder.getCols();
+    private final Rectangle screensize = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+    private final int tileSize = Math.min(((int) (screensize.width * 0.9))/COLS, ((int) (screensize.height*0.9))/ROWS);
     private final int panelLength = tileSize * ROWS;
+    private final int panelWidth = tileSize * COLS;
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
     private BufferedImage[] idleFrames;
@@ -43,6 +46,14 @@ public class GamePanel extends JPanel {
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
+    }
+
+    public int getRows(){
+        return this.ROWS;
+    }
+
+    public int getCols(){
+        return this.COLS;
     }
 
     public int getPixelX(int col) {

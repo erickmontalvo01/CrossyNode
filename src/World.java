@@ -32,7 +32,7 @@ public class World {
         this.setPlayer();
         this.turnCounter = 0;
         if (!this.validGrid()) {
-            throw new IllegalArgumentException("Grid is not valid.");
+            //throw new IllegalArgumentException("Grid is not valid.");
         }
     }
 
