@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class WorldBuilder {
-    private static final int numRows = 12;
+    private static final int numRows = 25;
     private static final int numCols = 9;
     private static final Random rand = new Random();
 
@@ -136,6 +136,15 @@ public class WorldBuilder {
 
     private static void placeCars(World world){
         List<Node> roads = world.getRoadTiles();
+        List<Integer> roadRows = new ArrayList<>();
+
+        for(Node node : roads){
+            if(!roadRows.contains(node.getRow())){
+                roadRows.add(node.getRow());
+                world.getGraph().placeCar(node.getRow(), rand.nextInt(numCols));
+            }
+        }
+
         for(Node node : roads){
             if((rand.nextInt(100)+1)<=20){
                 world.getGraph().placeCar(node.getRow(), node.getCol());

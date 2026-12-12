@@ -22,10 +22,13 @@ public class GamePanel extends JPanel {
     private final World world;
     private final int ROWS = WorldBuilder.getRows();
     private final int COLS = WorldBuilder.getCols();
+    private final int visibleRows = 15;
+    private final int visibleCols = COLS;
+    private int cameraRow = 0;
     private final Rectangle screensize = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
-    private final int tileSize = Math.min(((int) (screensize.width * 0.9))/COLS, ((int) (screensize.height*0.9))/ROWS);
-    private final int panelLength = tileSize * ROWS;
-    private final int panelWidth = tileSize * COLS;
+    private final int tileSize = Math.min(((int) (screensize.width * 0.9))/visibleCols, ((int) (screensize.height*0.9))/visibleRows);
+    private final int panelLength = tileSize * visibleRows;
+    private final int panelWidth = tileSize * visibleCols;
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
     private BufferedImage[] idleFrames;
@@ -61,7 +64,9 @@ public class GamePanel extends JPanel {
     }
 
     public int getPixelY(int row) {
-        return this.panelLength - ((row + 1) * this.tileSize);
+        int visibleRow = row - cameraRow;
+
+        return this.panelLength - ((visibleRow+1) * this.tileSize);
     }
 
     public BufferedImage getTileImage(Node.TileType type){
@@ -115,10 +120,14 @@ public class GamePanel extends JPanel {
         );
 
         for(Node node : this.world.getGraph().getNodes()) {
-            this.drawTerrain(g2, node);
+            if(node.getRow() >= cameraRow && node.getRow() < cameraRow + visibleRows){
+                this.drawTerrain(g2, node);
+            }
         }
         for (Node node : this.world.getGraph().getNodes()) {
+            if(node.getRow() >= cameraRow && node.getRow() < cameraRow + visibleRows){
             this.drawTileObject(g2, node);
+            }
         }
         
         this.drawGameStatus(g2);
@@ -188,6 +197,7 @@ public class GamePanel extends JPanel {
                 }
 
                 world.movePlayer(direction);
+                updateCamera();
 
                 if(world.getGameStatus() == World.Status.PLAYING){
                     GamePanel.this.setAnimationState(AnimationState.HOP);
@@ -237,6 +247,7 @@ public class GamePanel extends JPanel {
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e) {
                 if (world.reset()) {
+                    cameraRow = 0;
                     GamePanel.this.setAnimationState(AnimationState.IDLE);
                     GamePanel.this.repaint();
                 }
@@ -307,5 +318,17 @@ public class GamePanel extends JPanel {
             case DEATH -> this.idleFrames;
             case VICTORY -> this.idleFrames;
         };
+    }
+
+    private void updateCamera(){
+        int playerRow = world.getPlayer().getRow();
+        if(playerRow >= cameraRow + visibleRows - 9){
+            cameraRow += 1;
+        }
+        else if(playerRow < cameraRow + visibleRows - 12){
+            cameraRow -= 1;
+        }
+        cameraRow = Math.max(0, cameraRow);
+        cameraRow = Math.min(cameraRow, ROWS-visibleRows);
     }
 }
