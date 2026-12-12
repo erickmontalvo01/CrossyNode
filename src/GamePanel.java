@@ -15,6 +15,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Rectangle;
+import java.util.List;
+import java.util.ArrayList;
 
 
 public class GamePanel extends JPanel {
@@ -36,6 +38,8 @@ public class GamePanel extends JPanel {
     private Timer animationTimer;
     private int currentFrame = 0;
     private AnimationState animationState = AnimationState.IDLE;
+    private List<Node> bfsHintPath = new ArrayList<>();
+    private List<Node> dijkstraHintPath = new ArrayList<>();
 
     private enum AnimationState {
         IDLE, HOP, DEATH, VICTORY;
@@ -330,5 +334,17 @@ public class GamePanel extends JPanel {
         }
         cameraRow = Math.max(0, cameraRow);
         cameraRow = Math.min(cameraRow, ROWS-visibleRows);
+    }
+
+    private void showBfsHint(){
+        bfsHintPath = Traversals.getQuickestPath(world.getGraph(), world.getPlayerPosition(), Traversals.trackSafely);
+
+
+    }
+
+    private void showDijkstraHint(){
+        dijkstraHintPath = Traversals.dijkstra(world.getGraph(), world.getPlayerPosition(), goal -> goal.isGoal(), Traversals.trackSafely).getKey();
+    
+    
     }
 }
