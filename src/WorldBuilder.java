@@ -1,6 +1,11 @@
+import java.util.Random;
+import java.util.List;
+import java.util.ArrayList;
+
 public class WorldBuilder {
     private static final int numRows = 25;
     private static final int numCols = 9;
+    private static Random rand = new Random();
 
     public static World createStaticWorld(){
         Graph graph = new Graph();
@@ -35,19 +40,53 @@ public class WorldBuilder {
 
     public static void makeGraph(Graph graph){
         //generate the first row with START in the middle
-        makeBorderRow(graph, Node.TileType.START);
+        makeBorderRow(graph, Node.TileType.START, 0);
 
         //generate all rows until the end
         makeRows(graph);
 
         //generate the last row with GOAL in the middle
-        makeBorderRow(graph, Node.TileType.GOAL);
+        makeBorderRow(graph, Node.TileType.GOAL, numRows-1);
+
+        //generate all edges between the nodes of the graph
+        addAllGraphEdges(graph);
     }
 
     private static void makeRows(Graph graph){
-        for(int i=0; i<numRows; i++){
-            makeRow(graph, getRandomTileType(), i);
+        int rowsMade = 0;
+        int chunkSize;
+        Node.TileType tileType;
+        int remainingRows;
+        int numMiddleRows = numRows - 2;
+        while(rowsMade < numMiddleRows){
+            remainingRows = numMiddleRows - rowsMade;
+            tileType = getRandomTileType();
+            chunkSize = Math.min(getChunkSize(tileType), remainingRows);
+            makeChunk(graph, chunkSize, tileType, rowsMade+1);
+            rowsMade += chunkSize;
         }
+    }
+
+    private static void makeChunk(Graph graph, int chunkSize, Node.TileType tileType, int startingLevel){
+        for(int i=startingLevel; i<startingLevel+chunkSize; i++){
+            makeRow(graph, tileType, i);
+        }
+    }
+
+    private static Node.TileType getRandomTileType(){
+        int num = rand.nextInt(100)+1;
+        if(num <= 30) return Node.TileType.GRASS; // 30% grass
+        else if(num <= 70) return Node.TileType.ROAD; // 40% road
+        else return Node.TileType.RIVER; // 30% river
+    }
+
+    private static int getChunkSize(Node.TileType tileType){
+        return switch(tileType){
+            case GRASS -> rand.nextInt(3)+1;
+            case ROAD -> rand.nextInt(8)+1;
+            case RIVER -> rand.nextInt(5)+1;
+            case START, GOAL -> throw new IllegalArgumentException("Start and Goal cannot be chunks.");
+        };
     }
 
     private static void makeRow(Graph graph, Node.TileType tileType, int level){
@@ -56,21 +95,21 @@ public class WorldBuilder {
         }
     }
 
-    private static void makeBorderRow(Graph graph, Node.TileType tileType){
+    private static void makeBorderRow(Graph graph, Node.TileType tileType, int level){
         int middle = Math.floorDiv(numCols, 2);
         for (int i=0; i<middle; i++){
-            graph.addNode(new Node(Node.TileType.GRASS, 0, i, Node.TileObject.NONE));
+            graph.addNode(new Node(Node.TileType.GRASS, level, i, Node.TileObject.NONE));
         }
-        graph.addNode(new Node(tileType, 0, middle+1, Node.TileObject.NONE));
-        for (int i=middle+2; i<numCols; i++){
-            graph.addNode(new Node(Node.TileType.GRASS, 0, i, Node.TileObject.NONE));
+        graph.addNode(new Node(tileType, level, middle, Node.TileObject.NONE));
+        for (int i=middle+1; i<numCols; i++){
+            graph.addNode(new Node(Node.TileType.GRASS, level, i, Node.TileObject.NONE));
         }
     }
 
     private static void addAllGraphEdges(Graph graph){
         //Make i one less than the number of columns, j one less than the number of rows
-        for(int i=0; i<4; i++){
-            for(int j=1; j<5; j++){
+        for(int i=0; i<numCols-1; i++){
+            for(int j=0; j<numRows-1; j++){
                 Node node1 = graph.getNodeAtPosition(j,i); 
                 Node node2 = graph.getNodeAtPosition(j+1,i);
                 Node node3 = graph.getNodeAtPosition(j, i+1);
@@ -79,20 +118,16 @@ public class WorldBuilder {
             }
         }
         // fill in the top row
-        for(int i=0; i<4; i++){
-            Node node1 = graph.getNodeAtPosition(5,i);
-            Node node2 = graph.getNodeAtPosition(5,i+1);
+        for(int i=0; i<numCols-1; i++){
+            Node node1 = graph.getNodeAtPosition(numRows-1,i);
+            Node node2 = graph.getNodeAtPosition(numRows-1,i+1);
             graph.addEdge(node1, node2);
         }
         // fill in the rightmost column
-        for(int j=1; j<5; j++){
-            Node node1 = graph.getNodeAtPosition(j, 4);
-            Node node2 = graph.getNodeAtPosition(j+1, 4);
+        for(int j=1; j<numRows-1; j++){
+            Node node1 = graph.getNodeAtPosition(j, numCols-1);
+            Node node2 = graph.getNodeAtPosition(j+1, numCols-1);
             graph.addEdge(node1, node2);
         }
-    }
-
-    private static Node.TileType getRandomTileType(){
-        return Node.TileType.GRASS;
     }
 }
