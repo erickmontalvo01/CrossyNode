@@ -31,9 +31,6 @@ public class World {
         this.setGoal();
         this.setPlayer();
         this.turnCounter = 0;
-        if (!this.validGrid()) {
-            //throw new IllegalArgumentException("Grid is not valid.");
-        }
     }
 
     public Graph getGraph() {

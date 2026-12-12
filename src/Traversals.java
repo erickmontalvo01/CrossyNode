@@ -24,7 +24,7 @@ import java.util.function.Predicate;
 public class Traversals {
 
     /** A predicate constant for tracking nodes safely throughout any given graph. */
-    public static final Predicate<Edge> trackSafely = edge -> !edge.getB().isDeadly();
+    public static final Predicate<Edge> trackSafely = edge -> !edge.getB().isDeadly() && !edge.getB().isBlocked();
 
     /**
      * Finds the shortest path between two specified nodes using BFS and backtracks from the goal and uses the 

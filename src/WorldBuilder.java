@@ -13,7 +13,7 @@ public class WorldBuilder {
         World world = new World(graph);
         placeTileObjects(world);
         if(!world.validGrid()){
-            createStaticWorld();
+            return createStaticWorld();
         }
         return world;
     }
