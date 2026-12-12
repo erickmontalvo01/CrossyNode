@@ -90,11 +90,33 @@ public class World {
         return false;
     }
 
+    public List<Node> getRoadTiles(){
+        List<Node> order = Traversals.dfs(this.graph, this.start);
+        List<Node> roads = new ArrayList<>();
+        for (Node node : order){
+            if(node.getTileType().equals(Node.TileType.ROAD)){
+                roads.add(node);
+            }
+        }
+        return roads;
+    }
+
+    public List<Node>getWaterTiles(){
+        List<Node> order = Traversals.dfs(this.graph, this.start);
+        List<Node> waterTiles = new ArrayList<>();
+        for (Node node : order){
+            if(node.getTileType().equals(Node.TileType.RIVER)){
+                waterTiles.add(node);
+            }
+        }
+        return waterTiles;
+    }
+
     public List<Node> plantableTiles() {
         List<Node> order = Traversals.dfs(this.graph, this.start);
         List<Node> plantable = new ArrayList<>();
         for (Node curr : order) {
-            if (curr.isPlantable()) plantable.add(curr);
+            if (curr.isPlantable() && curr.getRow()!=0) plantable.add(curr);
         }
         return plantable;
     }

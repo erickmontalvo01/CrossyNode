@@ -5,38 +5,18 @@ import java.util.ArrayList;
 public class WorldBuilder {
     private static final int numRows = 12;
     private static final int numCols = 9;
-    private static Random rand = new Random();
+    private static final Random rand = new Random();
 
     public static World createStaticWorld(){
         Graph graph = new Graph();
         makeGraph(graph);
         World world = new World(graph);
+        placeTileObjects(world);
+        if(!world.validGrid()){
+            createStaticWorld();
+        }
         return world;
     }
-
-    /*
-    public static void makeGraph(Graph graph){
-        graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
-        makeRow(graph, Node.TileType.GRASS, 1);
-        makeRow(graph, Node.TileType.ROAD, 2);
-        makeRow(graph, Node.TileType.RIVER, 3);
-        makeRow(graph, Node.TileType.RIVER, 4);
-        makeRow(graph, Node.TileType.GRASS, 5);
-        graph.addNode(new Node(Node.TileType.GOAL, 6, 1, Node.TileObject.NONE));
-
-        graph.addEdge(graph.getNodeAtPosition(0, 2), graph.getNodeAtPosition(1,2));
-        graph.addEdge(graph.getNodeAtPosition(5, 1), graph.getNodeAtPosition(6,1));
-
-        addAllGraphEdges(graph);
-
-        //hardcoding tree placement
-        graph.plantTree(1,1); graph.plantTree(1, 4); graph.plantTree(5,3);
-        graph.plantTree(5,0); graph.plantTree(5, 2);
-        graph.placeCar(2,2); graph.placeCar(2,4);
-        graph.placeLilypad(3,1); graph.placeLilypad(3,2); graph.placeLilypad(3,3);
-        graph.placeLog(4,1); graph.placeLog(4,3);
-    }
-    */
 
     public static int getRows(){
         return numRows;
@@ -90,9 +70,9 @@ public class WorldBuilder {
 
     private static int getChunkSize(Node.TileType tileType){
         return switch(tileType){
-            case GRASS -> rand.nextInt(1)+1;
-            case ROAD -> rand.nextInt(4)+1;
-            case RIVER -> rand.nextInt(2)+1;
+            case GRASS -> rand.nextInt(2)+1;
+            case ROAD -> rand.nextInt(5)+1;
+            case RIVER -> rand.nextInt(3)+1;
             case START, GOAL -> throw new IllegalArgumentException("Start and Goal cannot be chunks.");
         };
     }
@@ -138,4 +118,70 @@ public class WorldBuilder {
             graph.addEdge(node1, node2);
         }
     }
+
+    public static void placeTileObjects(World world){
+        plantTrees(world);
+        placeCars(world);
+        placeWaterObjects(world);
+    }
+
+    private static void plantTrees(World world){
+        List<Node> plantable = world.plantableTiles();
+        for(Node node : plantable){
+            if((rand.nextInt(100)+1)<=40){
+                world.getGraph().plantTree(node.getRow(), node.getCol());
+            }
+        }
+    }
+
+    private static void placeCars(World world){
+        List<Node> roads = world.getRoadTiles();
+        for(Node node : roads){
+            if((rand.nextInt(100)+1)<=20){
+                world.getGraph().placeCar(node.getRow(), node.getCol());
+            }
+        }
+    }
+
+    private static void placeWaterObjects(World world){
+        int lilyFrequency = rand.nextInt(3)+2;
+        List<Node> waterTiles = world.getWaterTiles();
+        for(Node node : waterTiles){
+            if((rand.nextInt(100)+1)<=50){
+                if(node.getRow() % lilyFrequency == 0){
+                    world.getGraph().placeLilypad(node.getRow(), node.getCol());
+                }
+                else{
+                    world.getGraph().placeLog(node.getRow(), node.getCol());
+                }
+            }
+        }
+    }
+
+
+
+
+    /*
+    public static void makeGraph(Graph graph){
+        graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
+        makeRow(graph, Node.TileType.GRASS, 1);
+        makeRow(graph, Node.TileType.ROAD, 2);
+        makeRow(graph, Node.TileType.RIVER, 3);
+        makeRow(graph, Node.TileType.RIVER, 4);
+        makeRow(graph, Node.TileType.GRASS, 5);
+        graph.addNode(new Node(Node.TileType.GOAL, 6, 1, Node.TileObject.NONE));
+
+        graph.addEdge(graph.getNodeAtPosition(0, 2), graph.getNodeAtPosition(1,2));
+        graph.addEdge(graph.getNodeAtPosition(5, 1), graph.getNodeAtPosition(6,1));
+
+        addAllGraphEdges(graph);
+
+        //hardcoding tree placement
+        graph.plantTree(1,1); graph.plantTree(1, 4); graph.plantTree(5,3);
+        graph.plantTree(5,0); graph.plantTree(5, 2);
+        graph.placeCar(2,2); graph.placeCar(2,4);
+        graph.placeLilypad(3,1); graph.placeLilypad(3,2); graph.placeLilypad(3,3);
+        graph.placeLog(4,1); graph.placeLog(4,3);
+    }
+    */
 }

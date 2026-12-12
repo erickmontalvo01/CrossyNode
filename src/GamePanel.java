@@ -87,7 +87,12 @@ public class GamePanel extends JPanel {
         BufferedImage image = getTileObjectImage(node.getTileObject());
 
         if(image != null){
-            g.drawImage(image, x + 5, y + 5, this.tileSize-10, this.tileSize-10, this);
+            if(image.equals(this.objectImages.get(Node.TileObject.CAR))){
+                g.drawImage(image, x-10, y-8, this.tileSize+15, this.tileSize+15, this);
+            }
+            else{
+                g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
+            }
         }
     }
 
@@ -95,7 +100,7 @@ public class GamePanel extends JPanel {
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
-        g.drawImage(this.getCurrentAnimation()[this.currentFrame], x + 10, y + 8, this.tileSize - 20, this.tileSize - 15, this);
+        g.drawImage(this.getCurrentAnimation()[this.currentFrame], x+1, y, this.tileSize - 5, this.tileSize, this);
     }
 
     @Override
