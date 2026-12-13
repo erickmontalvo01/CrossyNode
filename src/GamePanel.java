@@ -40,6 +40,8 @@ public class GamePanel extends JPanel {
     private AnimationState animationState = AnimationState.IDLE;
     private List<Node> bfsHintPath = new ArrayList<>();
     private List<Node> dijkstraHintPath = new ArrayList<>();
+    private boolean bfsActive = false;
+    private boolean dijkstraActive = false;
 
     private enum AnimationState {
         IDLE, HOP, DEATH, VICTORY;
@@ -133,6 +135,13 @@ public class GamePanel extends JPanel {
             this.drawTileObject(g2, node);
             }
         }
+
+        if (bfsActive) {
+            drawHintPath(g2, bfsHintPath, new Color(255, 255, 0, 100));
+        }
+        if (dijkstraActive) {
+            drawHintPath(g2, dijkstraHintPath, new Color(255, 0, 0, 100));
+        }
         
         this.drawGameStatus(g2);
 
@@ -185,6 +194,8 @@ public class GamePanel extends JPanel {
         bindKey("LEFT", "moveLeft", World.Direction.LEFT);
         bindKey("RIGHT", "moveRight", World.Direction.RIGHT);
         bindRestartKey("R", "restartGame");
+        bindTraversalHintKey("B", "ShowBFSHint");
+        bindTraversalHintKey("D", "ShowDijkstraHint");
     }
 
     private void bindKey(String key, String action, World.Direction direction){
@@ -192,9 +203,9 @@ public class GamePanel extends JPanel {
 
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
-                if(GamePanel.this.animationState == AnimationState.HOP){
-                    return;
-                }
+                //if(GamePanel.this.animationState == AnimationState.HOP){
+                //    return;
+                //}
 
                 if(world.getGameStatus() != World.Status.PLAYING){
                     return;
@@ -202,6 +213,12 @@ public class GamePanel extends JPanel {
 
                 world.movePlayer(direction);
                 updateCamera();
+                if(bfsActive){
+                    calcBfsHint();
+                }
+                if(dijkstraActive){
+                    calcDijkstraHint();
+                }
 
                 if(world.getGameStatus() == World.Status.PLAYING){
                     GamePanel.this.setAnimationState(AnimationState.HOP);
@@ -252,8 +269,27 @@ public class GamePanel extends JPanel {
             @Override public void actionPerformed(ActionEvent e) {
                 if (world.reset()) {
                     cameraRow = 0;
+                    bfsActive = false; bfsHintPath.clear();
+                    dijkstraActive = false; dijkstraHintPath.clear();
                     GamePanel.this.setAnimationState(AnimationState.IDLE);
                     GamePanel.this.repaint();
+                }
+            }
+        });
+    }
+
+    private void bindTraversalHintKey(String key, String action){
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
+
+        this.getActionMap().put(action, new AbstractAction(){
+            @Override public void actionPerformed(ActionEvent e){
+                if(key.equals("B")){
+                    if(!bfsActive) {calcBfsHint(); bfsActive = true;}
+                    else {bfsHintPath.clear(); bfsActive = false;}
+                }
+                else{
+                    if(!dijkstraActive) { calcDijkstraHint(); dijkstraActive = true;}
+                    else {dijkstraHintPath.clear(); dijkstraActive = false;}
                 }
             }
         });
@@ -336,15 +372,25 @@ public class GamePanel extends JPanel {
         cameraRow = Math.min(cameraRow, ROWS-visibleRows);
     }
 
-    private void showBfsHint(){
+    private void calcBfsHint(){
         bfsHintPath = Traversals.getQuickestPath(world.getGraph(), world.getPlayerPosition(), Traversals.trackSafely);
-
-
     }
 
-    private void showDijkstraHint(){
+    private void calcDijkstraHint(){
         dijkstraHintPath = Traversals.dijkstra(world.getGraph(), world.getPlayerPosition(), goal -> goal.isGoal(), Traversals.trackSafely).getKey();
-    
-    
+    }
+
+    private void drawHintPath(Graphics g, List<Node> path, Color color){
+        int x;
+        int y;
+        for(Node node : path){
+            if(node.getRow() >= cameraRow && node.getRow() < cameraRow+visibleRows){
+                x = getPixelX(node.getCol());
+                y = getPixelY(node.getRow());
+
+                g.setColor(color);
+                g.fillRect(x, y, tileSize, tileSize);
+            }
+        }
     }
 }
