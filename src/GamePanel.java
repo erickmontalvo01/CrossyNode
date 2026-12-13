@@ -100,9 +100,13 @@ public class GamePanel extends JPanel {
 
         if(image != null){
             if(image.equals(this.objectImages.get(Node.TileObject.CAR))){
-                g.drawImage(image, x-10, y-8, this.tileSize+15, this.tileSize+15, this);
-            }
-            else{
+                if(node.getRow() % 2 == 0){
+                    g.drawImage(image, x+7+tileSize, y-8, -(this.tileSize+15), this.tileSize+15, this);
+                }
+                else{
+                    g.drawImage(image, x-7, y-8, this.tileSize+15, this.tileSize+15, this);
+                }
+            } else{
                 g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
             }
         }

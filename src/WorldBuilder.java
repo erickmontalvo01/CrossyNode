@@ -10,7 +10,7 @@ public class WorldBuilder {
     public static World createStaticWorld(){
         Graph graph = new Graph();
         makeGraph(graph);
-        World world = new World(graph);
+        World world = new World(graph, numRows, numCols);
         placeTileObjects(world);
         if(!world.validGrid()){
             return createStaticWorld();

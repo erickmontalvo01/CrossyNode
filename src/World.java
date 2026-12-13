@@ -12,6 +12,7 @@ public class World {
     private Player player = new Player();
     private int turnCounter;
     boolean victory = false;
+    private int numRows, numCols;
 
     enum Direction {
         UP, DOWN, LEFT, RIGHT;
@@ -25,11 +26,13 @@ public class World {
         Status() {}
     }
 
-    public World(Graph graph) {
+    public World(Graph graph, int numRows, int numCols) {
         this.graph = graph;
         this.setStart();
         this.setGoal();
         this.setPlayer();
+        this.numRows = numRows;
+        this.numCols = numCols;
         this.turnCounter = 0;
     }
 
@@ -58,11 +61,15 @@ public class World {
         if (dir == null) {
             throw new NullPointerException("Invalid direction.");
         }
+        int prevTurn = this.turnCounter;
         if (dir.equals(Direction.UP)) moveUp();
         if (dir.equals(Direction.DOWN)) moveDown();
         if (dir.equals(Direction.LEFT)) moveLeft();
         if (dir.equals(Direction.RIGHT)) moveRight();
-        this.checkPlayerPosition();
+        if(prevTurn < this.turnCounter){
+            this.moveCars();
+            this.checkPlayerPosition();
+        }
     }    
     public boolean goalConnected(Node node) {
         List<Node> order = Traversals.dfs(this.graph, node, Traversals.trackSafely);
@@ -225,5 +232,30 @@ public class World {
         this.setVictory(false);
         this.setTurnCounter(0);
         return true;
+    }
+
+    public void moveCars(){
+        List<Node> cars = new ArrayList<>();
+
+        //find and store every node with a car on it, then clear the car
+        for(Node node : this.getGraph().getNodes()){
+            if(node.getTileObject().equals(Node.TileObject.CAR)){
+                cars.add(node);
+                this.getGraph().clearTileObject(node.getRow(), node.getCol());
+            }
+        }
+
+        //move every car in the row one tile in the row's direction
+        int row; int col; int direction; int newCol;
+        for(Node node : cars){
+            row = node.getRow(); col = node.getCol();
+
+            // even rows move right, odd rows move left
+            direction = (row%2 == 0) ? 1 : -1;
+
+            newCol = Math.floorMod(col+direction, numCols);
+
+            this.getGraph().placeCar(row, newCol);
+        }
     }
 }

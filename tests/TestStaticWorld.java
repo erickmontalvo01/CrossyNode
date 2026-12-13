@@ -28,7 +28,7 @@ public class TestStaticWorld{
         makeSmallGraph();
         nodeStart = graph.getNodeAtPosition(0,2);
         nodeGoal = graph.getNodeAtPosition(6,1);
-        world = new World(graph);
+        world = new World(graph, 7, 5);
     }
 
     /**
@@ -180,7 +180,7 @@ public class TestStaticWorld{
     }
 
     //Helper Methods
-    
+
     /**
      * Makes a row of nodes in the graph, 5 tiles long
      * @param tileType the type of tile that you want all the nodes in the row to be (uniform rows)
