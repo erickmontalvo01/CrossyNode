@@ -68,6 +68,7 @@ public class World {
         if (dir.equals(Direction.RIGHT)) moveRight();
         if(prevTurn < this.turnCounter){
             this.moveCars();
+            this.moveLogs();
             this.checkPlayerPosition();
         }
     }    
@@ -256,6 +257,23 @@ public class World {
             newCol = Math.floorMod(col+direction, numCols);
 
             this.getGraph().placeCar(row, newCol);
+        }
+    }
+
+    public void moveLogs(){
+        List<Node> logs = new ArrayList<>();
+        for(Node node : this.getGraph().getNodes()){
+            if(node.getTileObject().equals(Node.TileObject.LOG)){
+                logs.add(node);
+                this.getGraph().clearTileObject(node.getRow(), node.getCol());
+            }
+        }
+        int row; int col; int direction; int newCol;
+        for(Node node : logs){
+            row = node.getRow(); col = node.getCol();
+            direction = (node.getRow() % 2 == 0) ? 1 :-1;
+            newCol = Math.floorMod(col+direction, numCols);
+            this.getGraph().placeLog(row, newCol);
         }
     }
 }

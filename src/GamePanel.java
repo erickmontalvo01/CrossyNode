@@ -106,6 +106,9 @@ public class GamePanel extends JPanel {
                 else{
                     g.drawImage(image, x-7, y-8, this.tileSize+15, this.tileSize+15, this);
                 }
+            }
+            else if(image.equals(this.objectImages.get(Node.TileObject.LOG)) && node.getRow() % 2 == 0){
+                g.drawImage(image, x+this.tileSize, y, -this.tileSize, this.tileSize, this);
             } else{
                 g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
             }
