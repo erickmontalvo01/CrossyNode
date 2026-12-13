@@ -42,6 +42,7 @@ public class GamePanel extends JPanel {
     private List<Node> dijkstraHintPath = new ArrayList<>();
     private boolean bfsActive = false;
     private boolean dijkstraActive = false;
+    private boolean canMove = true;
 
     private enum AnimationState {
         IDLE, HOP, DEATH, VICTORY;
@@ -193,6 +194,10 @@ public class GamePanel extends JPanel {
         bindKey("DOWN", "moveDown", World.Direction.DOWN);
         bindKey("LEFT", "moveLeft", World.Direction.LEFT);
         bindKey("RIGHT", "moveRight", World.Direction.RIGHT);
+        bindMovementRelease("UP");
+        bindMovementRelease("DOWN");
+        bindMovementRelease("LEFT");
+        bindMovementRelease("RIGHT");
         bindRestartKey("R", "restartGame");
         bindTraversalHintKey("B", "ShowBFSHint");
         bindTraversalHintKey("D", "ShowDijkstraHint");
@@ -203,13 +208,14 @@ public class GamePanel extends JPanel {
 
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
-                //if(GamePanel.this.animationState == AnimationState.HOP){
-                //    return;
-                //}
-
                 if(world.getGameStatus() != World.Status.PLAYING){
                     return;
                 }
+                if(!canMove){
+                    return;
+                }
+
+                canMove = false;
 
                 world.movePlayer(direction);
                 updateCamera();
@@ -225,6 +231,16 @@ public class GamePanel extends JPanel {
                 }
 
                 GamePanel.this.repaint();
+            }
+        });
+    }
+
+    private void bindMovementRelease(String key){
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released " + key), "release " + key);
+
+        this.getActionMap().put("release " + key, new AbstractAction(){
+            @Override public void actionPerformed(ActionEvent e){
+                canMove = true;
             }
         });
     }
