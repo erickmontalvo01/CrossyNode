@@ -26,6 +26,10 @@ public class MyFrame extends JFrame {
             this.showGame();
         });
 
+        this.gamePanel.getMenuButton().addActionListener(e -> {
+            this.showMenu();
+        });
+
         this.setResizable(false);
         this.showMenu();
         this.setVisible(true);

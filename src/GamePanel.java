@@ -33,6 +33,8 @@ public class GamePanel extends JPanel {
     private final int panelLength = tileSize * visibleRows;
     private final int panelWidth = tileSize * visibleCols;
 
+    private JButton menuButton;
+
     //EnumMaps for terrain and object images
     private final Map<Node.TileType, BufferedImage[]> terrainFrames;
     private final Map<Node.TileObject, BufferedImage[]> objectFrames;
@@ -68,6 +70,8 @@ public class GamePanel extends JPanel {
         this.world = world;
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
+        this.menuButton = new JButton("MENU");
+        this.add(menuButton);
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
@@ -332,6 +336,10 @@ public class GamePanel extends JPanel {
         this.drawRestartInstruction(g);
     }
 
+    private void drawPauseMenu(Graphics g) {
+
+    }
+
     private void drawGameStatus(Graphics g) {
         switch (world.getGameStatus()) {
             case VICTORY -> this.drawVictory(g);
@@ -530,5 +538,13 @@ public class GamePanel extends JPanel {
                 g.fillRect(x, y, tileSize, tileSize);
             }
         }
+    }
+
+    public JButton getMenuButton() {
+        return this.menuButton;
+    }
+
+    public World getWorld() {
+        return this.world;
     }
 }

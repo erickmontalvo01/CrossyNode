@@ -2,7 +2,9 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.CardLayout;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -13,8 +15,6 @@ public class MenuPanel extends JPanel {
 
     private JButton playButton;
     private BufferedImage background;
-    private int panelWidth;
-    private int panelLength;
     private final double scale = 0.5;
 
     public MenuPanel() {
@@ -49,16 +49,16 @@ public class MenuPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.setRenderingHint(
+            RenderingHints.KEY_INTERPOLATION,
+            RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
+        );
 
         this.drawBackground(g);
+
+        g2.dispose();
     }
 
-    public int getPanelWidth() {
-        return this.panelWidth;
-    }
-
-    public int getPanelLength() {
-        return this.panelLength;
-    }
- 
 }
