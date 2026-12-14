@@ -21,6 +21,7 @@ import java.util.ArrayList;
 
 public class GamePanel extends JPanel {
 
+    //
     private final World world;
     private final int ROWS = WorldBuilder.getRows();
     private final int COLS = WorldBuilder.getCols();
@@ -31,14 +32,34 @@ public class GamePanel extends JPanel {
     private final int tileSize = Math.min(((int) (screensize.width * 0.9))/visibleCols, ((int) (screensize.height*0.9))/visibleRows);
     private final int panelLength = tileSize * visibleRows;
     private final int panelWidth = tileSize * visibleCols;
+
+    //EnumMaps for terrain and object images
     private final Map<Node.TileType, BufferedImage> terrainImages;
     private final Map<Node.TileObject, BufferedImage> objectImages;
+
+    //player animation arrays
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
+
+    //tile animation arrays
+    private BufferedImage[] grassFrames;
+    private BufferedImage[] riverFrames;
+    private BufferedImage[] startFrames;
+    private BufferedImage[] endFrames;
+
+    //object animation arrays
+    private BufferedImage[] treeFrames; 
+    private BufferedImage[] logFrames;
+    private BufferedImage[] lilyPadFrames;
+    private BufferedImage[] carFrames;
+
+    //
     private Timer animationTimer;
     private Timer logTimer;
     private int currentFrame = 0;
     private AnimationState animationState = AnimationState.IDLE;
+
+    //
     private List<Node> bfsHintPath = new ArrayList<>();
     private List<Node> dijkstraHintPath = new ArrayList<>();
     private boolean bfsActive = false;
@@ -171,9 +192,21 @@ public class GamePanel extends JPanel {
         this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
         this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
 
-        //animations
+        //player animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
+
+        //tile animations
+        this.grassFrames = loadSpriteSheet("images/terrain/grass_idle_sheet.png", 256, 256, 4);
+        this.riverFrames = loadSpriteSheet("images/terrain/river_idle_sheet.png", 256, 256, 4);
+        this.startFrames = loadSpriteSheet("images/terrain/start_idle_sheet.png", 256, 256, 4);
+        this.endFrames = loadSpriteSheet("images/terrain/goal_idle_sheet.png", 256, 256, 4);
+
+        //object animations
+        this.treeFrames = loadSpriteSheet("images/objects/tree_idle_sheet.png", 256, 256, 4);
+        this.carFrames = loadSpriteSheet("images/objects/car_idle_sheet.png", 256, 256, 4);
+        this.lilyPadFrames = loadSpriteSheet("images/objects/lilypad_idle_sheet.png", 256, 256, 4);
+        this.logFrames = loadSpriteSheet("images/objects/log_idle_sheet.png", 256, 256, 4);
     }
 
     private BufferedImage loadImage(String path) {
