@@ -82,6 +82,14 @@ public class GamePanel extends JPanel {
         return this.COLS;
     }
 
+    public int getPanelWidth() {
+        return this.panelWidth;
+    }
+
+    public int getPanelLength() {
+        return this.panelLength;
+    }
+
     public int getPixelX(int col) {
         return col * this.tileSize;
     }

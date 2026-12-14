@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.CardLayout;
+import java.awt.Dimension;
 
 public class MyFrame extends JFrame {
 
@@ -14,6 +15,7 @@ public class MyFrame extends JFrame {
         this.menuPanel = menuPanel;
         this.gamePanel = gamePanel;
 
+        this.menuPanel.setPreferredSize(new Dimension(gamePanel.getPanelWidth(), gamePanel.getPanelLength()));
         this.setTitle("Crossy Node");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
