@@ -15,7 +15,6 @@ public class MyFrame extends JFrame {
         this.menuPanel = menuPanel;
         this.gamePanel = gamePanel;
 
-        this.menuPanel.setPreferredSize(new Dimension(gamePanel.getPanelWidth(), gamePanel.getPanelLength()));
         this.setTitle("Crossy Node");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -27,20 +26,31 @@ public class MyFrame extends JFrame {
             this.showGame();
         });
 
-        this.pack();
-        this.setLocationRelativeTo(null);
         this.setResizable(false);
+        this.showMenu();
         this.setVisible(true);
 
     }
 
     public void showMenu() {
-        this.gamePanel.stopTimers();
         this.layout.show(container, "MENU");
+
+        this.container.setPreferredSize(menuPanel.getPreferredSize());
+
+        this.pack();
+        this.setLocationRelativeTo(null);
+
+        this.gamePanel.stopTimers();
     }
 
     public void showGame() {
         this.layout.show(container, "GAME");
+
+        this.container.setPreferredSize(gamePanel.getPreferredSize());
+
+        this.pack();
+        this.setLocationRelativeTo(null);
+
         this.gamePanel.startTimers();
     }
 
