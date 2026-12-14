@@ -34,29 +34,19 @@ public class GamePanel extends JPanel {
     private final int panelWidth = tileSize * visibleCols;
 
     //EnumMaps for terrain and object images
-    private final Map<Node.TileType, BufferedImage> terrainImages;
-    private final Map<Node.TileObject, BufferedImage> objectImages;
+    private final Map<Node.TileType, BufferedImage[]> terrainFrames;
+    private final Map<Node.TileObject, BufferedImage[]> objectFrames;
 
     //player animation arrays
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
 
-    //tile animation arrays
-    private BufferedImage[] grassFrames;
-    private BufferedImage[] riverFrames;
-    private BufferedImage[] startFrames;
-    private BufferedImage[] endFrames;
-
-    //object animation arrays
-    private BufferedImage[] treeFrames; 
-    private BufferedImage[] logFrames;
-    private BufferedImage[] lilyPadFrames;
-    private BufferedImage[] carFrames;
-
     //
     private Timer animationTimer;
+    private Timer environmentTimer;
     private Timer logTimer;
     private int currentFrame = 0;
+    private int environmentFrame = 0;
     private AnimationState animationState = AnimationState.IDLE;
 
     //
@@ -73,11 +63,12 @@ public class GamePanel extends JPanel {
     public GamePanel(World world) {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
         this.world = world;
-        this.terrainImages = new EnumMap<>(Node.TileType.class);
-        this.objectImages = new EnumMap<>(Node.TileObject.class);
+        this.terrainFrames = new EnumMap<>(Node.TileType.class);
+        this.objectFrames = new EnumMap<>(Node.TileObject.class);
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
+        this.setUpEnvironmentTimer();
     }
 
     public int getRows(){
@@ -99,11 +90,20 @@ public class GamePanel extends JPanel {
     }
 
     public BufferedImage getTileImage(Node.TileType type){
-        return this.terrainImages.get(type);
+        BufferedImage[] frames = this.terrainFrames.get(type);
+
+        return frames[this.environmentFrame % frames.length];
+
     }
 
     public BufferedImage getTileObjectImage(Node.TileObject object){
-        return this.objectImages.get(object);
+        BufferedImage[] frames = this.objectFrames.get(object);
+
+        if(frames == null){
+            return null;
+        }
+
+        return frames[this.environmentFrame % frames.length];
     }
 
     private void drawTerrain(Graphics g, Node node){
@@ -118,18 +118,21 @@ public class GamePanel extends JPanel {
     private void drawTileObject(Graphics g, Node node){
         int x = getPixelX(node.getCol());
         int y = getPixelY(node.getRow());
+
+        Node.TileObject object = node.getTileObject();
         BufferedImage image = getTileObjectImage(node.getTileObject());
 
         if(image != null){
-            if(image.equals(this.objectImages.get(Node.TileObject.CAR))){
+            if(object == Node.TileObject.CAR){
                 if(node.getRow() % 2 == 0){
                     g.drawImage(image, x+7+tileSize, y-8, -(this.tileSize+15), this.tileSize+15, this);
+                    
                 }
                 else{
                     g.drawImage(image, x-7, y-8, this.tileSize+15, this.tileSize+15, this);
                 }
             }
-            else if(image.equals(this.objectImages.get(Node.TileObject.LOG)) && node.getRow() % 2 == 0){
+            else if(object == Node.TileObject.LOG){
                 g.drawImage(image, x+this.tileSize, y, -this.tileSize, this.tileSize, this);
             } else{
                 g.drawImage(image, x, y, this.tileSize, this.tileSize, this);
@@ -179,34 +182,23 @@ public class GamePanel extends JPanel {
     }
 
     private void loadImages() {
-        //terrain images
-        this.terrainImages.put(Node.TileType.GRASS, loadImage("images/terrain/grass.png"));
-        this.terrainImages.put(Node.TileType.RIVER, loadImage("images/terrain/river.png"));
-        this.terrainImages.put(Node.TileType.ROAD, loadImage("images/terrain/road.png"));
-        this.terrainImages.put(Node.TileType.START, loadImage("images/terrain/start.png"));
-        this.terrainImages.put(Node.TileType.GOAL, loadImage("images/terrain/goal.png"));
+        //terrain animations
+        this.terrainFrames.put(Node.TileType.GRASS, loadSpriteSheet("images/grass_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.RIVER, loadSpriteSheet("images/river_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.ROAD, new BufferedImage[] {loadImage("images/terrain/road.png")});
+        this.terrainFrames.put(Node.TileType.START, new BufferedImage[] {loadImage("images/terrain/start.png")});
+        this.terrainFrames.put(Node.TileType.GOAL, new BufferedImage[] {loadImage("images/terrain/start.png")});
 
-        //object images
-        this.objectImages.put(Node.TileObject.TREE, loadImage("images/objects/tree.png"));
-        this.objectImages.put(Node.TileObject.CAR, loadImage("images/objects/car.png"));
-        this.objectImages.put(Node.TileObject.LILYPAD, loadImage("images/objects/lilypad.png"));
-        this.objectImages.put(Node.TileObject.LOG, loadImage("images/objects/log.png"));
+        //object animations
+        this.objectFrames.put(Node.TileObject.TREE, loadSpriteSheet("images/tree_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.CAR, new BufferedImage[] {loadImage("images/objects/car.png")});
+        this.objectFrames.put(Node.TileObject.LILYPAD, loadSpriteSheet("images/lilypad_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.LOG, loadSpriteSheet("images/log_idle_sheet.png", 256, 256, 8));
 
         //player animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
-
-        //tile animations
-        this.grassFrames = loadSpriteSheet("images/terrain/grass_idle_sheet.png", 256, 256, 4);
-        this.riverFrames = loadSpriteSheet("images/terrain/river_idle_sheet.png", 256, 256, 4);
-        this.startFrames = loadSpriteSheet("images/terrain/start_idle_sheet.png", 256, 256, 4);
-        this.endFrames = loadSpriteSheet("images/terrain/goal_idle_sheet.png", 256, 256, 4);
-
-        //object animations
-        this.treeFrames = loadSpriteSheet("images/objects/tree_idle_sheet.png", 256, 256, 4);
-        this.carFrames = loadSpriteSheet("images/objects/car_idle_sheet.png", 256, 256, 4);
-        this.lilyPadFrames = loadSpriteSheet("images/objects/lilypad_idle_sheet.png", 256, 256, 4);
-        this.logFrames = loadSpriteSheet("images/objects/log_idle_sheet.png", 256, 256, 4);
+        
     }
 
     private BufferedImage loadImage(String path) {
@@ -335,6 +327,7 @@ public class GamePanel extends JPanel {
                     dijkstraActive = false; dijkstraHintPath.clear();
                     GamePanel.this.setAnimationState(AnimationState.IDLE);
                     GamePanel.this.repaint();
+                    canMove = true;
                 }
             }
         });
@@ -367,6 +360,7 @@ public class GamePanel extends JPanel {
     }
 
     private void updateAnimation(){
+
         switch(this.animationState){
             case IDLE -> {
                 this.currentFrame = (this.currentFrame + 1)
@@ -381,6 +375,8 @@ public class GamePanel extends JPanel {
             }
             case DEATH, VICTORY -> {
                 // Next lesson
+                this.currentFrame = 0;
+                
             }
         }
     }
@@ -408,6 +404,15 @@ public class GamePanel extends JPanel {
 
             logTimer.start();
         }
+    }
+
+    private void setUpEnvironmentTimer() {
+        this.environmentTimer = new Timer(300, e -> {
+            this.environmentFrame++;
+            this.repaint();
+        });
+
+        this.environmentTimer.start();
     }
 
     public void setAnimationState(AnimationState state){
