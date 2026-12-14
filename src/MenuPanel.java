@@ -7,27 +7,18 @@ import java.awt.Dimension;
 
 public class MenuPanel extends JPanel {
 
+    JButton playButton;
+
     public MenuPanel() {
-        CardLayout layout = new CardLayout();
-        this.setLayout(layout);
-
-        JPanel red = new JPanel();
-        red.setBackground(Color.RED);
-
-        JPanel blue = new JPanel();
-        blue.setBackground(Color.BLUE);
-
-        this.add(red, "RED");
-        this.add(blue, "BLUE");
-
-        
-
+        JLabel title = new JLabel("Crossy Node");
+        this.playButton = new JButton("PLAY");
         this.setPreferredSize(new Dimension(400, 400));
+        this.add(title);
+        this.add(playButton);
     }
 
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-    }   
+    public JButton getPlayButton() {
+        return this.playButton;
+    }
+ 
 }

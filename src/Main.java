@@ -6,13 +6,9 @@ public class Main{
         //System.out.println("It works!");
         SwingUtilities.invokeLater(() -> {
             World world = WorldBuilder.createStaticWorld();
+            MenuPanel menuPanel = new MenuPanel();
             GamePanel gamePanel = new GamePanel(world);
-            //new MyFrame(gamePanel);
-            MenuPanel menu = new MenuPanel();
-            JFrame frame = new JFrame();
-            frame.add(menu);
-            frame.pack();
-            frame.setVisible(true);
+            new MyFrame(menuPanel, gamePanel);
         });
     }
 }

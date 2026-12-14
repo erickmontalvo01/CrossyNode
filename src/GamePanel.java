@@ -416,24 +416,27 @@ public class GamePanel extends JPanel {
             this.updateAnimation();
             this.repaint();
         });
-        this.animationTimer.start();
 
-        if(world.getGameStatus().equals(World.Status.PLAYING)){
-            this.logTimer = new Timer(1500, e -> {
+        this.logTimer = new Timer(1500, e -> {
             if(world.getGameStatus().equals(World.Status.PLAYING)){
                 world.moveLogs(true);
-            }
-            });
-            if(bfsActive){
-                calcBfsHint();
-            }
-            if(dijkstraActive){
-                calcDijkstraHint();
-            }
-            this.repaint();
+                
+                if(bfsActive){
+                    calcBfsHint();
+                }
 
-            logTimer.start();
-        }
+                if(dijkstraActive){
+                    calcDijkstraHint();
+                }
+
+                this.repaint();
+            }
+            
+            if (world.getGameStatus() != World.Status.PLAYING) {
+                this.logTimer.stop();
+            }
+        });
+
     }
 
     private void setUpEnvironmentTimer() {
@@ -442,7 +445,21 @@ public class GamePanel extends JPanel {
             this.repaint();
         });
 
+    }
+
+    public void startTimers() {
+        this.animationTimer.start();
         this.environmentTimer.start();
+
+        if (world.getGameStatus() == World.Status.PLAYING) {
+            this.logTimer.start();
+        }
+    }
+
+    public void stopTimers() {
+        this.animationTimer.stop();
+        this.environmentTimer.stop();
+        this.logTimer.stop();
     }
 
     public void setAnimationState(AnimationState state){
