@@ -1,4 +1,5 @@
 import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 public class Main{
     public static void main(String[] args){
@@ -6,7 +7,12 @@ public class Main{
         SwingUtilities.invokeLater(() -> {
             World world = WorldBuilder.createStaticWorld();
             GamePanel gamePanel = new GamePanel(world);
-            new MyFrame(gamePanel);
+            //new MyFrame(gamePanel);
+            MenuPanel menu = new MenuPanel();
+            JFrame frame = new JFrame();
+            frame.add(menu);
+            frame.pack();
+            frame.setVisible(true);
         });
     }
 }
