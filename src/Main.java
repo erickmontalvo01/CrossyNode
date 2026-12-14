@@ -31,4 +31,11 @@ Erick:
     -Traversals (completed)
     -TestDFS
     -WorldBuilder
+
+TO-DO LIST:
+    1. Create Menu Frame (with buttons and options) //Erick
+    2. Add idle animations for every tile and tile object. //Erick
+    3. Add animations for colissions, death, and victory //Erick
+    4. Make restart and victory screen much nicer //Erick
+    5. Coins?
  */
