@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.CardLayout;
-import java.awt.Dimension;
 
 public class MyFrame extends JFrame {
 
@@ -26,9 +25,14 @@ public class MyFrame extends JFrame {
             this.showGame();
         });
 
+        this.menuPanel.getExitButton().addActionListener(e -> {
+            this.exitGame();
+        });
+
         this.gamePanel.getMenuButton().addActionListener(e -> {
             this.showMenu();
         });
+        
 
         this.setResizable(false);
         this.showMenu();
@@ -56,6 +60,10 @@ public class MyFrame extends JFrame {
         this.setLocationRelativeTo(null);
 
         this.gamePanel.startTimers();
+    }
+
+    public void exitGame() {
+        this.dispose();
     }
 
 }

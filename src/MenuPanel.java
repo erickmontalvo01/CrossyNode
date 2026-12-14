@@ -10,24 +10,53 @@ import java.io.File;
 import java.io.IOException;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
+import java.awt.FontFormatException;
 
 public class MenuPanel extends JPanel {
 
-    private JButton playButton;
+    private int buttonWidth = 250;
+    private int buttonHeight = 40;
+    private JButton playButton = new JButton("PLAY");
+    private JButton howToPlayButton = new JButton("HOW TO PLAY");
+    private JButton creditsButton = new JButton("CREDITS");
+    private JButton exitButton = new JButton("EXIT");
+
     private BufferedImage background;
     private final double scale = 0.5;
+    private int panelWidth;
+    private int panelLength;
+
+    private Font titleFont;
 
     public MenuPanel() {
-        JLabel title = new JLabel("Crossy Node");
-        this.playButton = new JButton("PLAY");
-        this.add(title);
-        this.add(playButton);
+        this.setLayout(null);
+
+        this.titleFont = loadFont("fonts/title_font.ttf");
         this.background = loadImage("images/background.png");
-        this.setPreferredSize(new Dimension((int)(this.background.getWidth() * scale), (int)(this.background.getHeight() * scale)));
+
+        this.panelWidth = (int)(this.background.getWidth() * scale);
+        this.panelLength = (int)(this.background.getHeight() * scale);
+        this.setPreferredSize(new Dimension(this.panelWidth, this.panelLength));
+
+        this.addButtons();
     }
 
     public JButton getPlayButton() {
         return this.playButton;
+    }
+
+    public JButton getHowToPlayButton() {
+        return this.howToPlayButton;
+    }
+
+    public JButton getCreditsButton() {
+        return this.creditsButton;
+    }
+
+    public JButton getExitButton() {
+        return this.exitButton;
     }
 
     public BufferedImage loadImage(String path) {
@@ -56,9 +85,58 @@ public class MenuPanel extends JPanel {
             RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR
         );
 
-        this.drawBackground(g);
+        this.drawBackground(g2);
+        this.drawTitle(g2);
 
         g2.dispose();
     }
 
+    private Font loadFont(String path) {
+        try {
+            return Font.createFont(Font.TRUETYPE_FONT, new File(path));
+        } catch (IOException | FontFormatException e) {
+            throw new IllegalStateException("Could not load font: " + path, e);
+        }
+    }
+
+    private void drawTitle(Graphics g) {
+        g.setFont(this.titleFont.deriveFont(130f));
+        g.setColor(Color.BLACK);
+        
+        FontMetrics metrics = g.getFontMetrics();
+        String title = "CROSSY NODE";
+        int textWidth = metrics.stringWidth(title);
+
+        int x = (this.getWidth() - textWidth) / 2;
+        int y = (int) (this.getHeight() * 0.23);
+
+        //draw title shadow
+        g.drawString(title, x, y + 6);
+
+        //draw title over shadow in white
+        g.setColor(Color.WHITE);        
+        g.drawString(title, x, y);
+
+    }
+
+    private void addButtons() {
+
+        this.add(this.playButton);
+        this.add(this.howToPlayButton);
+        this.add(this.creditsButton);
+        this.add(this.exitButton);
+
+        int x = (this.panelWidth - this.buttonWidth) / 2;
+        int y = 200;
+        int spacing = 50;
+
+        this.playButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
+        y += spacing;
+        this.howToPlayButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
+        y += spacing;
+        this.creditsButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
+        y += spacing;
+        this.exitButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
+    
+    }
 }
