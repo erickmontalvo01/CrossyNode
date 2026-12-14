@@ -123,6 +123,7 @@ public class WorldBuilder {
         plantTrees(world);
         placeCars(world);
         placeWaterObjects(world);
+        placeCoins(world);
     }
 
     private static void plantTrees(World world){
@@ -163,6 +164,17 @@ public class WorldBuilder {
                 else{
                     world.getGraph().placeLog(node.getRow(), node.getCol());
                 }
+            }
+        }
+    }
+
+    private static void placeCoins(World world){
+        for(Node node : world.getGraph().getNodes()){
+            if(!node.isBlocked() && 
+            (!node.getTileType().equals(Node.TileType.RIVER) || 
+            !node.getTileObject().equals(Node.TileObject.NONE)) && 
+            (rand.nextInt(100)+1) <= 10){
+                node.setHasCoin(true);
             }
         }
     }

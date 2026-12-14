@@ -8,6 +8,7 @@ public class Player {
     private int row;
     private int col;
     private boolean alive;
+    private int coins = 0;
 
     /**
      * Constructor for the player class, initializses the player to be on the 0,0 node and begin alive.
@@ -42,6 +43,10 @@ public class Player {
         return this.alive;
     }
 
+    public int getCoins(){
+        return this.coins;
+    }
+
     /**
      * Setter method for the row coordinate of the player object.
      * @param row an integer, the value of the row coordinate that the player will be moved to.
@@ -64,6 +69,10 @@ public class Player {
      */
     public void setAlive(boolean alive) {
         this.alive = alive;
+    }
+
+    public void addCoin(){
+        this.coins++;
     }
 
     /**

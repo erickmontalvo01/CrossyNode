@@ -188,6 +188,10 @@ public class World {
         } else if (node.isDeadly()) {
             this.player.setAlive(false);
         }
+        if(node.hasCoin()){
+            node.setHasCoin(false);
+            this.getPlayer().addCoin();
+        }
     }
 
     public Node getPlayerPosition() {
@@ -271,18 +275,23 @@ public class World {
         int playerCol = playerPosition.getCol();
         int newPlayerCol;
         List<Node> logs = new ArrayList<>();
+        List<Boolean> logCoins = new ArrayList<>();
         for(Node node : this.getGraph().getNodes()){
             if(node.getTileObject().equals(Node.TileObject.LOG)){
                 logs.add(node);
+                logCoins.add(node.hasCoin());
                 this.getGraph().clearTileObject(node.getRow(), node.getCol());
+                node.setHasCoin(false);
             }
         }
         int row; int col; int direction; int newCol;
-        for(Node node : logs){
+        for(int i=0; i<logs.size(); i++){
+            Node node = logs.get(i);
             row = node.getRow(); col = node.getCol();
             direction = (node.getRow() % 2 == 0) ? 1 :-1;
             newCol = Math.floorMod(col+direction, numCols);
             this.getGraph().placeLog(row, newCol);
+            this.getGraph().getNodeAtPosition(row, newCol).setHasCoin(logCoins.get(i));
         }
 
         if(playerOnLog && carryPlayer){

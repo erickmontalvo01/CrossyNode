@@ -20,6 +20,7 @@ public class Node {
     private int cost;
     private TileObject tileObject;
     public static final int DEATH_COST = 1000;
+    private boolean hasCoin;
 
     /**
      * TileType enum class
@@ -184,6 +185,10 @@ public class Node {
         return row + "," + col;
     }
 
+    public boolean hasCoin(){
+        return this.hasCoin;
+    }
+
     /**
      * Setter method for the cost of a node.
      * @param cost an integer, the weight/danger to be assigned to the node.
@@ -265,5 +270,9 @@ public class Node {
      */
     public boolean isPlantable() {
         return this.getTileObject().equals(Node.TileObject.NONE) && this.getTileType().equals(Node.TileType.GRASS);
+    }
+
+    public void setHasCoin(boolean hasCoin){
+        this.hasCoin = hasCoin;
     }
 }
