@@ -173,7 +173,7 @@ public class WorldBuilder {
             if(!node.isBlocked() && 
             (!node.getTileType().equals(Node.TileType.RIVER) || 
             !node.getTileObject().equals(Node.TileObject.NONE)) && 
-            (rand.nextInt(100)+1) <= 10){
+            (rand.nextInt(100)+1) <= 5){
                 node.setHasCoin(true);
             }
         }

@@ -41,6 +41,9 @@ public class GamePanel extends JPanel {
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
 
+    //coin animation array
+    private BufferedImage[] coinFrames;
+
     //
     private Timer animationTimer;
     private Timer environmentTimer;
@@ -140,6 +143,20 @@ public class GamePanel extends JPanel {
         }
     }
 
+    private void drawCoin(Graphics g, Node node){
+        if(!node.hasCoin()){
+            return;
+        }
+        int x = getPixelX(node.getCol());
+        int y = getPixelY(node.getRow());
+
+        BufferedImage image = coinFrames[this.environmentFrame % this.coinFrames.length];
+
+        int size = (int) Math.round(this.tileSize*0.65);
+
+        g.drawImage(image, x+(size/3), y+(size/3), size, size, this);
+    }
+
     private void drawPlayer(Graphics g){
         Node node = world.getPlayerPosition();
         int x = getPixelX(node.getCol());
@@ -165,8 +182,19 @@ public class GamePanel extends JPanel {
         }
         for (Node node : this.world.getGraph().getNodes()) {
             if(node.getRow() >= cameraRow && node.getRow() < cameraRow + visibleRows){
-            this.drawTileObject(g2, node);
+                if(!node.getTileObject().equals(Node.TileObject.CAR)){
+                    this.drawTileObject(g2, node);
+                    if(node.hasCoin()){
+                        this.drawCoin(g2, node);
+                    }
+                } else {
+                    if(node.hasCoin()){
+                        this.drawCoin(g2, node);
+                    }
+                    this.drawTileObject(g2, node);
+                }
             }
+
         }
 
         if (bfsActive) {
@@ -199,6 +227,8 @@ public class GamePanel extends JPanel {
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
         
+        //coin animations
+        this.coinFrames = loadSpriteSheet("images/coin_aligned.png", 256, 256, 8);
     }
 
     private BufferedImage loadImage(String path) {
