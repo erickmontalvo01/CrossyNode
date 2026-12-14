@@ -68,7 +68,7 @@ public class World {
         if (dir.equals(Direction.RIGHT)) moveRight();
         if(prevTurn < this.turnCounter){
             this.moveCars();
-            this.moveLogs();
+            //this.moveLogs(false);
             this.checkPlayerPosition();
         }
     }    
@@ -194,6 +194,10 @@ public class World {
         return graph.getNodeAtPosition(this.player.getRow(), this.player.getCol());
     }
 
+    public boolean isPlayerOnRiver(){
+        return getPlayerPosition().getTileType().equals(Node.TileType.RIVER);
+    }
+
     public Player getPlayer(){
         return this.player;
     }
@@ -260,7 +264,12 @@ public class World {
         }
     }
 
-    public void moveLogs(){
+    public void moveLogs(boolean carryPlayer){
+        Node playerPosition = getPlayerPosition();
+        boolean playerOnLog = playerPosition.getTileObject().equals(Node.TileObject.LOG);
+        int playerRow = playerPosition.getRow();
+        int playerCol = playerPosition.getCol();
+        int newPlayerCol;
         List<Node> logs = new ArrayList<>();
         for(Node node : this.getGraph().getNodes()){
             if(node.getTileObject().equals(Node.TileObject.LOG)){
@@ -274,6 +283,13 @@ public class World {
             direction = (node.getRow() % 2 == 0) ? 1 :-1;
             newCol = Math.floorMod(col+direction, numCols);
             this.getGraph().placeLog(row, newCol);
+        }
+
+        if(playerOnLog && carryPlayer){
+            direction = (playerRow % 2 == 0) ? 1 :-1;
+            newPlayerCol = Math.floorMod(playerCol + direction, numCols);
+
+            this.getPlayer().setCol(newPlayerCol);
         }
     }
 }

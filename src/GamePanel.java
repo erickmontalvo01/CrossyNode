@@ -36,6 +36,7 @@ public class GamePanel extends JPanel {
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
     private Timer animationTimer;
+    private Timer logTimer;
     private int currentFrame = 0;
     private AnimationState animationState = AnimationState.IDLE;
     private List<Node> bfsHintPath = new ArrayList<>();
@@ -225,6 +226,10 @@ public class GamePanel extends JPanel {
                 canMove = false;
 
                 world.movePlayer(direction);
+                if(world.getGameStatus() != World.Status.PLAYING){
+                    logTimer.stop();
+                }
+            
                 updateCamera();
                 if(bfsActive){
                     calcBfsHint();
@@ -292,6 +297,7 @@ public class GamePanel extends JPanel {
             @Override public void actionPerformed(ActionEvent e) {
                 if (world.reset()) {
                     cameraRow = 0;
+                    logTimer.restart();
                     bfsActive = false; bfsHintPath.clear();
                     dijkstraActive = false; dijkstraHintPath.clear();
                     GamePanel.this.setAnimationState(AnimationState.IDLE);
@@ -351,8 +357,24 @@ public class GamePanel extends JPanel {
             this.updateAnimation();
             this.repaint();
         });
-
         this.animationTimer.start();
+
+        if(world.getGameStatus().equals(World.Status.PLAYING)){
+            this.logTimer = new Timer(1500, e -> {
+            if(world.getGameStatus().equals(World.Status.PLAYING)){
+                world.moveLogs(true);
+            }
+            });
+            if(bfsActive){
+                calcBfsHint();
+            }
+            if(dijkstraActive){
+                calcDijkstraHint();
+            }
+            this.repaint();
+
+            logTimer.start();
+        }
     }
 
     public void setAnimationState(AnimationState state){
