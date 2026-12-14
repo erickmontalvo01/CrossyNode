@@ -187,6 +187,7 @@ public class World {
             this.victory = true;
         } else if (node.isDeadly()) {
             this.player.setAlive(false);
+            this.player.resetCoins();
         }
         if(node.hasCoin()){
             node.setHasCoin(false);

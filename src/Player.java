@@ -75,6 +75,10 @@ public class Player {
         this.coins++;
     }
 
+    public void resetCoins(){
+        this.coins = 0;
+    }
+
     /**
      * Getter method for the ID of the player (a string of their current location).
      * @return a string, their location in the form of "row,col".

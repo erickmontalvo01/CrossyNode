@@ -173,10 +173,12 @@ public class WorldBuilder {
             if(!node.isBlocked() && 
             (!node.getTileType().equals(Node.TileType.RIVER) || 
             !node.getTileObject().equals(Node.TileObject.NONE)) && 
-            (rand.nextInt(100)+1) <= 5){
+            (rand.nextInt(100)+1) <= 4){
                 node.setHasCoin(true);
             }
         }
+        world.getGraph().getNodeAtPosition(0, Math.floorDiv(numCols, 2)).setHasCoin(false);
+        world.getGraph().getNodeAtPosition(numRows-1, Math.floorDiv(numCols, 2)).setHasCoin(false);
     }
 
 

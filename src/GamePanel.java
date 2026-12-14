@@ -152,7 +152,7 @@ public class GamePanel extends JPanel {
 
         BufferedImage image = coinFrames[this.environmentFrame % this.coinFrames.length];
 
-        int size = (int) Math.round(this.tileSize*0.65);
+        int size = (int) Math.round(this.tileSize*0.55);
 
         g.drawImage(image, x+(size/3), y+(size/3), size, size, this);
     }
