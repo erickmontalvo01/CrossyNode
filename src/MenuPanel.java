@@ -128,14 +128,14 @@ public class MenuPanel extends JPanel {
 
         int x = (this.panelWidth - this.buttonWidth) / 2;
         int y = 200;
-        int spacing = 50;
+        int spacing = 10;
 
         this.playButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
-        y += spacing;
+        y += this.buttonHeight + spacing;
         this.howToPlayButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
-        y += spacing;
+        y += this.buttonHeight + spacing;
         this.creditsButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
-        y += spacing;
+        y += this.buttonHeight + spacing;
         this.exitButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
     
     }

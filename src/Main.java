@@ -5,10 +5,17 @@ public class Main{
     public static void main(String[] args){
         //System.out.println("It works!");
         SwingUtilities.invokeLater(() -> {
+            //create world
             World world = WorldBuilder.createStaticWorld();
+
+            //create panels
             MenuPanel menuPanel = new MenuPanel();
+            InstructionsPanel instructionsPanel = new InstructionsPanel();
+            CreditsPanel creditsPanel = new CreditsPanel();
             GamePanel gamePanel = new GamePanel(world);
-            new MyFrame(menuPanel, gamePanel);
+            
+            //create main frame
+            new MyFrame(menuPanel, gamePanel, instructionsPanel, creditsPanel);
         });
     }
 }
