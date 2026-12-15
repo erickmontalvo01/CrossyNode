@@ -1,6 +1,5 @@
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -81,6 +80,9 @@ public class InstructionsPanel extends JPanel {
 
     private void drawBackground(Graphics g) {
         g.drawImage(this.background, 0, 0, this.getWidth(), this.getHeight(), this);
+
+        g.setColor(new Color(0, 0, 0, 100));
+        g.fillRect(0, 0, this.getWidth(), this.getHeight());
     }
 
     public JButton getBackButton() {
@@ -88,23 +90,41 @@ public class InstructionsPanel extends JPanel {
     }
 
     private void drawTitle(Graphics g) {
-        g.setFont(this.titleFont.deriveFont(130f));
-        g.setColor(Color.BLACK);
-        
+        // Small game name
+        g.setFont(this.backButton.getFont().deriveFont(14f));
+        g.setColor(Color.LIGHT_GRAY);
+
+        String subtitle = "CROSSY NODE";
         FontMetrics metrics = g.getFontMetrics();
+
+        int x = (this.getWidth() - metrics.stringWidth(subtitle)) / 2;
+
+        g.drawString(subtitle, x, 23);
+
+        // Main title
+        g.setFont(this.titleFont.deriveFont(65f));
+        metrics = g.getFontMetrics();
+
         String title = "HOW TO PLAY";
-        int textWidth = metrics.stringWidth(title);
 
-        int x = (this.getWidth() - textWidth) / 2;
-        int y = (int) (this.getHeight() * 0.23);
+        x = (this.getWidth() - metrics.stringWidth(title)) / 2;
+        int y = 90;
 
-        //draw title shadow
-        g.drawString(title, x, y + 6);
+        // Shadow
+        g.setColor(Color.BLACK);
+        g.drawString(title, x, y + 4);
 
-        //draw title over shadow in white
-        g.setColor(Color.WHITE);        
+        // Title
+        g.setColor(Color.WHITE);
         g.drawString(title, x, y);
 
+        // Gold divider
+        g.setColor(new Color(244, 209, 117));
+
+        int lineWidth = 250;
+        int lineX = (this.getWidth() - lineWidth) / 2;
+
+        g.fillRect(lineX, y + 15, lineWidth, 2);
     }
 
     private void drawInstructionsBox(Graphics g) {
@@ -149,8 +169,7 @@ public class InstructionsPanel extends JPanel {
 
             FontMetrics metrics = g.getFontMetrics();
 
-            int textY = y + (30 + metrics.getAscent()
-                                - metrics.getDescent()) / 2;
+            int textY = y + (30 + metrics.getAscent() - metrics.getDescent()) / 2;
 
             g.drawString(descriptions[i], x + 100, textY);
 
