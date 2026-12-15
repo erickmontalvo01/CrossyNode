@@ -23,7 +23,7 @@ import java.awt.FontFormatException;
 public class GamePanel extends JPanel {
 
     //
-    private final World world;
+    private World world;
     private TimeAwareTraversals timeTraversals;
     private final int ROWS = WorldBuilder.getRows();
     private final int COLS = WorldBuilder.getCols();
@@ -73,11 +73,11 @@ public class GamePanel extends JPanel {
         IDLE, HOP, RIVER_DEATH, CAR_DEATH, VICTORY;
     }
 
-    public GamePanel(World world) {
+    public GamePanel() {
         this.setLayout(null);
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
 
-        this.world = world;
+        this.world = this.createWorld();
         this.timeTraversals = new TimeAwareTraversals(world);
 
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
@@ -826,5 +826,9 @@ public class GamePanel extends JPanel {
         int textY = y + (coinSize + metrics.getAscent() - metrics.getDescent()) / 2;
 
         g.drawString(coins, x + coinSize + spacing, textY);
+    }
+
+    private void createWorld() {
+        this.world = WorldBuilder.createWorld();
     }
 }
