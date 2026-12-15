@@ -1,31 +1,44 @@
 import java.util.Set;
 import java.util.HashSet;
+import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
 
 public class TimeAwareTraversals{
 
-    private Set<Node> carPositions;
-    private Set<Node> logPositions;
+    private World world;
     private Graph graph;
-    private int numCols = graph.getNumCols();
+    private int numCols; 
 
-    public TimeAwareTraversals(Graph graph){
-        this.graph = graph;
+    public TimeAwareTraversals(World world){
+        this.world = world;
+        this.graph = world.getGraph();
+        this.numCols = graph.getNumCols();
     }
 
-    private SearchState createInitialState(Node start){
+    private boolean isLogRow(int row){
+        for(int i=0; i<numCols; i++){
+            if(graph.getNodeAtPosition(row, i).getTileObject().equals(Node.TileObject.LOG)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private SearchState createInitialState(){
         Set<Node> cars = new HashSet<>();
-        Set<Node> logs = new HashSet<>();
 
         for (Node node : graph.getNodes()){
             if(node.getTileObject().equals(Node.TileObject.CAR)){
                 cars.add(node);
             }
-            else if(node.getTileObject().equals(Node.TileObject.LOG)){
-                logs.add(node);
-            }
         }
 
-        return new SearchState(start, cars, logs);
+        return new SearchState(world.getPlayerPosition(), cars);
     }
 
     private Set<Node> simulateMoveCars(Set<Node> currentCars){
@@ -39,17 +52,6 @@ public class TimeAwareTraversals{
         return nextCars;
     }
 
-    private Set<Node> simulateMoveLogs(Set<Node> currentLogs){
-        Set<Node> nextLogs = new HashSet<>();
-
-        for(Node log : currentLogs){
-            int direction = (log.getRow() % 2 == 0) ? 1 : -1;
-            int nextCol = Math.floorMod(log.getCol()+direction, numCols);
-            nextLogs.add(graph.getNodeAtPosition(log.getRow(), nextCol));
-        }
-        return nextLogs;
-    }
-
     private boolean isSafe(Node node, SearchState state){
         Node.TileType tileType = node.getTileType();
         Node.TileObject tileObject = node.getTileObject();
@@ -59,10 +61,10 @@ public class TimeAwareTraversals{
 
         //Check river tiles
         if(tileType.equals(Node.TileType.RIVER)){
-            boolean hasLog = state.hasLogAt(node);
-            boolean hasLilypad = tileObject.equals(Node.TileObject.LILYPAD);
-
-            return hasLog || hasLilypad;
+            if(isLogRow(node.getRow())){
+                return true;
+            }
+            return tileObject.equals(Node.TileObject.LILYPAD);
         }
 
         //Check if a car will arrive on the tile after the player moves there
@@ -71,9 +73,54 @@ public class TimeAwareTraversals{
             int incomingCol = Math.floorMod(node.getCol()-direction, numCols);
 
             Node incomingPosition = graph.getNodeAtPosition(node.getRow(), incomingCol);
-            return !state.hasCarAt(node);
+            return !state.hasCarAt(incomingPosition);
         }
         
         return true;
+    }
+
+    private SearchState createNextState(SearchState currentState, Node nextPosition){
+        Set<Node> nextCars = simulateMoveCars(currentState.getCarPositions());
+        return new SearchState(nextPosition, nextCars);
+    }
+
+    private Set<SearchState> getNeighborStates(SearchState currentState){
+        Set<SearchState> neighborStates = new HashSet<>();
+
+        Node currentPosition = currentState.getPosition();
+
+        for(Node neighbor : graph.getNeighbors(currentPosition)){
+            if(isSafe(neighbor, currentState)){
+                neighborStates.add(createNextState(currentState, neighbor));
+            }
+        }
+        return neighborStates;
+    }
+
+    private List<Node> timeAwareBfs(SearchState startState){
+        List<Node> order = new ArrayList<>();
+        Set<SearchState> visited = new HashSet<>();
+        Queue<SearchState> queue = new ArrayDeque<>();
+
+        queue.offer(startState);
+        visited.add(startState);
+
+        while(!queue.isEmpty()){
+            SearchState curr = queue.poll();
+                order.add(curr.getPosition());
+
+                if(curr.getPosition().equals(graph.getGoal())){
+                    break;
+                }
+
+                for(SearchState neighbor : getNeighborStates(curr)){
+                    if(visited.contains(neighbor)){
+                        continue;
+                    }
+                    queue.offer(neighbor);
+                    visited.add(neighbor);
+            }
+        }
+        return order;
     }
 }

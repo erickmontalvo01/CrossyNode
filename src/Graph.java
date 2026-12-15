@@ -28,6 +28,10 @@ public class Graph {
         this.positionMap = new HashMap<>();
     }
 
+    public Map<String, Node> getPositionMap(){
+        return new HashMap<String, Node>(positionMap);
+    }
+
     public int getNumCols(){
         int maxCol = -1;
 
