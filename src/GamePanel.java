@@ -33,7 +33,8 @@ public class GamePanel extends JPanel {
     private final int panelLength = tileSize * visibleRows;
     private final int panelWidth = tileSize * visibleCols;
 
-    private JButton menuButton;
+    private JButton pauseButton;
+    private boolean pauseClicked = false;
 
     //EnumMaps for terrain and object images
     private final Map<Node.TileType, BufferedImage[]> terrainFrames;
@@ -71,9 +72,9 @@ public class GamePanel extends JPanel {
         this.world = world;
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
-        this.menuButton = new JButton("MENU");
-        this.add(menuButton);
-        menuButton.setBounds(0, 0, 80, 30);
+        this.pauseButton = new JButton("PAUSE");
+        this.add(pauseButton);
+        pauseButton.setBounds(0, 0, 80, 30);
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
@@ -339,8 +340,8 @@ public class GamePanel extends JPanel {
     }
 
     private void drawPauseMenu(Graphics g) {
-        menuButton.addActionListener(e -> {
-            
+        pauseButton.addActionListener(e -> {
+            pauseClicked = true;
         });
     }
 
