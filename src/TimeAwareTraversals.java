@@ -134,6 +134,27 @@ public class TimeAwareTraversals{
         return timeAwareBfs(createInitialState());
     }
 
+    private int getCost(SearchState state){
+        Node node = state.getPosition();
+        Node.TileType tileType = node.getTileType();
+        Node.TileObject tileObject = node.getTileObject();
+
+        if(tileType.equals(Node.TileType.ROAD)){
+            if(state.hasCarAt(node)){
+                return Node.DEATH_COST;
+            }
+            return Node.TileType.ROAD.getCost();
+        }
+
+        if(tileType.equals(Node.TileType.RIVER)){
+            if(isLogRow(node.getRow())){
+                return Node.TileObject.LOG.getCost();
+            }
+            return (tileObject.equals(Node.TileObject.LILYPAD)) ? 1 : Node.DEATH_COST;
+        }
+        return tileType.getCost();
+    }
+
     private List<Node> dijkstraAware(SearchState startState){
         Queue<Map.Entry<SearchState, Integer>> unsettled = 
         new PriorityQueue<>((entry1, entry2) -> Integer.compare(entry1.getValue(), entry2.getValue()));
@@ -163,8 +184,7 @@ public class TimeAwareTraversals{
             }
             for(SearchState neighborState : getNeighborStates(curr.getKey())){
                 if(!settled.contains(neighborState)){
-                    Node node = neighborState.getPosition();
-                    Integer nextDistance = distance.get(curr.getKey()) + node.getCost();
+                    Integer nextDistance = distance.get(curr.getKey()) + getCost(neighborState);
                     Integer oldDistance = distance.get(neighborState);
                     if(oldDistance == null || nextDistance < oldDistance){
                         distance.put(neighborState, nextDistance);
