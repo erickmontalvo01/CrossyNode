@@ -1,71 +1,277 @@
-# CrossyNode
 
-CSCI200 Final Project
+# Crossy Node
 
-**World**: Chicken-style character crossing a grid of lanes to reach a goal row.
+*CSCI 200 Final Project | Developed by Erick Montalvo and Gabe Nathe*
 
-**Grid:** 7 columns x 10 rows (70 nodes). Row 0 is the start row and row 0 is the goal. Nodes are named "r3,c4".
+## Overview
 
-**Tile types and weights**: The weight is the danger of stepping onto that tile.
+Crossy Node is a Frogger-inspired, pixel-art adventure game developed in Java. Players navigate a dynamically changing world, avoid obstacles, cross rivers, collect coins, and attempt to reach the goal.
 
-### Stage 1: Static**
+Unlike a traditional crossing game, Crossy Node represents its world as a weighted graph, incorporating graph traversal and pathfinding algorithms directly into gameplay.
 
-| **Tile**  | Cost to step on |
-| --------------- | --------------- |
-| Grass           | 1               |
-| Road (empty)    | 2               |
-| Road with a car | DEATH_COST      |
-| Water           | DEATH_COST      |
-| Log             | 1               |
-| Tree            | no edge         |
-| Lilypad         | 1               |
+The project demonstrates the practical application of data structures, graph theory, object-oriented programming, algorithm design, and graphical user interface development.
 
-### Final Stage: Turn-Based Map Updates**
+## Features
 
-Each turn, after the player moves, the world ticks:
+### Gameplay
 
-1. Every car shifts one tile along its lane, and every log shifts along its river lane.
-2. For each tile that changed, update the incoming edge weights (a car left, so the road tile drops from 1000 to 2, and the new tile jumps to 1000). This calls your normal `updateWeight`, which is exactly what the assignment requires for the event-triggered change.
-3. If the player is standing on a log, the game carries them with it. That's game logic, not graph logic.
-4. If the player's tile is now deadly (water, or a car), they die.
+- Randomly generated 25 × 9 world containing 225 nodes
+- Dynamic roads, rivers, and grass environments
+- Moving cars and logs
+- Trees and lily pads
+- Collectible coins
+- Player movement and collision detection
+- Scrolling camera system
+- Victory and game-over conditions
 
-Since cars move predictably, you can make the weights smarter. Mark a tile dangerous if a car is there now  **or will be next turn** , so Dijkstra avoids stepping into a car's path.
+### Graph Algorithms
 
-### What each algorithm shows
+- Depth-First Search (DFS)
+- Breadth-First Search (BFS)
+- Dijkstra's algorithm
+- Time-aware pathfinding
+- Dynamic graph weights
+- World connectivity validation
+- Interactive path visualization
 
-* **DFS:** which tiles the player can reach at all (trees, or a river with no logs in range, can cut off regions).
-* **BFS:** fewest hops to a coin or the goal. It ignores weights, so it may suggest a path through water. That's a good thing to demo, because it contrasts nicely with Dijkstra.
-* **Dijkstra:** the safest route, with the total cost shown.
+### Graphical User Interface
 
-### Graph consistency
+- Custom pixel-art graphics
+- Animated terrain and environmental objects
+- Chicken idle, hopping, collision, splash, and victory animations
+- Main menu
+- How to Play screen
+- Credits screen
+- Pause menu
+- Coin HUD
+- Game-over and victory results screens
+- Custom fonts and interactive buttons
 
-Since a tile's cost is the weight on all edges entering it, changing a tile means updating up to four incoming edges. Write a helper like `setTileCost(String tile, double cost)` that does this in one place. Every edge into a tile must carry that tile's cost.
+## How to Play
 
-Nodes are created only in the `World` class, so that no second `Node` object can exist for a position that already has one in the graph. Nodes are equal when their row and column match, so a duplicate at the same position would pass the graph's checks and be accepted by its methods, but it would not be the graph's own instance, and changes made through it would not appear in the graph. All other code retrieves existing nodes from `World` by position. (Unit tests may create nodes directly to build small test graphs.)
+Guide the chicken from the starting tile to the goal at the opposite end of the world.
 
-## How to Compile and Run
+Avoid moving cars and dangerous water tiles, navigate around trees, use logs and lily pads to cross rivers, and collect coins along the way.
 
-Requires: Java JDK (run `javac -version` to check). No external libraries.
-Run all commands from the project root folder.
+| Key | Action                           |
+| --- | -------------------------------- |
+| ↑  | Move forward                     |
+| ↓  | Move backward                    |
+| ←  | Move left                        |
+| →  | Move right                       |
+| B   | Toggle BFS pathfinding hint      |
+| D   | Toggle Dijkstra pathfinding hint |
+| R   | Restart                          |
+| ESC | Pause or resume                  |
 
-**Driver class:** `Main` (in `src/Main.java`)
+BFS hints are highlighted in yellow, while Dijkstra hints are highlighted in red.
 
-1. Compile the program:
-   `javac -d out src/*.java`
-2. Run the program:
-   `java -cp out Main`
+## Graph Representation
 
-## How to Run the Tests
+The game world is represented as a weighted grid graph.
 
-1. Compile the program first (step 1 above).
-2. Compile the tests:
-   `javac -cp out -d out tests/*.java`
-3. Run each test file:
-   `java -cp out TestGraphStructure`
-   `java -cp out TestTraversals`
+Each tile corresponds to a vertex, represented by the `Node` class. Connections between neighboring tiles are represented by `Edge` objects.
 
-## Files and Directories
+The `Graph` class maintains an adjacency map and a coordinate-based node lookup.
 
-- `src/` – source code
-- `tests/` – unit tests
-- `data/` – world/config files (list any your program loads)
+Each node contains information about its:
+
+- Row and column
+- Terrain type
+- Tile object
+- Traversal cost
+- Coin availability
+
+Edge weights are determined by the cost of their destination nodes, allowing traversal costs to change dynamically as objects move throughout the world.
+
+### Tile Costs
+
+| Tile or Object | Traversal Cost |
+| -------------- | -------------- |
+| Grass          | 1              |
+| Start / Goal   | 1              |
+| Empty Road     | 2              |
+| Log            | 1              |
+| Lily Pad       | 1              |
+| Car            | 1000           |
+| Open Water     | 1000           |
+| Tree           | Blocked        |
+
+Trees are excluded from safe traversal. Cars and unsupported river tiles represent deadly destinations.
+
+## Algorithms
+
+### Depth-First Search
+
+DFS explores graph connectivity and assists with validating generated worlds.
+
+It determines whether a currently safe connection exists between the start and goal positions and assists with identifying tiles for environmental object placement.
+
+### Breadth-First Search
+
+BFS explores neighboring states using a FIFO queue.
+
+The objective is to identify a route requiring the fewest moves among the modeled safe transitions.
+
+The calculated route can be displayed directly on the game board.
+
+### Dijkstra's Algorithm
+
+Dijkstra's algorithm uses a priority queue to explore states according to their accumulated traversal costs.
+
+Unlike BFS, Dijkstra considers tile weights rather than only the number of moves, allowing it to favor lower-cost routes.
+
+### Time-Aware Pathfinding
+
+Traditional pathfinding assumes that the environment remains unchanged while a player follows a route.
+
+Crossy Node extends this approach by representing search states using both the player's position and the positions of moving cars.
+
+During the search, future car positions are simulated to avoid destinations that are predicted to become dangerous.
+
+This allows BFS and Dijkstra to consider environmental changes when generating paths.
+
+River predictions are currently simplified, so pathfinding hints provide guidance rather than guaranteeing a completely safe crossing.
+
+## Software Architecture
+
+| Class                   | Responsibility                                    |
+| ----------------------- | ------------------------------------------------- |
+| `Node`                | Represents a tile in the graph                    |
+| `Edge`                | Represents a weighted connection between nodes    |
+| `Graph`               | Manages graph structure and adjacency             |
+| `World`               | Controls gameplay rules and environmental changes |
+| `WorldBuilder`        | Generates randomized worlds                       |
+| `Player`              | Maintains player position, status, and coins      |
+| `Traversals`          | Implements traditional graph algorithms           |
+| `TimeAwareTraversals` | Implements predictive pathfinding                 |
+| `SearchState`         | Represents player and car positions during search |
+| `Main`                | Launches the application                          |
+| `MyFrame`             | Manages screen navigation                         |
+| `GamePanel`           | Handles gameplay rendering, input, and animations |
+| `MenuPanel`           | Displays the main menu                            |
+| `PausePanel`          | Displays pause controls                           |
+| `InstructionsPanel`   | Displays gameplay instructions                    |
+| `CreditsPanel`        | Displays project credits                          |
+| `MyButton`            | Provides reusable custom buttons                  |
+
+The graphical interface is developed using Java Swing and Java 2D. Gameplay logic is maintained separately from graphical rendering.
+
+Swing timers manage environmental animation, player animation, and moving logs. CardLayout provides navigation between application screens.
+
+## Installation and Execution
+
+### Requirements
+
+- Java Development Kit (JDK 17 or newer recommended)
+- Java Swing-compatible desktop environment
+- Git or a local copy of the repository
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/erickmontalvo01/CrossyNode.git
+cd CrossyNode
+```
+
+Authorized GitHub access is required while the repository is private.
+
+### Compile
+
+```bash
+javac -d out src/*.java
+```
+
+### Run
+
+```bash
+java -cp out Main
+```
+
+All commands should be executed from the project root so that image and font assets can be located correctly.
+
+No external libraries are required to run the game.
+
+## Testing
+
+Crossy Node includes automated JUnit tests covering:
+
+- Node behavior
+- Edge behavior
+- Graph structure
+- Depth-First Search
+- Breadth-First Search
+- Dijkstra's algorithm
+- Static world behavior
+
+### Compile the Tests
+
+```bash
+javac -cp "lib/*" -d out src/*.java tests/*.java
+```
+
+### Run the Tests
+
+```bash
+java -jar lib/junit-platform-console-standalone-1.14.4.jar execute --class-path out --scan-class-path
+```
+
+Tests can also be executed through a Java-enabled IDE.
+
+## Project Structure
+
+```text
+CrossyNode/
+├── src/
+│   ├── Node.java
+│   ├── Edge.java
+│   ├── Graph.java
+│   ├── World.java
+│   ├── WorldBuilder.java
+│   ├── Player.java
+│   ├── Traversals.java
+│   ├── TimeAwareTraversals.java
+│   ├── SearchState.java
+│   └── GUI classes
+├── tests/
+├── images/
+│   ├── menu/
+│   ├── terrain/
+│   ├── objects/
+│   └── player/
+├── fonts/
+├── lib/
+└── README.md
+```
+
+## Technologies Used
+
+- Java
+- Java Swing
+- Java 2D
+- JUnit
+- Git
+- GitHub
+- Object-Oriented Programming
+- Graph Theory
+
+## Future Improvements
+
+- Background music and sound effects
+- Animated menu backgrounds
+- Complete world regeneration and reset functionality
+- More precise time-aware river predictions
+- Expanded dynamic-world testing
+- Additional levels and gameplay mechanics
+
+## Developers
+
+**Erick Montalvo**
+
+**Gabe Nathe**
+
+Developed as a final project for CSCI 200.
+
+---
+
+Thank you for playing Crossy Node!
