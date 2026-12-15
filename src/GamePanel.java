@@ -34,7 +34,7 @@ public class GamePanel extends JPanel {
     private final int panelWidth = tileSize * visibleCols;
 
     private PausePanel pausePanel;
-    private JButton pauseButton = new MyButton("II", 50, 40);
+    private JButton pauseButton = new MyButton("II", 45, 45);
     private boolean paused = false;
 
     //EnumMaps for terrain and object images
@@ -85,7 +85,7 @@ public class GamePanel extends JPanel {
         this.setComponentZOrder(this.pausePanel, 0);
         this.pausePanel.setVisible(false);
         this.add(this.pauseButton);
-        this.pauseButton.setBounds(3, 3, 50, 40);
+        this.pauseButton.setBounds(3, 3, 45, 45);
         this.pauseButton.addActionListener(e -> {
             this.togglePause();
         });
@@ -426,15 +426,7 @@ public class GamePanel extends JPanel {
                 if (paused) {
                     return;
                 }
-                if (world.reset()) {
-                    cameraRow = 0;
-                    logTimer.restart();
-                    bfsActive = false; bfsHintPath.clear();
-                    dijkstraActive = false; dijkstraHintPath.clear();
-                    GamePanel.this.setAnimationState(AnimationState.IDLE);
-                    GamePanel.this.repaint();
-                    canMove = true;
-                }
+                GamePanel.this.restartGame();
             }
         });
     }
@@ -668,5 +660,22 @@ public class GamePanel extends JPanel {
                 GamePanel.this.togglePause();
             }
         });
+    }
+
+    public void restartGame() {
+        this.stopTimers();
+        this.world.worldReset();
+
+        this.cameraRow = 0;
+        this.environmentFrame = 0;
+        
+        this.bfsActive = false; 
+        this.bfsHintPath.clear();
+
+        this.dijkstraActive = false; 
+        this.dijkstraHintPath.clear();
+
+        this.setAnimationState(AnimationState.IDLE);
+        this.resumeGame();
     }
 }

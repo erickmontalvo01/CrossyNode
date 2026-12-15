@@ -119,8 +119,7 @@ public class MyFrame extends JFrame {
         });
 
         this.gamePanel.getPausePanel().getRestartButton().addActionListener(e -> {
-            this.gamePanel.getWorld().worldReset();
-            this.gamePanel.resumeGame();
+            this.gamePanel.restartGame();
         });
 
         this.gamePanel.getPausePanel().getExitButton().addActionListener(e -> {
