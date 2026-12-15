@@ -17,10 +17,10 @@ public class MenuPanel extends JPanel {
 
     private int buttonWidth = 250;
     private int buttonHeight = 40;
-    private JButton playButton = new JButton("PLAY");
-    private JButton howToPlayButton = new JButton("HOW TO PLAY");
-    private JButton creditsButton = new JButton("CREDITS");
-    private JButton exitButton = new JButton("EXIT");
+    private JButton playButton = new MyButton("PLAY", this.buttonWidth, this.buttonHeight);
+    private JButton howToPlayButton = new MyButton("HOW TO PLAY", this.buttonWidth, this.buttonHeight);
+    private JButton creditsButton = new MyButton("CREDITS", this.buttonWidth, this.buttonHeight);
+    private JButton exitButton = new MyButton("EXIT", this.buttonWidth, this.buttonHeight);
 
     private BufferedImage background;
     private final double scale = 0.5;
