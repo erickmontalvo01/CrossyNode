@@ -17,6 +17,7 @@ import java.awt.FontMetrics;
 import java.awt.Rectangle;
 import java.util.List;
 import java.util.ArrayList;
+import java.awt.FontFormatException;
 
 
 public class GamePanel extends JPanel {
@@ -37,6 +38,7 @@ public class GamePanel extends JPanel {
     private PausePanel pausePanel;
     private JButton pauseButton = new MyButton("II", 45, 45);
     private boolean paused = false;
+    private final Font titleFont = loadFont("fonts/title_font.ttf");
 
     //EnumMaps for terrain and object images
     private final Map<Node.TileType, BufferedImage[]> terrainFrames;
@@ -245,7 +247,10 @@ public class GamePanel extends JPanel {
         }
         
         this.drawGameStatus(g2);
-        this.drawHUD(g2);
+
+        if (this.world.getGameStatus() == World.Status.PLAYING) {
+            this.drawHUD(g2);
+        }
 
         g2.dispose();
     }
@@ -372,15 +377,7 @@ public class GamePanel extends JPanel {
     }
 
     private void drawGameOver(Graphics g) {
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, this.panelWidth, this.panelLength);
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("SansSerif", Font.BOLD, this.panelWidth / 10));
-        FontMetrics metrics = g.getFontMetrics();
-        int textWidth = metrics.stringWidth("GAME OVER");
-        int y = (this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2;
-        g.drawString("GAME OVER", (this.panelWidth - textWidth) / 2, y);
-        this.drawRestartInstruction(g);
+        this.drawResultScreen(g, false);
     }
 
     private void drawGameStatus(Graphics g) {
@@ -409,15 +406,7 @@ public class GamePanel extends JPanel {
 
     private void drawVictory(Graphics g) {
         this.drawPlayer(g);
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, this.panelWidth, this.panelLength);
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("SansSerif", Font.BOLD, this.panelWidth / 10));
-        FontMetrics metrics = g.getFontMetrics();
-        int textWidth = metrics.stringWidth("VICTORY");
-        int y = (this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2;
-        g.drawString("VICTORY", (this.panelWidth - textWidth) / 2, y);
-        this.drawRestartInstruction(g);
+        this.drawResultScreen(g, true);
     }
 
     private void bindRestartKey(String key, String action) {
@@ -712,5 +701,130 @@ public class GamePanel extends JPanel {
         int textY = y + (height + metrics.getAscent() - metrics.getDescent()) / 2;
 
         g.drawString(numCoins, textX, textY);
+    }
+
+    private Font loadFont(String path) {
+        try {
+            return Font.createFont(
+                Font.TRUETYPE_FONT, new File(path)
+            );
+        } catch (IOException | FontFormatException e) {
+            throw new IllegalStateException("Could not load font: " + path, e);
+        }
+    }
+
+    private void drawResultScreen(Graphics g, boolean victory) {
+
+        Color accent = victory
+            ? new Color(244, 209, 117)
+            : new Color(240, 132, 120);
+
+        String title = victory ? "VICTORY!" : "GAME OVER";
+
+        String heading = victory
+            ? "GOAL REACHED"
+            : "RUN ENDED";
+
+        String message = victory
+            ? "You made it across!"
+            : "Every crossing counts.";
+
+        // Darken the gameplay background
+        g.setColor(new Color(0, 0, 0, 145));
+        g.fillRect(0, 0, this.panelWidth, this.panelLength);
+
+        // Results box dimensions
+        int width = (int) (this.panelWidth * 0.86);
+        int height = 300;
+
+        int x = (this.panelWidth - width) / 2;
+        int y = (this.panelLength - height) / 2;
+
+        // Box shadow
+        g.setColor(new Color(0, 0, 0, 150));
+        g.fillRect(x + 5, y + 5, width, height);
+
+        // Box background
+        g.setColor(new Color(27, 32, 28, 240));
+        g.fillRect(x, y, width, height);
+
+        // Border and accent
+        g.setColor(accent);
+        g.drawRect(x, y, width, height);
+        g.fillRect(x, y, width, 5);
+
+        Font bodyFont = this.pauseButton.getFont();
+
+        // Small heading
+        this.drawResultText(g, heading, y + 30, bodyFont.deriveFont(14f), Color.LIGHT_GRAY, width - 30);
+
+        // Title shadow
+        this.drawResultText(g, title, y + 83, this.titleFont.deriveFont(48f), Color.BLACK, width - 30);
+
+        // Main title
+        this.drawResultText(g, title, y + 79, this.titleFont.deriveFont(48f),accent, width - 30);
+
+        // Subtitle
+        this.drawResultText(g, message, y + 110, bodyFont.deriveFont(16f), Color.WHITE, width - 30);
+
+        // First divider
+        g.setColor(new Color(255, 255, 255, 70));
+        g.drawLine(x + 20, y + 125, x + width - 20, y + 125);
+
+        // Coin statistics
+        this.drawResultText(g, "COINS COLLECTED", y + 151, bodyFont.deriveFont(14f), accent, width - 30);
+
+        this.drawResultCoins(g, y + 160);
+
+        // Second divider
+        g.setColor(new Color(255, 255, 255, 70));
+        g.drawLine(x + 20, y + 215, x + width - 20, y + 215);
+
+        // Restart instructions
+        this.drawResultText(g, "[ R ] PLAY AGAIN", y + 250, bodyFont.deriveFont(20f), Color.WHITE, width - 30);
+
+        this.drawResultText(g, "[ ESC ] PAUSE MENU", y + 278, bodyFont.deriveFont(14f), Color.LIGHT_GRAY, width - 30);
+    }
+
+    private void drawResultText(Graphics g, String text, int y, Font font, Color color, int maxWidth) {
+
+        g.setFont(font);
+        FontMetrics metrics = g.getFontMetrics();
+
+        while (metrics.stringWidth(text) > maxWidth && font.getSize2D() > 8f) {
+
+            font = font.deriveFont(font.getSize2D() - 1f);
+            g.setFont(font);
+            metrics = g.getFontMetrics();
+        }
+
+        g.setColor(color);
+
+        int x = (this.panelWidth - metrics.stringWidth(text)) / 2;
+
+        g.drawString(text, x, y);
+    }
+
+    private void drawResultCoins(Graphics g, int y) {
+
+        int coinSize = 45;
+        int spacing = 10;
+
+        String coins = String.valueOf(this.world.getPlayer().getCoins());
+
+        g.setFont(this.pauseButton.getFont().deriveFont(32f));
+        g.setColor(Color.WHITE);
+
+        FontMetrics metrics = g.getFontMetrics();
+
+        int totalWidth = coinSize + spacing + metrics.stringWidth(coins);
+
+        int x = (this.panelWidth - totalWidth) / 2;
+
+        g.drawImage(this.coinFrames[0], x, y, coinSize, coinSize, this);
+
+        int textY = y + (coinSize + metrics.getAscent() - metrics.getDescent()) / 2;
+
+        g.drawString(coins, x + coinSize + spacing, textY);
     }
 }
