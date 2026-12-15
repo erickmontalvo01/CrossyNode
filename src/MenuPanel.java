@@ -1,6 +1,5 @@
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import java.awt.CardLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -9,19 +8,24 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.FontFormatException;
+import java.awt.Desktop;
+import java.net.URI;
 
 public class MenuPanel extends JPanel {
 
     private int buttonWidth = 250;
     private int buttonHeight = 40;
-    private JButton playButton = new JButton("PLAY");
-    private JButton howToPlayButton = new JButton("HOW TO PLAY");
-    private JButton creditsButton = new JButton("CREDITS");
-    private JButton exitButton = new JButton("EXIT");
+    private JButton playButton = new MyButton("PLAY", this.buttonWidth, this.buttonHeight);
+    private JButton howToPlayButton = new MyButton("HOW TO PLAY", this.buttonWidth, this.buttonHeight);
+    private JButton creditsButton = new MyButton("CREDITS", this.buttonWidth, this.buttonHeight);
+    private JButton exitButton = new MyButton("EXIT", this.buttonWidth, this.buttonHeight);
+
+    private JButton githubButton = new JButton("View on GitHub");
 
     private BufferedImage background;
     private final double scale = 0.5;
@@ -34,13 +38,14 @@ public class MenuPanel extends JPanel {
         this.setLayout(null);
 
         this.titleFont = loadFont("fonts/title_font.ttf");
-        this.background = loadImage("images/background.png");
+        this.background = loadImage("images/menu/background.png");
 
         this.panelWidth = (int)(this.background.getWidth() * scale);
         this.panelLength = (int)(this.background.getHeight() * scale);
         this.setPreferredSize(new Dimension(this.panelWidth, this.panelLength));
 
         this.addButtons();
+        this.configureGithubButton();
     }
 
     public JButton getPlayButton() {
@@ -87,6 +92,7 @@ public class MenuPanel extends JPanel {
 
         this.drawBackground(g2);
         this.drawTitle(g2);
+        this.drawVersionNumber(g2);
 
         g2.dispose();
     }
@@ -138,5 +144,63 @@ public class MenuPanel extends JPanel {
         y += this.buttonHeight + spacing;
         this.exitButton.setBounds(x, y, this.buttonWidth, this.buttonHeight);
     
+    }
+
+    private void drawVersionNumber(Graphics g) {
+        g.setColor(Color.WHITE);
+        g.setFont(playButton.getFont().deriveFont(18f));
+
+        int x = 10;
+        int y = this.panelLength - 10;
+
+        g.drawString("Crossy Node v1.0", x, y);
+    }
+
+    private void configureGithubButton() {
+        this.githubButton.setBorderPainted(false);
+        this.githubButton.setContentAreaFilled(false);
+        this.githubButton.setOpaque(false);
+        this.githubButton.setFocusPainted(false);
+        this.githubButton.setBorder(BorderFactory.createEmptyBorder());
+
+        this.githubButton.setForeground(Color.WHITE);
+        this.githubButton.setFont(playButton.getFont().deriveFont(18f));
+        this.githubButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        ImageIcon icon = new ImageIcon("images/menu/github_icon.png");
+
+        Image scaled = icon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+
+        this.githubButton.setIcon(new ImageIcon(scaled));
+        this.githubButton.setIconTextGap(8);
+
+        // Position text beside logo
+        this.githubButton.setHorizontalTextPosition(SwingConstants.RIGHT);
+        this.githubButton.setVerticalTextPosition(SwingConstants.CENTER);
+        this.githubButton.setHorizontalAlignment(SwingConstants.RIGHT);
+
+        // Position button
+        int width = 200;
+        int height = 30;
+
+        int x = this.panelWidth - width - 10;
+        int y = this.panelLength - height;
+
+        this.githubButton.setBounds(x, y, width, height);
+
+        // Open GitHub repository
+        this.githubButton.addActionListener(e -> {
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                try {
+                    Desktop.getDesktop().browse(URI.create("https://github.com/erickmontalvo01/CrossyNode"));
+                } catch (IOException err) {
+                    JOptionPane.showMessageDialog(this, "Could not open repository.");
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Opening websites is not supported.");
+            }
+        });
+
+        this.add(this.githubButton);
     }
 }
