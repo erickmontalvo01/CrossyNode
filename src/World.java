@@ -1,6 +1,4 @@
-import java.util.Set;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -12,7 +10,7 @@ public class World {
     private Player player = new Player();
     private int turnCounter;
     boolean victory = false;
-    private int numRows, numCols;
+    private int numCols;
 
     enum Direction {
         UP, DOWN, LEFT, RIGHT;
@@ -31,7 +29,6 @@ public class World {
         this.setStart();
         this.setGoal();
         this.setPlayer();
-        this.numRows = numRows;
         this.numCols = numCols;
         this.turnCounter = 0;
     }
