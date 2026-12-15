@@ -83,11 +83,12 @@ public class TestStaticWorld{
             ()-> {
                 world.movePlayer(World.Direction.LEFT);
                 world.movePlayer(World.Direction.DOWN);
-                assertTrue(world.getPlayer().getAlive());
+                assertFalse(world.getPlayer().getAlive()); // a car has moved there now
                 assertEquals(graph.getNodeAtPosition(2,1), world.getPlayerPosition());
                 assertEquals(9, world.getTurnCounter());
             },
             ()-> {
+                world.getPlayer().setAlive(true);
                 world.movePlayer(World.Direction.DOWN);
                 assertTrue(world.getPlayer().getAlive());
                 assertEquals(graph.getNodeAtPosition(2,1), world.getPlayerPosition());
@@ -114,7 +115,7 @@ public class TestStaticWorld{
                 world.movePlayer(World.Direction.UP);
                 assertTrue(world.getPlayer().getAlive());
                 world.movePlayer(World.Direction.UP);
-                assertFalse(world.getPlayer().getAlive());
+                assertTrue(world.getPlayer().getAlive()); // car has moved away
             },
             ()->{
                 world.movePlayer(World.Direction.RIGHT);
@@ -127,8 +128,8 @@ public class TestStaticWorld{
                 assertFalse(world.getPlayer().getAlive());
             },
             ()->{
+                world.getPlayer().setAlive(true);
                 world.movePlayer(World.Direction.LEFT);
-                world.getPlayer().setAlive(true);
                 assertTrue(world.getPlayer().getAlive());
                 world.movePlayer(World.Direction.DOWN);
                 world.movePlayer(World.Direction.LEFT);
