@@ -66,12 +66,14 @@ public class GamePanel extends JPanel {
     }
 
     public GamePanel(World world) {
+        this.setLayout(null);
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
         this.world = world;
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
         this.menuButton = new JButton("MENU");
         this.add(menuButton);
+        menuButton.setBounds(0, 0, 80, 30);
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
@@ -337,7 +339,9 @@ public class GamePanel extends JPanel {
     }
 
     private void drawPauseMenu(Graphics g) {
-
+        menuButton.addActionListener(e -> {
+            
+        });
     }
 
     private void drawGameStatus(Graphics g) {
