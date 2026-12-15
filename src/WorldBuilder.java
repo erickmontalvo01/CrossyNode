@@ -7,13 +7,13 @@ public class WorldBuilder {
     private static final int numCols = 9;
     private static final Random rand = new Random();
 
-    public static World createStaticWorld(){
+    public static World createWorld(){
         Graph graph = new Graph();
         makeGraph(graph);
         World world = new World(graph, numRows, numCols);
         placeTileObjects(world);
         if(!world.validGrid()){
-            return createStaticWorld();
+            return createWorld();
         }
         return world;
     }
