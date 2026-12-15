@@ -1,13 +1,11 @@
 
 # Crossy Node
 
-**One chicken. Countless paths.**
-
 *CSCI 200 Final Project | Developed by Erick Montalvo and Gabe Nathe*
 
 ## Overview
 
-Crossy Node is a Crossy Road inspired, pixel-art adventure game developed in Java. Players navigate a turn-based changing world, avoid obstacles, cross rivers, collect coins, and attempt to reach the goal.
+Crossy Node is a Frogger-inspired, pixel-art adventure game developed in Java. Players navigate a dynamically changing world, avoid obstacles, cross rivers, collect coins, and attempt to reach the goal.
 
 Unlike a traditional crossing game, Crossy Node represents its world as a weighted graph, incorporating graph traversal and pathfinding algorithms directly into gameplay.
 
