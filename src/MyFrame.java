@@ -27,11 +27,7 @@ public class MyFrame extends JFrame {
         this.bindMenuButtons();
         this.bindInstructionButtons();
         this.bindCreditButtons();
-
-        this.gamePanel.getMenuButton().addActionListener(e -> {
-            this.showMenu();
-        });
-        
+        this.bindPauseButtons();
 
         this.setResizable(false);
         this.showMenu();
@@ -58,10 +54,11 @@ public class MyFrame extends JFrame {
         this.pack();
         this.setLocationRelativeTo(null);
 
-        this.gamePanel.startTimers();
+        this.gamePanel.resumeGame();
     }
 
     public void exitGame() {
+        this.gamePanel.stopTimers();
         this.dispose();
     }
 
@@ -71,16 +68,30 @@ public class MyFrame extends JFrame {
         });
 
         this.menuPanel.getHowToPlayButton().addActionListener(e -> {
-            this.layout.show(container, "INSTRUCTIONS");
+            this.showInstructions();
         });
 
         this.menuPanel.getCreditsButton().addActionListener(e -> {
-            this.layout.show(container, "CREDITS");
+            this.showCredits();
         });
 
         this.menuPanel.getExitButton().addActionListener(e -> {
             this.exitGame();
         });
+    }
+
+    private void showInstructions() {
+        this.layout.show(container, "INSTRUCTIONS");
+        this.container.setPreferredSize(instructionsPanel.getPreferredSize());
+        this.pack();
+        this.setLocationRelativeTo(null);
+    }
+
+    private void showCredits() {
+        this.layout.show(container, "CREDITS");
+        this.container.setPreferredSize(creditsPanel.getPreferredSize());
+        this.pack();
+        this.setLocationRelativeTo(null);
     }
 
     private void addFramesToContainer() {
@@ -92,13 +103,28 @@ public class MyFrame extends JFrame {
 
     private void bindInstructionButtons() {
         this.instructionsPanel.getBackButton().addActionListener(e -> {
-            this.layout.show(container, "MENU");
+            this.showMenu();
         });
     }
 
     private void bindCreditButtons() {
         this.creditsPanel.getBackButton().addActionListener(e -> {
-            this.layout.show(container, "MENU");
+            this.showMenu();
+        });
+    }
+
+    private void bindPauseButtons() {
+        this.gamePanel.getPausePanel().getMainMenuButton().addActionListener(e -> {
+            this.showMenu();
+        });
+
+        this.gamePanel.getPausePanel().getRestartButton().addActionListener(e -> {
+            this.gamePanel.getWorld().worldReset();
+            this.gamePanel.resumeGame();
+        });
+
+        this.gamePanel.getPausePanel().getExitButton().addActionListener(e -> {
+            this.exitGame();
         });
     }
 

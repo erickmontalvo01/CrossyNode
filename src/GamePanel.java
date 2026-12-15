@@ -33,8 +33,9 @@ public class GamePanel extends JPanel {
     private final int panelLength = tileSize * visibleRows;
     private final int panelWidth = tileSize * visibleCols;
 
-    private JButton menuButton = new MyButton("MENU", 80, 30);
-    private boolean pauseClicked = false;
+    private PausePanel pausePanel;
+    private JButton pauseButton = new MyButton("II", 50, 40);
+    private boolean paused = false;
 
     //EnumMaps for terrain and object images
     private final Map<Node.TileType, BufferedImage[]> terrainFrames;
@@ -72,11 +73,27 @@ public class GamePanel extends JPanel {
     public GamePanel(World world) {
         this.setLayout(null);
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
+
         this.world = world;
+
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
-        this.add(this.menuButton);
-        menuButton.setBounds(5, 5, 80, 30);
+
+        this.pausePanel = new PausePanel(this.panelWidth, this.panelLength);
+        this.pausePanel.setBounds(0, 0, this.panelWidth, this.panelLength);
+        this.add(this.pausePanel);
+        this.setComponentZOrder(this.pausePanel, 0);
+        this.pausePanel.setVisible(false);
+        this.add(this.pauseButton);
+        this.pauseButton.setBounds(3, 3, 50, 40);
+        this.pauseButton.addActionListener(e -> {
+            this.togglePause();
+        });
+
+        this.pausePanel.getResumeButton().addActionListener(e -> {
+            this.resumeGame();
+        });
+
         this.loadImages();
         this.setUpKeyBindings();
         this.setUpTimer();
@@ -107,6 +124,10 @@ public class GamePanel extends JPanel {
         int visibleRow = row - cameraRow;
 
         return this.panelLength - ((visibleRow+1) * this.tileSize);
+    }
+
+    public PausePanel getPausePanel() {
+        return this.pausePanel;
     }
 
     public BufferedImage getTileImage(Node.TileType type){
@@ -284,6 +305,7 @@ public class GamePanel extends JPanel {
         bindRestartKey("R", "restartGame");
         bindTraversalHintKey("B", "ShowBFSHint");
         bindTraversalHintKey("D", "ShowDijkstraHint");
+        bindPauseKey("ESCAPE", "pauseGame");
     }
 
     private void bindKey(String key, String action, World.Direction direction){
@@ -291,6 +313,9 @@ public class GamePanel extends JPanel {
 
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e){
+                if (paused) {
+                    return;
+                }
                 if(world.getGameStatus() != World.Status.PLAYING){
                     return;
                 }
@@ -355,12 +380,6 @@ public class GamePanel extends JPanel {
         this.drawRestartInstruction(g);
     }
 
-    /*private void drawPauseMenu(Graphics g) {
-        pauseButton.addActionListener(e -> {
-            pauseClicked = true;
-        });
-    } */
-
     private void drawGameStatus(Graphics g) {
         switch (world.getGameStatus()) {
             case VICTORY -> {
@@ -399,10 +418,14 @@ public class GamePanel extends JPanel {
     }
 
     private void bindRestartKey(String key, String action) {
+
         this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
 
         this.getActionMap().put(action, new AbstractAction() {
             @Override public void actionPerformed(ActionEvent e) {
+                if (paused) {
+                    return;
+                }
                 if (world.reset()) {
                     cameraRow = 0;
                     logTimer.restart();
@@ -417,10 +440,14 @@ public class GamePanel extends JPanel {
     }
 
     private void bindTraversalHintKey(String key, String action){
+
         this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
 
         this.getActionMap().put(action, new AbstractAction(){
             @Override public void actionPerformed(ActionEvent e){
+                if (paused) {
+                    return;
+                }
                 if(key.equals("B")){
                     if(!bfsActive) {calcBfsHint(); bfsActive = true;}
                     else {bfsHintPath.clear(); bfsActive = false;}
@@ -596,11 +623,50 @@ public class GamePanel extends JPanel {
         }
     }
 
-    public JButton getMenuButton() {
-        return this.menuButton;
+    public JButton getPauseButton() {
+        return this.pauseButton;
     }
 
     public World getWorld() {
         return this.world;
+    }
+
+    public void pauseGame() {
+        this.paused = true;
+        this.stopTimers();
+
+        this.pauseButton.setVisible(false);
+        this.pausePanel.setVisible(true);
+
+        this.repaint();
+    }
+
+    public void resumeGame() {
+        this.paused = false;
+        this.canMove = true;
+
+        this.pauseButton.setVisible(true);
+        this.pausePanel.setVisible(false);
+
+        this.startTimers();
+        this.repaint();
+    }
+
+    public void togglePause() {
+        if (this.paused) {
+            this.resumeGame();
+        } else {
+            this.pauseGame();
+        }
+    }
+
+    public void bindPauseKey(String key, String action) {
+        this.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(key), action);
+
+        this.getActionMap().put(action, new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) {
+                GamePanel.this.togglePause();
+            }
+        });
     }
 }

@@ -236,11 +236,15 @@ public class World {
         if (!this.isGameOver() && !this.getVictory()) {
             return false;
         }
+        this.worldReset();
+        return true;
+    }
+
+    public void worldReset() {
         this.setPlayer();
         this.player.setAlive(true);
         this.setVictory(false);
         this.setTurnCounter(0);
-        return true;
     }
 
     public void moveCars(){
