@@ -66,9 +66,9 @@ public class MyButton extends JButton {
     }
 
     private void loadIcons() {
-        this.icon = loadIcon("images/button_normal.png");
-        this.hoverIcon = loadIcon("images/button_hover.png");
-        this.pressedIcon = loadIcon("images/button_pressed.png");
+        this.icon = loadIcon("images/menu/button_normal.png");
+        this.hoverIcon = loadIcon("images/menu/button_hover.png");
+        this.pressedIcon = loadIcon("images/menu/button_pressed.png");
     }
 
     private void setIcons() {

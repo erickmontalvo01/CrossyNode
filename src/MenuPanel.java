@@ -38,7 +38,7 @@ public class MenuPanel extends JPanel {
         this.setLayout(null);
 
         this.titleFont = loadFont("fonts/title_font.ttf");
-        this.background = loadImage("images/background.png");
+        this.background = loadImage("images/menu/background.png");
 
         this.panelWidth = (int)(this.background.getWidth() * scale);
         this.panelLength = (int)(this.background.getHeight() * scale);
@@ -167,7 +167,7 @@ public class MenuPanel extends JPanel {
         this.githubButton.setFont(playButton.getFont().deriveFont(18f));
         this.githubButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-        ImageIcon icon = new ImageIcon("images/github_icon.png");
+        ImageIcon icon = new ImageIcon("images/menu/github_icon.png");
 
         Image scaled = icon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
 

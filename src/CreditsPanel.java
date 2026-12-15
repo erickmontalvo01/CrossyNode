@@ -19,7 +19,7 @@ public class CreditsPanel extends JPanel {
     private JButton backButton = new MyButton("BACK", 250, 40);
 
     public CreditsPanel() {
-        this.background = this.loadImage("images/background.png");
+        this.background = this.loadImage("images/menu/background.png");
         this.panelWidth = (int) (background.getWidth() * scale);
         this.panelLength = (int) (background.getHeight() * scale);
         

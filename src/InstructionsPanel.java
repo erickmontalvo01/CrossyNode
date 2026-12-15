@@ -19,7 +19,7 @@ public class InstructionsPanel extends JPanel {
     private JButton backButton = new MyButton("BACK", 250, 40);
 
     public InstructionsPanel() {
-        this.background = this.loadImage("images/background.png");
+        this.background = this.loadImage("images/menu/background.png");
         this.panelWidth = (int) (background.getWidth() * scale);
         this.panelLength = (int) (background.getHeight() * scale);
 

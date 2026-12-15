@@ -225,24 +225,24 @@ public class GamePanel extends JPanel {
 
     private void loadImages() {
         //terrain animations
-        this.terrainFrames.put(Node.TileType.GRASS, loadSpriteSheet("images/grass_idle_sheet.png", 256, 256, 8));
-        this.terrainFrames.put(Node.TileType.RIVER, loadSpriteSheet("images/river_idle_sheet.png", 256, 256, 8));
-        this.terrainFrames.put(Node.TileType.ROAD, new BufferedImage[] {loadImage("images/terrain/road.png")});
-        this.terrainFrames.put(Node.TileType.START, new BufferedImage[] {loadImage("images/terrain/start.png")});
-        this.terrainFrames.put(Node.TileType.GOAL, new BufferedImage[] {loadImage("images/terrain/start.png")});
+        this.terrainFrames.put(Node.TileType.GRASS, loadSpriteSheet("images/terrain/grass_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.RIVER, loadSpriteSheet("images/terrain/river_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.ROAD, loadSpriteSheet("images/terrain/road_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.START, loadSpriteSheet("images/terrain/start_idle_sheet.png", 256, 256, 8));
+        this.terrainFrames.put(Node.TileType.GOAL, loadSpriteSheet("images/terrain/goal_idle_sheet.png", 256, 256, 8));
 
         //object animations
-        this.objectFrames.put(Node.TileObject.TREE, loadSpriteSheet("images/tree_idle_sheet.png", 256, 256, 8));
-        this.objectFrames.put(Node.TileObject.CAR, new BufferedImage[] {loadImage("images/objects/car.png")});
-        this.objectFrames.put(Node.TileObject.LILYPAD, loadSpriteSheet("images/lilypad_idle_sheet.png", 256, 256, 8));
-        this.objectFrames.put(Node.TileObject.LOG, loadSpriteSheet("images/log_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.TREE, loadSpriteSheet("images/objects/tree_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.CAR, loadSpriteSheet("images/objects/car_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.LILYPAD, loadSpriteSheet("images/objects/lilypad_idle_sheet.png", 256, 256, 8));
+        this.objectFrames.put(Node.TileObject.LOG, loadSpriteSheet("images/objects/log_idle_sheet.png", 256, 256, 8));
 
         //player animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
         
         //coin animations
-        this.coinFrames = loadSpriteSheet("images/coin_aligned.png", 256, 256, 8);
+        this.coinFrames = loadSpriteSheet("images/player/coin_aligned.png", 256, 256, 8);
     }
 
     private BufferedImage loadImage(String path) {
