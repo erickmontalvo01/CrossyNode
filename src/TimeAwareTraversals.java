@@ -176,4 +176,8 @@ public class TimeAwareTraversals{
         }
         return new ArrayList<>();
     }
+
+    public List<Node> getSafestPathAware(){
+        return dijkstraAware(createInitialState());
+    }
 }

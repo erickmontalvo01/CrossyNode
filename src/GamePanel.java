@@ -601,7 +601,7 @@ public class GamePanel extends JPanel {
     }
 
     private void calcDijkstraHint(){
-        dijkstraHintPath = Traversals.dijkstra(world.getGraph(), world.getPlayerPosition(), goal -> goal.isGoal(), Traversals.trackSafely).getKey();
+        dijkstraHintPath = timeTraversals.getSafestPathAware();
     }
 
     private void drawHintPath(Graphics g, List<Node> path, Color color){
