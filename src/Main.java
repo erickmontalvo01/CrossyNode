@@ -20,14 +20,18 @@ public class Main{
 /*
 Javadoc to do list:
 Gabe:
-    -Node (completed)
+    -Node
     -TestNode (completed)
-    -Graph (completed)
+    -Graph
     -TestGraph (completed)
     -TestBFS (completed)
     -TestDijkstra (completed)
     -TestStaticWorld (completed)
-    -Player (completed)
+    -Player
+    -SearchState
+    -TimeAwareTraversals
+    -World
+    -GamePanel
 
 Erick:
     -Edge (completed)
@@ -49,12 +53,12 @@ TO-DO LIST:
     2. Add idle animations for every tile and tile object. //Erick (DONE)
         a. Fixes are good, just make animations fit the pixleated theme better. (DONE)
     3. Add animations for colissions, death, and victory //Erick (DONE)
-    4. Make restart and victory screen much nicer //Erick
+    4. Make restart and victory screen much nicer //Erick (DONE)
     5. JAVADOC //Team
     6. Coins //Gabe (DONE)
-    7. Time aware BFS and Djikstra //Team
+    7. Time aware BFS and Djikstra //Team (DONE)
     8. Make presentation
-    9. Update README.md
+    9. Update README.md (DONE)
     10. Celebrate triumph
     11. Quick power nap (ideally over 4 hours)
     12. Study for final
