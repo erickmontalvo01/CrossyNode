@@ -5,11 +5,9 @@
 
 ## Overview
 
-Crossy Node is a Frogger-inspired, pixel-art adventure game developed in Java. Players navigate a dynamically changing world, avoid obstacles, cross rivers, collect coins, and attempt to reach the goal.
+Crossy Node is a Java-based game inspired by Crossy Road, where players navigate through a randomly generated world, avoid obstacles, and collect coins.
 
-Unlike a traditional crossing game, Crossy Node represents its world as a weighted graph, incorporating graph traversal and pathfinding algorithms directly into gameplay.
-
-The project demonstrates the practical application of data structures, graph theory, object-oriented programming, algorithm design, and graphical user interface development.
+The game uses a weighted graph and implements DFS, BFS, and Dijkstra's algorithm to demonstrate how graph theory and data structures can be applied to game development.
 
 ## Features
 
@@ -173,8 +171,6 @@ Swing timers manage environmental animation, player animation, and moving logs. 
 git clone https://github.com/erickmontalvo01/CrossyNode.git
 cd CrossyNode
 ```
-
-Authorized GitHub access is required while the repository is private.
 
 ### Compile
 
