@@ -28,6 +28,15 @@ public class Graph {
         this.positionMap = new HashMap<>();
     }
 
+    public int getNumCols(){
+        int maxCol = -1;
+
+        for(Node node : this.getNodes()){
+            maxCol = Math.max(maxCol, node.getCol());
+        }
+        return maxCol+1;
+    }
+
     /**
      * Checks if a specified node exists in the graph's map.
      * @param node a Node object, the object to be checked.

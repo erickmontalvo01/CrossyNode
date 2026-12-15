@@ -68,7 +68,6 @@ public class World {
         if (dir.equals(Direction.RIGHT)) moveRight();
         if(prevTurn < this.turnCounter){
             this.moveCars();
-            //this.moveLogs(false);
             this.checkPlayerPosition();
         }
     }    
