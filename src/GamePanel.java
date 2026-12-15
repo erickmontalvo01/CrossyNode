@@ -43,6 +43,9 @@ public class GamePanel extends JPanel {
     //player animation arrays
     private BufferedImage[] idleFrames;
     private BufferedImage[] hopFrames;
+    private BufferedImage[] riverDeathFrames;
+    private BufferedImage[] carDeathFrames;
+    private BufferedImage[] victoryFrames;
 
     //coin animation array
     private BufferedImage[] coinFrames;
@@ -63,7 +66,7 @@ public class GamePanel extends JPanel {
     private boolean canMove = true;
 
     private enum AnimationState {
-        IDLE, HOP, DEATH, VICTORY;
+        IDLE, HOP, RIVER_DEATH, CAR_DEATH, VICTORY;
     }
 
     public GamePanel(World world) {
@@ -240,6 +243,9 @@ public class GamePanel extends JPanel {
         //player animations
         this.idleFrames = loadSpriteSheet("images/player/chicken_idle_sheet.png", 256, 256, 4);
         this.hopFrames = loadSpriteSheet("images/player/chicken_hop_sheet.png", 256, 256, 6);
+        this.riverDeathFrames = loadSpriteSheet("images/player/chicken_splash_sheet.png", 256, 256, 6);
+        this.carDeathFrames = loadSpriteSheet("images/player/chicken_collision_sheet.png", 256, 256, 6);
+        this.victoryFrames = loadSpriteSheet("images/player/chicken_victory_sheet.png", 256, 256, 8);
         
         //coin animations
         this.coinFrames = loadSpriteSheet("images/player/coin_aligned.png", 256, 256, 8);
@@ -311,6 +317,17 @@ public class GamePanel extends JPanel {
                     GamePanel.this.setAnimationState(AnimationState.HOP);
                 }
 
+                if (world.getGameStatus() == World.Status.DEAD && GamePanel.this.world.getPlayerPosition().getTileType() == Node.TileType.RIVER) {
+                    GamePanel.this.setAnimationState(AnimationState.RIVER_DEATH);
+                }
+
+                if (world.getGameStatus() == World.Status.DEAD && GamePanel.this.world.getPlayerPosition().getTileObject() == Node.TileObject.CAR) {
+                    GamePanel.this.setAnimationState(AnimationState.CAR_DEATH);
+                }
+
+                if (world.getGameStatus() == World.Status.VICTORY) {
+                    GamePanel.this.setAnimationState(AnimationState.VICTORY);
+                }
                 GamePanel.this.repaint();
             }
         });
@@ -346,8 +363,24 @@ public class GamePanel extends JPanel {
 
     private void drawGameStatus(Graphics g) {
         switch (world.getGameStatus()) {
-            case VICTORY -> this.drawVictory(g);
-            case DEAD -> this.drawGameOver(g);
+            case VICTORY -> {
+                if (this.animationState == AnimationState.VICTORY) {
+                    this.drawPlayer(g);
+                } else {
+                    this.drawVictory(g);
+                }
+            }
+
+            case DEAD -> {
+                if (this.animationState == AnimationState.CAR_DEATH || this.animationState == AnimationState.RIVER_DEATH) {
+
+                    this.drawPlayer(g);
+
+                } else {
+                    this.drawGameOver(g);
+                }
+            }
+
             case PLAYING -> this.drawPlayer(g);
         }
     }
@@ -423,10 +456,26 @@ public class GamePanel extends JPanel {
                     this.currentFrame++;
                 }
             }
-            case DEATH, VICTORY -> {
-                // Next lesson
-                this.currentFrame = 0;
-                
+            case RIVER_DEATH -> {
+                if (this.currentFrame == this.riverDeathFrames.length - 1) {
+                    this.setAnimationState(AnimationState.IDLE);
+                } else {
+                    this.currentFrame++;
+                }
+            }
+            case CAR_DEATH -> {
+                if (this.currentFrame == this.carDeathFrames.length - 1) {
+                    this.setAnimationState(AnimationState.IDLE);
+                } else {
+                    this.currentFrame++;
+                }
+            }
+            case VICTORY -> {
+                if (this.currentFrame == this.victoryFrames.length - 1) {
+                    this.setAnimationState(AnimationState.IDLE);
+                } else {
+                    this.currentFrame++;
+                }
             }
         }
     }
@@ -489,7 +538,9 @@ public class GamePanel extends JPanel {
         int delay = switch(state){
             case IDLE -> 200;
             case HOP -> 60;
-            case DEATH, VICTORY -> 200;
+            case RIVER_DEATH -> 60;
+            case CAR_DEATH -> 60;
+            case VICTORY -> 120;
         };
 
         this.animationTimer.setDelay(delay);
@@ -505,8 +556,9 @@ public class GamePanel extends JPanel {
         return switch(this.animationState){
             case IDLE -> this.idleFrames;
             case HOP -> this.hopFrames;
-            case DEATH -> this.idleFrames;
-            case VICTORY -> this.idleFrames;
+            case RIVER_DEATH -> this.riverDeathFrames;
+            case CAR_DEATH -> this.carDeathFrames;
+            case VICTORY -> this.victoryFrames;
         };
     }
 
