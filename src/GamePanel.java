@@ -245,6 +245,7 @@ public class GamePanel extends JPanel {
         }
         
         this.drawGameStatus(g2);
+        this.drawHUD(g2);
 
         g2.dispose();
     }
@@ -679,5 +680,37 @@ public class GamePanel extends JPanel {
 
         this.setAnimationState(AnimationState.IDLE);
         this.resumeGame();
+    }
+
+    private void drawHUD(Graphics g) {
+        int width = 112;
+        int height = 45;
+        int padding = 3;
+
+        int x = this.panelWidth - width - padding;
+        int y = padding;
+
+        g.setColor(new Color(0, 0, 0, 180));
+        g.fillRect(x, y, width, height);
+
+        BufferedImage coin = this.coinFrames[this.environmentFrame % this.coinFrames.length];
+
+        int coinSize = 35;
+        int coinX = x + 5;
+        int coinY = y + (height - coinSize) / 2;
+
+        g.drawImage(coin, coinX, coinY, coinSize, coinSize, this);
+
+        g.setFont(this.pauseButton.getFont().deriveFont(24f));
+        g.setColor(Color.WHITE);
+
+        String numCoins = "x " + this.world.getPlayer().getCoins();
+
+        FontMetrics metrics = g.getFontMetrics();
+
+        int textX = coinX + coinSize + 5;
+        int textY = y + (height + metrics.getAscent() - metrics.getDescent()) / 2;
+
+        g.drawString(numCoins, textX, textY);
     }
 }

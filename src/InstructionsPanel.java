@@ -1,7 +1,11 @@
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -18,12 +22,18 @@ public class InstructionsPanel extends JPanel {
 
     private JButton backButton = new MyButton("BACK", 250, 40);
 
+    private Font titleFont;
+
     public InstructionsPanel() {
+        this.setLayout(null);
         this.background = this.loadImage("images/menu/background.png");
         this.panelWidth = (int) (background.getWidth() * scale);
         this.panelLength = (int) (background.getHeight() * scale);
 
+        this.titleFont = loadFont("fonts/title_font.ttf");
+
         this.add(backButton);
+        this.backButton.setBounds((this.panelWidth - 250) / 2, this.panelLength - 60, 250, 40);
 
         this.setPreferredSize(new Dimension(this.panelWidth, this.panelLength));
     }
@@ -39,6 +49,14 @@ public class InstructionsPanel extends JPanel {
             throw new IllegalStateException("Could not load file: " + path, e);
         }
     }
+    
+    private Font loadFont(String path) {
+        try {
+            return Font.createFont(Font.TRUETYPE_FONT, new File(path));
+        } catch (IOException | FontFormatException e) {
+            throw new IllegalStateException("Could not load font: " + path, e);
+        }
+    }
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -51,6 +69,12 @@ public class InstructionsPanel extends JPanel {
         );
 
         this.drawBackground(g2);
+        this.drawTitle(g2);
+        this.drawInstructionsBox(g2);
+        this.drawControls(g2);
+        this.drawObjectives(g2);
+
+        g2.dispose();
 
         g2.dispose();
     }
@@ -61,5 +85,129 @@ public class InstructionsPanel extends JPanel {
 
     public JButton getBackButton() {
         return this.backButton;
+    }
+
+    private void drawTitle(Graphics g) {
+        g.setFont(this.titleFont.deriveFont(130f));
+        g.setColor(Color.BLACK);
+        
+        FontMetrics metrics = g.getFontMetrics();
+        String title = "HOW TO PLAY";
+        int textWidth = metrics.stringWidth(title);
+
+        int x = (this.getWidth() - textWidth) / 2;
+        int y = (int) (this.getHeight() * 0.23);
+
+        //draw title shadow
+        g.drawString(title, x, y + 6);
+
+        //draw title over shadow in white
+        g.setColor(Color.WHITE);        
+        g.drawString(title, x, y);
+
+    }
+
+    private void drawInstructionsBox(Graphics g) {
+        int x = 30;
+        int y = 120;
+        int width = this.panelWidth - 60;
+        int height = this.backButton.getY() - y - 20;
+
+        g.setColor(new Color(0, 0, 0, 180));
+        g.fillRect(x, y, width, height);
+
+        g.setColor(new Color(255, 255, 255, 100));
+        g.drawRect(x, y, width, height);
+
+        g.drawLine(this.panelWidth / 2, y + 15, this.panelWidth / 2, y + height - 15);
+    }
+
+    private void drawControls(Graphics g) {
+        int x = 50;
+        int y = 180;
+        int spacing = 40;
+
+        g.setFont(this.backButton.getFont().deriveFont(26f));
+        g.setColor(new Color(244, 209, 117));
+        g.drawString("CONTROLS", x, y - 20);
+
+        String[] keys = {"ARROWS", "B", "D", "R", "ESC"};
+
+        String[] descriptions = {
+            "Move chicken",
+            "Toggle BFS hint",
+            "Toggle Dijkstra hint",
+            "Restart after game ends",
+            "Pause / Resume"
+        };
+
+        for (int i = 0; i < keys.length; i++) {
+            this.drawKey(g, keys[i], x, y, 85, 30);
+
+            g.setFont(this.backButton.getFont().deriveFont(16f));
+            g.setColor(Color.WHITE);
+
+            FontMetrics metrics = g.getFontMetrics();
+
+            int textY = y + (30 + metrics.getAscent()
+                                - metrics.getDescent()) / 2;
+
+            g.drawString(descriptions[i], x + 100, textY);
+
+            y += spacing;
+        }
+    }
+
+    private void drawObjectives(Graphics g) {
+        int x = this.panelWidth / 2 + 25;
+        int y = 180;
+        int spacing = 40;
+
+        g.setFont(this.backButton.getFont().deriveFont(26f));
+        g.setColor(new Color(244, 209, 117));
+        g.drawString("OBJECTIVES", x, y - 20);
+
+        String[] objectives = {
+            "Reach the goal safely.",
+            "Avoid moving cars.",
+            "Cross rivers using logs and lily pads.",
+            "Collect coins along the way.",
+            "Use pathfinding hints when needed."
+        };
+
+        g.setFont(this.backButton.getFont().deriveFont(16f));
+
+        for (String objective : objectives) {
+            g.setColor(new Color(244, 209, 117));
+            g.fillRect(x, y + 10, 6, 6);
+
+            // Objective description
+            g.setColor(Color.WHITE);
+            g.drawString(objective, x + 18, y + 20);
+
+            y += spacing;
+    }
+}
+
+    private void drawKey(Graphics g, String key, int x, int y, int width, int height) {
+
+        g.setColor(new Color(119, 123, 115));
+        g.fillRect(x, y, width, height);
+
+        g.setColor(Color.BLACK);
+        g.drawRect(x, y, width, height);
+
+        g.setColor(new Color(196, 200, 186));
+        g.fillRect(x + 2, y + 2, width - 3, 2);
+
+        g.setFont(this.backButton.getFont().deriveFont(18f));
+        g.setColor(Color.WHITE);
+
+        FontMetrics metrics = g.getFontMetrics();
+
+        int textX = x + (width - metrics.stringWidth(key)) / 2;
+        int textY = y + (height + metrics.getAscent() - metrics.getDescent()) / 2;
+
+        g.drawString(key, textX, textY);
     }
 }
