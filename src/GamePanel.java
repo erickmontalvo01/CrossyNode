@@ -23,6 +23,7 @@ public class GamePanel extends JPanel {
 
     //
     private final World world;
+    private TimeAwareTraversals timeTraversals;
     private final int ROWS = WorldBuilder.getRows();
     private final int COLS = WorldBuilder.getCols();
     private final int visibleRows = 15;
@@ -75,6 +76,7 @@ public class GamePanel extends JPanel {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
 
         this.world = world;
+        this.timeTraversals = new TimeAwareTraversals(world);
 
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
@@ -594,7 +596,7 @@ public class GamePanel extends JPanel {
     }
 
     private void calcBfsHint(){
-        bfsHintPath = Traversals.getQuickestPath(world.getGraph(), world.getPlayerPosition(), Traversals.trackSafely);
+        bfsHintPath = timeTraversals.getQuickestPathAware();
     }
 
     private void calcDijkstraHint(){
