@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.PriorityQueue;
 
 public class TimeAwareTraversals{
 
@@ -131,5 +132,48 @@ public class TimeAwareTraversals{
 
     public List<Node> getQuickestPathAware(){
         return timeAwareBfs(createInitialState());
+    }
+
+    private List<Node> dijkstraAware(SearchState startState){
+        Queue<Map.Entry<SearchState, Integer>> unsettled = 
+        new PriorityQueue<>((entry1, entry2) -> Integer.compare(entry1.getValue(), entry2.getValue()));
+        Set<SearchState> settled = new HashSet<>();
+        Map<SearchState, Integer> distance = new HashMap<>();
+        Map<SearchState, SearchState> prev = new HashMap<>();
+
+        unsettled.add(Map.entry(startState, 0));
+        distance.put(startState, 0);
+        prev.put(startState, null);
+
+        while(!unsettled.isEmpty()){
+            Map.Entry<SearchState, Integer> curr = unsettled.poll();
+            if(curr.getValue() > distance.get(curr.getKey())){
+                continue;
+            }
+            settled.add(curr.getKey());
+            if(curr.getKey().getPosition().equals(graph.getGoal())){
+                List<Node> path = new ArrayList<>();
+                SearchState state = curr.getKey();
+                while(state != null){
+                    path.add(state.getPosition());
+                    state = prev.get(state);
+                }
+                Collections.reverse(path);
+                return path;
+            }
+            for(SearchState neighborState : getNeighborStates(curr.getKey())){
+                if(!settled.contains(neighborState)){
+                    Node node = neighborState.getPosition();
+                    Integer nextDistance = distance.get(curr.getKey()) + node.getCost();
+                    Integer oldDistance = distance.get(neighborState);
+                    if(oldDistance == null || nextDistance < oldDistance){
+                        distance.put(neighborState, nextDistance);
+                        unsettled.offer(Map.entry(neighborState, nextDistance));
+                        prev.put(neighborState, curr.getKey());
+                    }
+                }
+            }
+        }
+        return new ArrayList<>();
     }
 }
