@@ -4,7 +4,6 @@ public class Main{
     public static void main(String[] args){
         //System.out.println("It works!");
         SwingUtilities.invokeLater(() -> {
-            //create world
             //create panels
             MenuPanel menuPanel = new MenuPanel();
             InstructionsPanel instructionsPanel = new InstructionsPanel();
