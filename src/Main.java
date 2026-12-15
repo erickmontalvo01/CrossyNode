@@ -43,11 +43,11 @@ Erick:
 TO-DO LIST:
     1. Create Menu Frame (with buttons and options) //Erick (DONE)
     2. Add idle animations for every tile and tile object. //Erick (DONE)
-        a. Fixes are good, just make animations fit the pixleated theme better.
-    3. Add animations for colissions, death, and victory //Erick
+        a. Fixes are good, just make animations fit the pixleated theme better. (DONE)
+    3. Add animations for colissions, death, and victory //Erick (DONE)
     4. Make restart and victory screen much nicer //Erick
     5. JAVADOC //Team
-    6. Coins //Gabe
+    6. Coins //Gabe (DONE)
     7. Time aware BFS and Djikstra //Team
     8. Make presentation
     9. Update README.md
