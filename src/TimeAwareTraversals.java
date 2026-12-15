@@ -2,11 +2,11 @@ import java.util.Set;
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.ArrayDeque;
-import java.util.LinkedList;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class TimeAwareTraversals{
 
@@ -98,29 +98,38 @@ public class TimeAwareTraversals{
     }
 
     private List<Node> timeAwareBfs(SearchState startState){
-        List<Node> order = new ArrayList<>();
         Set<SearchState> visited = new HashSet<>();
         Queue<SearchState> queue = new ArrayDeque<>();
+        Map<SearchState, SearchState> predecessors = new HashMap<>();
 
+        predecessors.put(startState, null);
         queue.offer(startState);
         visited.add(startState);
 
         while(!queue.isEmpty()){
             SearchState curr = queue.poll();
-                order.add(curr.getPosition());
-
-                if(curr.getPosition().equals(graph.getGoal())){
-                    break;
+            if(curr.getPosition().equals(graph.getGoal())){
+                List<Node> path = new ArrayList<>();
+                while(curr!=null){
+                    path.add(curr.getPosition());
+                    curr = predecessors.get(curr);
                 }
-
-                for(SearchState neighbor : getNeighborStates(curr)){
-                    if(visited.contains(neighbor)){
-                        continue;
-                    }
-                    queue.offer(neighbor);
-                    visited.add(neighbor);
+                Collections.reverse(path);
+                return path;
+            }
+            for(SearchState neighbor : getNeighborStates(curr)){
+                if(visited.contains(neighbor)){
+                    continue;
+                }
+                queue.offer(neighbor);
+                visited.add(neighbor);
+                predecessors.put(neighbor, curr);
             }
         }
-        return order;
+        return new ArrayList<>();
+    }
+
+    public List<Node> getQuickestPathAware(){
+        return timeAwareBfs(createInitialState());
     }
 }
