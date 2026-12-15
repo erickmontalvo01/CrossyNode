@@ -77,7 +77,7 @@ public class GamePanel extends JPanel {
         this.setLayout(null);
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
 
-        this.world = this.createWorld();
+        this.createWorld();
         this.timeTraversals = new TimeAwareTraversals(world);
 
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
@@ -444,15 +444,6 @@ public class GamePanel extends JPanel {
         });
     }
 
-    private void drawRestartInstruction(Graphics g) {
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("SansSerif", Font.PLAIN, this.panelWidth / 25));
-        FontMetrics metrics = g.getFontMetrics();
-        int textWidth = metrics.stringWidth("Press R to restart game");
-        int y = ((this.panelLength + metrics.getAscent() - metrics.getDescent()) / 2) + metrics.getAscent() * 2;
-        g.drawString("Press R to restart game", (this.panelWidth - textWidth) / 2, y);
-    }
-
     private void updateAnimation(){
 
         switch(this.animationState){
@@ -655,6 +646,9 @@ public class GamePanel extends JPanel {
     }
 
     public void restartGame() {
+        if (this.world.getVictory()) {
+            this.createWorld();
+        }
         this.stopTimers();
         this.world.worldReset();
 
