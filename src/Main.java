@@ -41,8 +41,8 @@ Erick:
     -WorldBuilder
 
 TO-DO LIST:
-    1. Create Menu Frame (with buttons and options) //Erick
-    2. Add idle animations for every tile and tile object. //Erick
+    1. Create Menu Frame (with buttons and options) //Erick (DONE)
+    2. Add idle animations for every tile and tile object. //Erick (DONE)
         a. Fixes are good, just make animations fit the pixleated theme better.
     3. Add animations for colissions, death, and victory //Erick
     4. Make restart and victory screen much nicer //Erick
