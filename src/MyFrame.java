@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.CardLayout;
+import java.awt.Image;
+import java.awt.Taskbar;
 
 public class MyFrame extends JFrame {
 
@@ -19,6 +21,7 @@ public class MyFrame extends JFrame {
         this.creditsPanel = creditsPanel;
 
         this.setTitle("Crossy Node");
+        this.configureIcon();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         this.addFramesToContainer();
@@ -125,6 +128,21 @@ public class MyFrame extends JFrame {
         this.gamePanel.getPausePanel().getExitButton().addActionListener(e -> {
             this.exitGame();
         });
+    }
+
+    private void configureIcon() {
+        Image icon = new ImageIcon("images/menu/app_icon.png").getImage();
+
+        this.setIconImage(icon);
+
+        // macOS Dock icon
+        if (Taskbar.isTaskbarSupported()) {
+            Taskbar taskbar = Taskbar.getTaskbar();
+
+            if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
+                taskbar.setIconImage(icon);
+            }
+        }
     }
 
 }
