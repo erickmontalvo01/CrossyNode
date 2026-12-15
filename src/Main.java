@@ -32,11 +32,17 @@ Gabe:
 Erick:
     -Edge (completed)
     -TestEdge (completed)
-    -GamePanel
     -MyFrame
     -Traversals (completed)
-    -TestDFS
     -WorldBuilder
+    -MenuPanel
+    -PausePanel
+    -MyButton
+    -MyFrame
+    -InstructionsPanel
+    -CreditsPanel
+    -TestDFS
+
 
 TO-DO LIST:
     1. Create Menu Frame (with buttons and options) //Erick (DONE)
