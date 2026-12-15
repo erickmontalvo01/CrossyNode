@@ -78,7 +78,7 @@ public class GamePanel extends JPanel {
         this.setPreferredSize(new Dimension(panelWidth, panelLength));
 
         this.createWorld();
-        this.timeTraversals = new TimeAwareTraversals(world);
+        this.timeTraversals = new TimeAwareTraversals(this.world);
 
         this.terrainFrames = new EnumMap<>(Node.TileType.class);
         this.objectFrames = new EnumMap<>(Node.TileObject.class);
@@ -649,6 +649,7 @@ public class GamePanel extends JPanel {
         if (this.world.getVictory()) {
             this.createWorld();
         }
+        this.timeTraversals = new TimeAwareTraversals(this.world);
         this.stopTimers();
         this.world.worldReset();
 
