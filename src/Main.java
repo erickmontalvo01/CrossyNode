@@ -58,6 +58,7 @@ Erick:
     -InstructionsPanel (completed)
     -CreditsPanel (completed)
     -TestDFS
+    -Main (completed)
 
 
 TO-DO LIST:
