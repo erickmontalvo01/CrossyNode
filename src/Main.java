@@ -43,8 +43,8 @@ Gabe:
     -Player (completed)
     -SearchState (completed)
     -TimeAwareTraversals (completed)
-    -World
-    -GamePanel
+    -World (completed)
+    -GamePanel (completed)
 
 Erick:
     -Edge (completed)
