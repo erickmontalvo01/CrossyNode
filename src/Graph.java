@@ -128,12 +128,12 @@ public class Graph {
     }
 
     /**
-    * Returns the directed edge from node a to node b.
-    * @param a the starting node of the desired edge.
-    * @param b the destination node of the desired edge.
-    * @return the edge from a to b.
-    * @throws IllegalArgumentException if either node is not in the graph or no edge exists from a to b.
-    */
+     * Returns the directed edge from node a to node b.
+     * @param a the starting node of the desired edge.
+     * @param b the destination node of the desired edge.
+     * @return the edge from a to b.
+     * @throws IllegalArgumentException if either node is not in the graph or no edge exists from a to b.
+     */
     public Edge getEdge(Node a, Node b){
         checkNode(a);
         checkNode(b);
@@ -191,14 +191,14 @@ public class Graph {
     }
 
     /**
-    * Attempts to place a new tile object onto a node and updates its
-    * stored cost accordingly.
-    * @param b the node whose tile object is to be changed.
-    * @param tileObject the new tile object to place on node b.
-    * @return true if the tile object was successfully changed; false otherwise.
-    * @throws NullPointerException if tileObject is null.
-    * @see Node#setTileObject(Node.TileObject)
-    */
+     * Attempts to place a new tile object onto a node and updates its
+     * stored cost accordingly.
+     * @param b the node whose tile object is to be changed.
+     * @param tileObject the new tile object to place on node b.
+     * @return true if the tile object was successfully changed; false otherwise.
+     * @throws NullPointerException if tileObject is null.
+     * @see Node#setTileObject(Node.TileObject)
+     */
     public boolean updateWeight(Node b, Node.TileObject tileObject){
         checkNode(b);
         if(tileObject == null){

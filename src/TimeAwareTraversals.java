@@ -9,18 +9,34 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.PriorityQueue;
 
+/**
+ * Provides graph traversal algorithms that account for simulated car movement.
+ * Uses SearchState objects, which track both the player's position and the
+ * positions of all cars, rather than traversing individual nodes alone.
+ */
 public class TimeAwareTraversals{
 
     private World world;
     private Graph graph;
     private int numCols; 
 
+    /**
+     * Constructs a TimeAwareTraversals object using the specified world.
+     * Initializes the graph and number of columns from the world.
+     *
+     * @param world the world whose graph will be traversed.
+     */
     public TimeAwareTraversals(World world){
         this.world = world;
         this.graph = world.getGraph();
         this.numCols = graph.getNumCols();
     }
 
+    /**
+     * Checks whether a particular row of river nodes in the graph has logs on it.
+     * @param row an integer, the row of the graph that is to be checked for logs.
+     * @return a boolean, true if a log is found on the row; false if one is not.
+     */
     private boolean isLogRow(int row){
         for(int i=0; i<numCols; i++){
             if(graph.getNodeAtPosition(row, i).getTileObject().equals(Node.TileObject.LOG)){
@@ -30,6 +46,12 @@ public class TimeAwareTraversals{
         return false;
     }
 
+    /**
+     * Creates the first SearchState object to be used in a traversal by taking the player's
+     * current position and the positions of all the cars on the graph.
+     * @return a SearchState object, with a node position of the player's current position and a set
+     * of car positions that is the position of all the cars on the current graph.
+     */
     private SearchState createInitialState(){
         Set<Node> cars = new HashSet<>();
 
@@ -38,10 +60,16 @@ public class TimeAwareTraversals{
                 cars.add(node);
             }
         }
-
         return new SearchState(world.getPlayerPosition(), cars);
     }
 
+    /**
+     * Simulates the movement of cars as if the player had taken a valid step, updates the carPositions
+     * accordingly.
+     * @param currentCars the set of the car positions before the simulated player movement.
+     * @return a Set of nodes, the set of car positions after the simulated player movement, shifted
+     * one tile according to their direction.
+     */
     private Set<Node> simulateMoveCars(Set<Node> currentCars){
         Set<Node> nextCars = new HashSet<>();
         
@@ -53,6 +81,16 @@ public class TimeAwareTraversals{
         return nextCars;
     }
 
+    /**
+     * Checks whether moving to a node from a particular SearchState is safe.
+     * Rejects blocked nodes, unsafe river tiles, and road tiles that a car
+     * will occupy after the next simulated car movement. All positions in
+     * log rows are treated as eventually safe because logs move continuously.
+     *
+     * @param node the node the player is considering moving to.
+     * @param state the player's current SearchState.
+     * @return true if the player can safely move to the specified node; false otherwise.
+     */
     private boolean isSafe(Node node, SearchState state){
         Node.TileType tileType = node.getTileType();
         Node.TileObject tileObject = node.getTileObject();
@@ -76,18 +114,31 @@ public class TimeAwareTraversals{
             Node incomingPosition = graph.getNodeAtPosition(node.getRow(), incomingCol);
             return !state.hasCarAt(incomingPosition);
         }
-        
         return true;
     }
 
+    /**
+     * Creates a new SearchState with the specified player position and simulated
+     * car positions after the player's next movement.
+     *
+     * @param currentState the SearchState from which the next state is created.
+     * @param nextPosition the node the player will move to.
+     * @return a new SearchState containing the updated player and car positions.
+     */
     private SearchState createNextState(SearchState currentState, Node nextPosition){
         Set<Node> nextCars = simulateMoveCars(currentState.getCarPositions());
         return new SearchState(nextPosition, nextCars);
     }
 
+    /**
+     * Returns all safe neighboring states reachable from the current SearchState
+     * in one player movement.
+     *
+     * @param currentState the player's current SearchState.
+     * @return a set containing all safe neighboring SearchStates.
+     */
     private Set<SearchState> getNeighborStates(SearchState currentState){
         Set<SearchState> neighborStates = new HashSet<>();
-
         Node currentPosition = currentState.getPosition();
 
         for(Node neighbor : graph.getNeighbors(currentPosition)){
@@ -98,6 +149,15 @@ public class TimeAwareTraversals{
         return neighborStates;
     }
 
+    /**
+     * Performs time-aware Breadth-First Search using SearchStates to account
+     * for simulated car movement. Returns the path requiring the fewest
+     * player movements from the starting state to the goal.
+     *
+     * @param startState the SearchState from which the traversal begins.
+     * @return a list of nodes representing the shortest path to the goal, or an empty list if
+     * no safe path exists.
+     */
     private List<Node> timeAwareBfs(SearchState startState){
         Set<SearchState> visited = new HashSet<>();
         Queue<SearchState> queue = new ArrayDeque<>();
@@ -130,10 +190,25 @@ public class TimeAwareTraversals{
         return new ArrayList<>();
     }
 
+    /**
+     * Calculates the path requiring the fewest player movements from the
+     * player's current position to the goal using time-aware BFS.
+     *
+     * @return a list of nodes representing the shortest path, or an empty
+     * list if no safe path exists.
+     */
     public List<Node> getQuickestPathAware(){
         return timeAwareBfs(createInitialState());
     }
 
+    /**
+     * Calculates the traversal cost of a SearchState based on its player
+     * position and simulated car positions. Log rows are assigned the log
+     * cost regardless of individual log positions.
+     *
+     * @param state the SearchState whose traversal cost is calculated.
+     * @return the calculated traversal cost.
+     */
     private int getCost(SearchState state){
         Node node = state.getPosition();
         Node.TileType tileType = node.getTileType();
@@ -155,6 +230,15 @@ public class TimeAwareTraversals{
         return tileType.getCost();
     }
 
+    /**
+     * Performs Dijkstra's algorithm using SearchStates to account for simulated
+     * car movement. Returns the least-cost path from the starting state to the
+     * goal node.
+     *
+     * @param startState the SearchState from which the traversal begins.
+     * @return a list of nodes representing the least-cost path to the goal,
+     * or an empty list if no safe path exists.
+     */
     private List<Node> dijkstraAware(SearchState startState){
         Queue<Map.Entry<SearchState, Integer>> unsettled = 
         new PriorityQueue<>((entry1, entry2) -> Integer.compare(entry1.getValue(), entry2.getValue()));
@@ -197,6 +281,13 @@ public class TimeAwareTraversals{
         return new ArrayList<>();
     }
 
+    /**
+     * Calculates the least-cost path from the player's current position
+     * to the goal using time-aware Dijkstra's algorithm.
+     *
+     * @return a list of nodes representing the least-cost path, or an empty
+     * list if no safe path exists.
+     */
     public List<Node> getSafestPathAware(){
         return dijkstraAware(createInitialState());
     }

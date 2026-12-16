@@ -91,9 +91,9 @@ public class Player {
     }
 
     /**
-    * Returns the player's current location as a string in "row,col" format.
-    * @return the player's current grid coordinates.
-    */
+     * Returns the player's current location as a string in "row,col" format.
+     * @return the player's current grid coordinates.
+     */
     public String getID() {
         return row + "," + col;
     }

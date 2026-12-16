@@ -48,9 +48,9 @@ public class Node {
     }
 
     /**
-    * Represents objects that can occupy game tiles. Each object defines
-    * the tile types on which it can appear and its associated movement cost.
-    */
+     * Represents objects that can occupy game tiles. Each object defines
+     * the tile types on which it can appear and its associated movement cost.
+     */
     enum TileObject {
         CAR(EnumSet.of(TileType.ROAD), DEATH_COST),
         LOG(EnumSet.of(TileType.RIVER), 1),
@@ -197,13 +197,13 @@ public class Node {
     }
 
     /**
-    * Attempts to place a tile object on this node. If the object is compatible
-    * with the node's tile type, it replaces the current object. The node's cost
-    * is then updated accordingly.
-    *
-    * @param tileObject the object to place on the node.
-    * @return true if the object was successfully placed; false otherwise.
-    */
+     * Attempts to place a tile object on this node. If the object is compatible
+     * with the node's tile type, it replaces the current object. The node's cost
+     * is then updated accordingly.
+     *
+     * @param tileObject the object to place on the node.
+     * @return true if the object was successfully placed; false otherwise.
+     */
     public boolean setTileObject(TileObject tileObject) {
         boolean didObjectChange = false;
         // If the object can be on the tile, keep it. Otherwise do nothing
@@ -221,13 +221,13 @@ public class Node {
     }
 
     /**
-    * Compares this node with another object. Two nodes are considered equal
-    * if they have the same grid coordinates.
-    *
-    * @param o the object to compare with this node.
-    * @return true if the objects represent the same node; false otherwise.
-    * @see #hashCode()
-    */
+     * Compares this node with another object. Two nodes are considered equal
+     * if they have the same grid coordinates.
+     *
+     * @param o the object to compare with this node.
+     * @return true if the objects represent the same node; false otherwise.
+     * @see #hashCode()
+     */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Node)) {
@@ -237,21 +237,21 @@ public class Node {
     }
 
     /**
-    * Returns a hash code based on this node's grid coordinates.
-    *
-    * @return the hash code of this node.
-    * @see #equals(Object)
-    */
+     * Returns a hash code based on this node's grid coordinates.
+     *
+     * @return the hash code of this node.
+     * @see #equals(Object)
+     */
     @Override
     public int hashCode() {
         return this.getID().hashCode();
     }
 
     /**
-    * Determines whether this node has a deadly movement cost.
-    *
-    * @return true if the node's cost equals DEATH_COST; false otherwise.
-    */
+     * Determines whether this node has a deadly movement cost.
+     *
+     * @return true if the node's cost equals DEATH_COST; false otherwise.
+     */
     public boolean isDeadly(){
         return this.cost == DEATH_COST;
     }
