@@ -42,7 +42,7 @@ Erick:
     -PausePanel (completed)
     -MyButton (completed)
     -InstructionsPanel (completed)
-    -CreditsPanel
+    -CreditsPanel (completed)
     -TestDFS
 
 
