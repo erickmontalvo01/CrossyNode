@@ -35,14 +35,13 @@ Gabe:
 Erick:
     -Edge (completed)
     -TestEdge (completed)
-    -MyFrame
+    -MyFrame (completed)
     -Traversals (completed)
     -WorldBuilder
     -MenuPanel
     -PausePanel
-    -MyButton
-    -MyFrame
-    -InstructionsPanel
+    -MyButton (completed)
+    -InstructionsPanel (completed)
     -CreditsPanel
     -TestDFS
 
