@@ -2,11 +2,31 @@ import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * This class is responsible for creating a world with a graph of nodes, where each node represents a tile in the world. 
+ * The world is generated with a specified number of rows and columns, and includes various tile types such as grass, road, and river. 
+ * The class also places objects like trees, cars, lilypads, logs, and coins on the tiles based on certain probabilities.
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class WorldBuilder {
+
+    /** The number of rows in the world. */
     private static final int numRows = 25;
+    /** The number of columns in the world. */
     private static final int numCols = 9;
+
+    /** Random number generator for creating random elements in the world. */
     private static final Random rand = new Random();
 
+    /** 
+     * Creates a new world by generating a graph of nodes, placing tile objects, and ensuring the grid is valid.
+     * If the generated world is not valid, it recursively attempts to create a new world until a valid one is generated.
+     * 
+     * @return a valid World object
+     * @see World#validGrid()
+     */
     public static World createWorld(){
         Graph graph = new Graph();
         makeGraph(graph);
@@ -18,10 +38,20 @@ public class WorldBuilder {
         return world;
     }
 
+    /**
+     * Returns the number of rows in the world.
+     * 
+     * @return the number of rows
+     */
     public static int getRows(){
         return numRows;
     }
 
+    /**
+     * Returns the number of columns in the world.
+     * 
+     * @return the number of columns
+     */
     public static int getCols(){
         return numCols;
     }
@@ -181,30 +211,4 @@ public class WorldBuilder {
         world.getGraph().getNodeAtPosition(numRows-1, Math.floorDiv(numCols, 2)).setHasCoin(false);
     }
 
-
-
-
-    /*
-    public static void makeGraph(Graph graph){
-        graph.addNode(new Node(Node.TileType.START, 0, 2, Node.TileObject.NONE));
-        makeRow(graph, Node.TileType.GRASS, 1);
-        makeRow(graph, Node.TileType.ROAD, 2);
-        makeRow(graph, Node.TileType.RIVER, 3);
-        makeRow(graph, Node.TileType.RIVER, 4);
-        makeRow(graph, Node.TileType.GRASS, 5);
-        graph.addNode(new Node(Node.TileType.GOAL, 6, 1, Node.TileObject.NONE));
-
-        graph.addEdge(graph.getNodeAtPosition(0, 2), graph.getNodeAtPosition(1,2));
-        graph.addEdge(graph.getNodeAtPosition(5, 1), graph.getNodeAtPosition(6,1));
-
-        addAllGraphEdges(graph);
-
-        //hardcoding tree placement
-        graph.plantTree(1,1); graph.plantTree(1, 4); graph.plantTree(5,3);
-        graph.plantTree(5,0); graph.plantTree(5, 2);
-        graph.placeCar(2,2); graph.placeCar(2,4);
-        graph.placeLilypad(3,1); graph.placeLilypad(3,2); graph.placeLilypad(3,3);
-        graph.placeLog(4,1); graph.placeLog(4,3);
-    }
-    */
 }
