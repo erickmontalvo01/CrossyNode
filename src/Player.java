@@ -1,5 +1,5 @@
 /**
- * Class for the player object, simply holds a location on the graph and a life status.
+ * Class for the player object, simply holds a location on the graph, living status, and coin count.
  * 
  * @author Erick Montalvo
  * @version 1.0
@@ -11,7 +11,8 @@ public class Player {
     private int coins = 0;
 
     /**
-     * Constructor for the player class, initializses the player to be on the 0,0 node and begin alive.
+     * Constructor for the player class, initializes the player to be on row 0 and column 0,
+     * begin alive, and with a coin count of 0.
      */
     public Player() {
         this.row = 0;
@@ -43,6 +44,10 @@ public class Player {
         return this.alive;
     }
 
+    /**
+     * Getter method for the number of coins that the player has.
+     * @return an integer, the number of coins that the player has.
+     */
     public int getCoins(){
         return this.coins;
     }
@@ -71,18 +76,24 @@ public class Player {
         this.alive = alive;
     }
 
+    /**
+     * Adds a coin to the player's coin count.
+     */
     public void addCoin(){
         this.coins++;
     }
 
+    /**
+     * Resets the player's coin count to 0.
+     */
     public void resetCoins(){
         this.coins = 0;
     }
 
     /**
-     * Getter method for the ID of the player (a string of their current location).
-     * @return a string, their location in the form of "row,col".
-     */
+    * Returns the player's current location as a string in "row,col" format.
+    * @return the player's current grid coordinates.
+    */
     public String getID() {
         return row + "," + col;
     }

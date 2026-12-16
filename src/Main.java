@@ -19,14 +19,14 @@ public class Main{
 /*
 Javadoc to do list:
 Gabe:
-    -Node
+    -Node (completed)
     -TestNode (completed)
-    -Graph
+    -Graph (completed)
     -TestGraph (completed)
     -TestBFS (completed)
     -TestDijkstra (completed)
     -TestStaticWorld (completed)
-    -Player
+    -Player (completed)
     -SearchState
     -TimeAwareTraversals
     -World
