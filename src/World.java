@@ -37,6 +37,10 @@ public class World {
         return this.graph;
     }
 
+    public Node getGoal() {
+        return this.goal;
+    }
+
     public void setPlayer() {
         player.setRow(start.getRow());
         player.setCol(start.getCol());
