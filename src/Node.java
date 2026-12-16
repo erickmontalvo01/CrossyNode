@@ -3,11 +3,10 @@ import java.util.Collections;
 import java.util.EnumSet;
 
 /**
- * Node class
- * 
- * The vertex of our graph, stores row and column coordinates, a weight/cost, what tile type
- * the node is, and what tile object is on the vertex.
- * 
+ * Represents a vertex in the game graph. Each Node stores its grid coordinates,
+ * underlying tile type, occupying tile object, and associated movement cost.
+ * Nodes can also track whether they contain a collectible coin.
+ *
  * @author Gabe Nathe
  * @version 1.0
  */
@@ -23,11 +22,9 @@ public class Node {
     private boolean hasCoin;
 
     /**
-     * TileType enum class
-     * 
-     * An enum class that has the types of tiles in our game. Stores a cost, the danger associated
-     * with that type of tile.
-     */
+    * Represents the underlying types of tiles in the game. Each tile type
+    * defines a default movement cost that is used when no object occupies it.
+    */
     enum TileType {
         GRASS(1), ROAD(2), RIVER(DEATH_COST), GOAL(1), START(1);
 
@@ -51,12 +48,9 @@ public class Node {
     }
 
     /**
-     * TileObject enum class
-     * 
-     * An enum class that has the types of objects that will be placed on tiles in our game. Stores
-     * a cost associated with the danger of the object and a set of tileTypes that the object can
-     * be placed on.
-     */
+    * Represents objects that can occupy game tiles. Each object defines
+    * the tile types on which it can appear and its associated movement cost.
+    */
     enum TileObject {
         CAR(EnumSet.of(TileType.ROAD), DEATH_COST),
         LOG(EnumSet.of(TileType.RIVER), 1),
@@ -178,13 +172,18 @@ public class Node {
     }
 
     /**
-     * Getter method for the ID of a node, which is an ordered pair of it's row and column coordinates.
-     * @return a string, formatted as row,col (i.e. 1,1).
-     */
+    * Returns the unique identifier of this node, formatted as "row,col".
+    *
+    * @return a string representing the node's grid coordinates.
+    */
     public String getID() {
         return row + "," + col;
     }
 
+    /**
+     * Getter method for whether or not the node has a coin on it.
+     * @return a boolean, true if the node has a coin, false if it doesn't.
+     */
     public boolean hasCoin(){
         return this.hasCoin;
     }
@@ -198,10 +197,13 @@ public class Node {
     }
 
     /**
-     * Setter method for the object to be placed on a node.
-     * @param tileObject a TileObject object, the object to be placed on the node.
-     * @return a boolean, whether or not the specified object was successfully placed.
-     */
+    * Attempts to place a tile object on this node. If the object is compatible
+    * with the node's tile type, it replaces the current object. The node's cost
+    * is then updated accordingly.
+    *
+    * @param tileObject the object to place on the node.
+    * @return true if the object was successfully placed; false otherwise.
+    */
     public boolean setTileObject(TileObject tileObject) {
         boolean didObjectChange = false;
         // If the object can be on the tile, keep it. Otherwise do nothing
@@ -218,10 +220,14 @@ public class Node {
         return didObjectChange;
     }
 
-    /**    (non-Javadoc)
-     * Compares the ID of two nodes (their location). Nodes are equal if they have the same location.
-     * @see java.lang.Object#equals(java.lang.Object)
-     */
+    /**
+    * Compares this node with another object. Two nodes are considered equal
+    * if they have the same grid coordinates.
+    *
+    * @param o the object to compare with this node.
+    * @return true if the objects represent the same node; false otherwise.
+    * @see #hashCode()
+    */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Node)) {
@@ -230,19 +236,22 @@ public class Node {
         return this.getID().equals((((Node) o).getID()));
     }
 
-    /**    (non-Javadoc)
-     * Returns the hashcode of the ID of the node.
-     * @see java.lang.Object#hashCode()
-     */
+    /**
+    * Returns a hash code based on this node's grid coordinates.
+    *
+    * @return the hash code of this node.
+    * @see #equals(Object)
+    */
     @Override
     public int hashCode() {
         return this.getID().hashCode();
     }
 
     /**
-     * Checks if a node's cost is DEATH_COST (and is therefore deadly/will kill the player).
-     * @return a boolean, if the node is deadly.
-     */
+    * Determines whether this node has a deadly movement cost.
+    *
+    * @return true if the node's cost equals DEATH_COST; false otherwise.
+    */
     public boolean isDeadly(){
         return this.cost == DEATH_COST;
     }
@@ -272,6 +281,10 @@ public class Node {
         return this.getTileObject().equals(Node.TileObject.NONE) && this.getTileType().equals(Node.TileType.GRASS);
     }
 
+    /**
+     * Setter method for the coin status of a node.
+     * @param hasCoin a boolean, true if placing a coin on the node, false if taking one off.
+     */
     public void setHasCoin(boolean hasCoin){
         this.hasCoin = hasCoin;
     }
