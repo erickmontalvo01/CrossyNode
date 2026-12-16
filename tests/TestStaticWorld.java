@@ -1,6 +1,5 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
-import java.util.*;
 
 /**
  * Test suite for testing a static implementation of the world class.
