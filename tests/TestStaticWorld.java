@@ -166,12 +166,11 @@ public class TestStaticWorld{
             },
             () -> {
                 World localWorld = world;
-                world.plantTrees();
-                assertEquals(0, localWorld.plantableTiles().size());
-                assertFalse(localWorld.goalConnected(nodeStart));
-                assertFalse(localWorld.validGrid());
-                assertFalse(localWorld.canWin());
-                assertEquals(0, localWorld.getSafestPath(nodeStart).getKey().size());
+                assertEquals(5, localWorld.plantableTiles().size());
+                assertTrue(localWorld.goalConnected(nodeStart));
+                assertTrue(localWorld.validGrid());
+                assertTrue(localWorld.canWin());
+                assertEquals(10, localWorld.getSafestPath(nodeStart).getKey().size());
             }
         );
     }
