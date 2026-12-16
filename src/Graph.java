@@ -26,10 +26,18 @@ public class Graph {
         this.positionMap = new HashMap<>();
     }
 
+    /**
+     * Getter method for the positionMap of the graph, pairing a coordinate position to a node.
+     * @return a hash map, a copy of the positionMap of the graph.
+     */
     public Map<String, Node> getPositionMap(){
         return new HashMap<String, Node>(positionMap);
     }
 
+    /**
+     * Determines the number of columns in the graph by checking each node for the maximum column value.
+     * @return an integer, the number of columns in the graph.
+     */
     public int getNumCols(){
         int maxCol = -1;
 
@@ -42,6 +50,7 @@ public class Graph {
     /**
      * Checks if a specified node exists in the graph's map.
      * @param node a Node object, the object to be checked.
+     * @throws IllegalArgumentException if the node cannot be found in the map
      */
     private void checkNode(Node node){
         if(!hasNode(node)){
@@ -98,6 +107,7 @@ public class Graph {
      * Getter method for the neighbors of a node (all nodes reachable from a node).
      * @param node the Node object whose neighbors are desired.
      * @return a set of Node objects, those that are the neighbors of the parameter node.
+     * @throws IllegalArgumentException if the specified node is not in the graph.
      */
     public Set<Node> getNeighbors(Node node){
         Set<Node> neighbors = new HashSet<>();
@@ -118,12 +128,12 @@ public class Graph {
     }
 
     /**
-     * Getter method for a particular edge between two specified nodes.
-     * @param a a Node object, the node your desired edge starts at.
-     * @param b a Node object, the node you desired edge points to.
-     * @return an Edge object, if an edge exists between the two specified nodes.
-     * @throws IllegalArgumentException if no edge exists between the two specified nodes.
-     */
+    * Returns the directed edge from node a to node b.
+    * @param a the starting node of the desired edge.
+    * @param b the destination node of the desired edge.
+    * @return the edge from a to b.
+    * @throws IllegalArgumentException if either node is not in the graph or no edge exists from a to b.
+    */
     public Edge getEdge(Node a, Node b){
         checkNode(a);
         checkNode(b);
@@ -141,7 +151,7 @@ public class Graph {
      * @param a a Node object, will be connected to another node with an edge and have another 
      * node connect to it as well.
      * @param b a Node object, will be connected to node the other node passed in.
-     * @return a boolean, whether or not edges were added. Only returns true if 2 edges were added.
+     * @return a boolean, true if both directed edges were added; false otherwise.
      * @throws IllegalArgumentException if the same node gets passed twice (Cannot create an edge).
      */
     public boolean addEdge(Node a, Node b) {
@@ -159,7 +169,7 @@ public class Graph {
      * Removes the edge from a to b and from b to a. 
      * @param a a Node object, from which an edge to b will be removed.
      * @param b a Node object, from which an edge to a will be removed.
-     * @return a boolean, whether or not an edge in both directions was removed.
+     * @return a boolean, true if both edges were successfully removed; false otherwise.
      */
     public boolean removeEdge(Node a, Node b){
         checkNode(a);
@@ -181,11 +191,14 @@ public class Graph {
     }
 
     /**
-     * Places a new tile object onto a node and changes its stored cost value accordingly.
-     * @param b a Node object, the node whose tile object is to be changed.
-     * @param tileObject the new tile object that will be placed onto node b.
-     * @return a boolean, whether or not a new tile object was actually placed @see Node#setTileObject(tileObject).
-     */
+    * Attempts to place a new tile object onto a node and updates its
+    * stored cost accordingly.
+    * @param b the node whose tile object is to be changed.
+    * @param tileObject the new tile object to place on node b.
+    * @return true if the tile object was successfully changed; false otherwise.
+    * @throws NullPointerException if tileObject is null.
+    * @see Node#setTileObject(Node.TileObject)
+    */
     public boolean updateWeight(Node b, Node.TileObject tileObject){
         checkNode(b);
         if(tileObject == null){
@@ -337,7 +350,7 @@ public class Graph {
     }
 
     /**
-     * gets the total number vertices with tree objects in the graph.
+     * Gets the total number vertices with tree objects in the graph.
      * @return an integer, the number of vertices in the graph with tree objects.
      */
     public int getTotalTrees() {
