@@ -16,24 +16,51 @@ import java.awt.FontFormatException;
 import java.awt.Desktop;
 import java.net.URI;
 
+/**
+ * MenuPanel class represents the main menu panel of the game.
+ * It extends JPanel and provides the user interface for the main menu.
+ * The panel includes buttons for starting the game, viewing instructions,
+ * viewing credits, and exiting the game. It also displays the game title and version number.
+ * 
+ * @author Erick Montalvo
+ * @version 1.0
+ */
 public class MenuPanel extends JPanel {
 
+    /** The width of each button in the menu. */
     private int buttonWidth = 250;
+    /** The height of each button in the menu. */
     private int buttonHeight = 40;
+
+    /** The button to start the game. */
     private JButton playButton = new MyButton("PLAY", this.buttonWidth, this.buttonHeight);
+    /** The button to view how to play. */
     private JButton howToPlayButton = new MyButton("HOW TO PLAY", this.buttonWidth, this.buttonHeight);
+    /** The button to view credits. */
     private JButton creditsButton = new MyButton("CREDITS", this.buttonWidth, this.buttonHeight);
+    /** The button to exit the game. */
     private JButton exitButton = new MyButton("EXIT", this.buttonWidth, this.buttonHeight);
 
+    /** The button to view the game on GitHub. */
     private JButton githubButton = new JButton("View on GitHub");
 
+    /** The background image for the menu. */
     private BufferedImage background;
+    /** The scale factor for the panel dimensions. */
     private final double scale = 0.5;
+
+    /** The width of the panel. */
     private int panelWidth;
+    /** The length of the panel. */
     private int panelLength;
 
+    /** The font for the title text. */
     private Font titleFont;
 
+    /**
+     * Constructs a new MenuPanel with the specified dimensions and background image.
+     * The panel is initialized with a custom layout, fonts, and buttons for user interaction.
+     */
     public MenuPanel() {
         this.setLayout(null);
 
@@ -48,22 +75,51 @@ public class MenuPanel extends JPanel {
         this.configureGithubButton();
     }
 
+    /**
+     * Returns the play button of the menu panel.
+     * 
+     * @return the play button
+     */
     public JButton getPlayButton() {
         return this.playButton;
     }
 
+    /**
+     * Returns the how to play button of the menu panel.
+     * 
+     * @return the how to play button
+     */
     public JButton getHowToPlayButton() {
         return this.howToPlayButton;
     }
 
+    /**
+     * Returns the credits button of the menu panel.
+     * 
+     * @return the credits button
+     */
     public JButton getCreditsButton() {
         return this.creditsButton;
     }
 
+    /**
+     * Returns the exit button of the menu panel.
+     * 
+     * @return the exit button
+     */
     public JButton getExitButton() {
         return this.exitButton;
     }
 
+    /**
+     * Loads an image from the specified file path. If the image cannot be loaded, an IllegalStateException is thrown.
+     * Also throws an IOException if the image format is unsupported.
+     * 
+     * @param path the file path of the image to load
+     * @return the loaded image
+     * @throws IllegalStateException if the image cannot be loaded
+     * @throws IOException if the image format is unsupported
+     */
     public BufferedImage loadImage(String path) {
         try {
             BufferedImage image = ImageIO.read(new File(path));
@@ -76,10 +132,22 @@ public class MenuPanel extends JPanel {
         }
     }
 
+    /**
+     * Draws the background image of the menu panel.
+     * 
+     * @param g the Graphics object used for drawing
+     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
+     */
     private void drawBackground(Graphics g) {
         g.drawImage(this.background, 0, 0, this.getWidth(), (int) this.getHeight(), this);
     }
 
+    /**
+     * Paints the component.
+     * 
+     * @param g the Graphics object used for drawing
+     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -97,6 +165,13 @@ public class MenuPanel extends JPanel {
         g2.dispose();
     }
 
+    /**
+     * Loads a font from the specified file path.
+     * 
+     * @param path the file path of the font to load
+     * @return the loaded font
+     * @throws IllegalStateException if the font cannot be loaded
+     */
     private Font loadFont(String path) {
         try {
             return Font.createFont(Font.TRUETYPE_FONT, new File(path));
@@ -105,6 +180,11 @@ public class MenuPanel extends JPanel {
         }
     }
 
+    /**
+     * Draws the title of the menu panel.
+     * 
+     * @param g the Graphics object used for drawing
+     */
     private void drawTitle(Graphics g) {
         g.setFont(this.titleFont.deriveFont(130f));
         g.setColor(Color.BLACK);
@@ -125,6 +205,9 @@ public class MenuPanel extends JPanel {
 
     }
 
+    /**
+     * Adds the buttons to the menu panel and sets their positions and sizes.
+     */
     private void addButtons() {
 
         this.add(this.playButton);
@@ -146,6 +229,11 @@ public class MenuPanel extends JPanel {
     
     }
 
+    /**
+     * Draws the version number of the game at the bottom left corner of the menu panel.
+     * 
+     * @param g the Graphics object used for drawing
+     */
     private void drawVersionNumber(Graphics g) {
         g.setColor(Color.WHITE);
         g.setFont(playButton.getFont().deriveFont(18f));
@@ -156,6 +244,10 @@ public class MenuPanel extends JPanel {
         g.drawString("Crossy Node v1.0", x, y);
     }
 
+    /**
+     * Configures the GitHub button by setting its appearance, position, and action listener.
+     * When clicked, the button opens the GitHub repository in the default web browser.
+     */
     private void configureGithubButton() {
         this.githubButton.setBorderPainted(false);
         this.githubButton.setContentAreaFilled(false);

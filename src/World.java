@@ -69,6 +69,10 @@ public class World {
      * Places the player at the world's start node by updating their row
      * and column coordinates.
      */
+    public Node getGoal() {
+        return this.goal;
+    }
+
     public void setPlayer() {
         player.setRow(start.getRow());
         player.setCol(start.getCol());

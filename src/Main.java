@@ -1,6 +1,20 @@
 import javax.swing.SwingUtilities;
 
+/**
+ * Main class that initializes the game application. It creates the necessary panels and the main frame for the game.
+ * The main method is the entry point of the application and uses SwingUtilities to ensure that the GUI is created on the Event Dispatch Thread.
+ * 
+ * @author Erick Montalvo
+ * @author Gabe Nathe
+ * @version 1.0
+ */
 public class Main{
+    /**
+     * The main method that serves as the entry point of the application.
+     * It initializes the panels and creates the main frame for the game.
+     * 
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args){
         //System.out.println("It works!");
         SwingUtilities.invokeLater(() -> {
@@ -35,16 +49,16 @@ Gabe:
 Erick:
     -Edge (completed)
     -TestEdge (completed)
-    -MyFrame
+    -MyFrame (completed)
     -Traversals (completed)
     -WorldBuilder
-    -MenuPanel
-    -PausePanel
-    -MyButton
-    -MyFrame
-    -InstructionsPanel
-    -CreditsPanel
+    -MenuPanel (completed)
+    -PausePanel (completed)
+    -MyButton (completed)
+    -InstructionsPanel (completed)
+    -CreditsPanel (completed)
     -TestDFS
+    -Main (completed)
 
 
 TO-DO LIST:

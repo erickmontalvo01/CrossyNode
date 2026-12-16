@@ -1,6 +1,5 @@
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
-import java.util.*;
 
 /**
  * Test suite for testing a static implementation of the world class.
@@ -12,8 +11,6 @@ public class TestStaticWorld{
     private World world;
     private Graph graph, smallGraph;
     private Node nodeStart;
-    private Node nodeGoal;
-    private List<Node> nodes;
 
     /**
      * Setup method to run before each test; intializes and fills a large and small graph (depictions at
@@ -27,7 +24,6 @@ public class TestStaticWorld{
         smallGraph = new Graph();
         makeSmallGraph();
         nodeStart = graph.getNodeAtPosition(0,2);
-        nodeGoal = graph.getNodeAtPosition(6,1);
         world = new World(graph, 7, 5);
     }
 
