@@ -38,7 +38,7 @@ Erick:
     -MyFrame (completed)
     -Traversals (completed)
     -WorldBuilder
-    -MenuPanel
+    -MenuPanel (completed)
     -PausePanel (completed)
     -MyButton (completed)
     -InstructionsPanel (completed)
