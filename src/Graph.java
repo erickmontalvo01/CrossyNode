@@ -243,6 +243,7 @@ public class Graph {
      * Checks whether a certain Node object exists in the graph by checking for its key in the adjacencyMap.
      * @param node a Node object, the one you are looking for.
      * @return a boolean, whether or not the specified node exists.
+     * @throws NullPointerException if the node passed is null.
      */
     public boolean hasNode(Node node){
         if(node == null){
@@ -252,7 +253,8 @@ public class Graph {
     }
 
     /**
-     * Checks if the graph has a node at a specified position.
+     * Checks if the graph has a node at a specified position. Negative coordinates return false rather
+     * than throwing an exception.
      * @param row an integer, the row coordinate to be checked
      * @param col an integer, the column coordinate to be checked.
      * @return a boolean, whether or not the graph has a node at that location (checked by positionMap).
@@ -279,9 +281,10 @@ public class Graph {
     }
 
     /**
-     * Places a tree object on the vertex at a specified location.
-     * @param row an integer, the row coordinate of the vertex to be planted
-     * @param col an integer, the column coordinate of the vertex to be planted
+     * Places a tree object on the vertex at a specified location and removes all edges pointing to
+     * and from the node.
+     * @param row an integer, the row coordinate of the vertex to be planted.
+     * @param col an integer, the column coordinate of the vertex to be planted.
      * @throws IllegalArgumentException if the specified coordinate is not a grass tile.
      */
     public void plantTree(int row, int col){
@@ -363,7 +366,7 @@ public class Graph {
 
     /**
      * Finds and returns the start node of the graph (since there is only one).
-     * @return a Node object, the start node of the graph.
+     * @return a Node object, the start node of the graph. Null if no start is found.
      */
     public Node getStart() {
         for (Node node : this.adjacencyMap.keySet()) {
@@ -374,7 +377,7 @@ public class Graph {
 
     /**
      * Finds and returns the goal node of the graph (since there is only one).
-     * @return a Node object, the goal node of the graph.
+     * @return a Node object, the goal node of the graph. Null if no goal is found.
      */
     public Node getGoal() {
         for (Node node : this.adjacencyMap.keySet()) {

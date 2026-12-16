@@ -27,7 +27,7 @@ Gabe:
     -TestDijkstra (completed)
     -TestStaticWorld (completed)
     -Player (completed)
-    -SearchState
+    -SearchState (completed)
     -TimeAwareTraversals
     -World
     -GamePanel
