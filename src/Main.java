@@ -28,7 +28,7 @@ Gabe:
     -TestStaticWorld (completed)
     -Player (completed)
     -SearchState (completed)
-    -TimeAwareTraversals
+    -TimeAwareTraversals (completed)
     -World
     -GamePanel
 

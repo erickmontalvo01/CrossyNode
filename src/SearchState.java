@@ -7,6 +7,9 @@ import java.util.HashSet;
  * Represents a state in a time-aware graph traversal. Each SearchState stores
  * the player's current node position and the positions of all cars on the map.
  * This allows traversals to account for changing car positions between turns.
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
  */
 public class SearchState{
 

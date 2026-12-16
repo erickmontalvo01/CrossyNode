@@ -13,6 +13,9 @@ import java.util.PriorityQueue;
  * Provides graph traversal algorithms that account for simulated car movement.
  * Uses SearchState objects, which track both the player's position and the
  * positions of all cars, rather than traversing individual nodes alone.
+ * 
+ * @author Gabe Nathe
+ * @version 1.0
  */
 public class TimeAwareTraversals{
 
