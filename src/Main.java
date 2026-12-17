@@ -51,13 +51,13 @@ Erick:
     -TestEdge (completed)
     -MyFrame (completed)
     -Traversals (completed)
-    -WorldBuilder
+    -WorldBuilder (completed)
     -MenuPanel (completed)
     -PausePanel (completed)
     -MyButton (completed)
     -InstructionsPanel (completed)
     -CreditsPanel (completed)
-    -TestDFS
+    -TestDFS (completed)
     -Main (completed)
 
 
